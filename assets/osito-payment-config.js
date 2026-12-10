@@ -14,8 +14,7 @@
     'evening_event',
     'party',
     'lab4',
-    'school6',
-    'kit_addon'
+    'school6'
   ];
 
   var DEFAULT_META = {
@@ -156,22 +155,6 @@
       slots: [
         'Mon–Fri School Pod (Custom Schedule)',
         'Homeschool Co-op Morning Pod (9:30 AM–12:00 PM)'
-      ]
-    },
-    kit_addon: {
-      id: 'kit_addon',
-      name: 'Add-On: Take-Home 3D-Printed Kit',
-      subtitle: 'Printed In-House in SF • Per Pilot Add-On',
-      regularPrice: 35,
-      salePrice: 26,
-      depositPrice: 26,
-      depositLabel: 'Pay Full Kit Add-On ($26)',
-      allowDepositToggle: false,
-      bookingUrl: '',
-      fullPayUrl: '',
-      depositPayUrl: '',
-      slots: [
-        'Bundle With Booked Session / Party'
       ]
     }
   };

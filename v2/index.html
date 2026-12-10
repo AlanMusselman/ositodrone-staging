@@ -1157,7 +1157,7 @@
             </div>
             <div style="font-size:12.5px; color:var(--lav);">
               <div>&#10003; Extra pilots: <strong>+$15/kid</strong> (reg. $20)</div>
-              <div>&#10003; Optional Take-Home 3D Kit: <strong>+$26/kid</strong> (reg. $35)</div>
+              <div>&#10003; 100% of Drones, Batteries &amp; Gear Included</div>
             </div>
           </div>
 
@@ -1346,12 +1346,12 @@
             </p>
             <ul class="station-list" style="margin-bottom:14px;">
               <li><strong>Fixed Weekend Windows:</strong> 10:00 AM–12:00 PM, 1:00–3:00 PM, or 4:00–6:00 PM.</li>
-              <li><strong>50% Date-Hold Deposit ($185):</strong> Remaining $186 + optional $26/kid 3D kits billed 72 hrs prior.</li>
+              <li><strong>50% Date-Hold Deposit ($185):</strong> Remaining $186 balance billed 72 hours prior.</li>
             </ul>
           </div>
           <div>
             <button type="button" onclick="openOsitoPaymentModal('party')" class="btn btn-emerald" style="width:100%; margin-bottom:8px;">RESERVE BIRTHDAY SLOT ($185 DEP) &rarr;</button>
-            <button type="button" onclick="openOsitoPaymentModal('kit_addon')" class="btn btn-dark" style="width:100%; font-size:12.5px; padding:9px 12px;">ADD TAKE-HOME 3D KITS (+$26/KID)</button>
+            <a href="#birthdays" class="btn btn-dark" style="width:100%; font-size:12.5px; padding:9px 12px;">VIEW 2-HR PARTY RUN-OF-SHOW</a>
           </div>
         </div>
       </div>
@@ -1403,11 +1403,6 @@
 
           <label class="form-label" for="v2EstCount">Number of Pilots: <span id="v2EstCountVal" style="color:var(--emerald-dk);">12 Pilots</span></label>
           <input id="v2EstCount" type="range" min="1" max="30" value="12" style="width:100%; accent-color:var(--peri); margin-bottom:14px;" />
-
-          <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:10px; cursor:pointer;">
-            <input id="v2EstKit" type="checkbox" />
-            <span>Add Take-Home 3D-Printed Kit (<strong>+$26/pilot</strong> w/ 25% Off | Reg. $35)</span>
-          </label>
 
           <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px; cursor:pointer;">
             <input id="v2EstDiscount" type="checkbox" checked />
@@ -1623,7 +1618,6 @@
     // 5. Interactive Quote Estimator (Focused strictly on 4-Station Program + Birthdays)
     var typeEl = document.getElementById('v2EstType');
     var countEl = document.getElementById('v2EstCount');
-    var kitEl = document.getElementById('v2EstKit');
     var discEl = document.getElementById('v2EstDiscount');
     var countValEl = document.getElementById('v2EstCountVal');
     var strikeEl = document.getElementById('v2EstStrike');
@@ -1638,35 +1632,34 @@
       if (!typeEl || !countEl) return;
       var mode = typeEl.value;
       var count = parseInt(countEl.value, 10) || 12;
-      var addKits = Boolean(kitEl && kitEl.checked);
       var use25 = discEl ? discEl.checked : true;
       var regTotal = 0;
       var desc = '';
 
       if (mode === 'party') {
         var extraParty = Math.max(0, count - 12);
-        regTotal = 495 + (extraParty * 20) + (addKits ? count * 35 : 0);
+        regTotal = 495 + (extraParty * 20);
         desc = '2-Hour Private VIP Drone Birthday Party at 2141 Mission St, Suite 201 (Sat/Sun slots 10–12, 1–3, 4–6; 50% $185 deposit locks date + 60-min reset buffer).';
       } else if (mode === 'cohort_student') {
-        regTotal = (count * 395) + (addKits ? count * 35 : 0);
+        regTotal = (count * 395);
         desc = '6-Week After-School Cadet Cohort ($296/student w/ 25% Off, M–F 3:30–5:30 PM same weekday every week + FAA TRUST & Pilot Wings).';
       } else if (mode === 'flight_club') {
-        regTotal = (count * 249) + (addKits ? count * 35 : 0);
+        regTotal = (count * 249);
         desc = 'Founding Flight Club Monthly Pass ($189/mo per pilot w/ 25% Off; flexible M–F 3:30–5:30 PM after-school access + 3D Sim Pod).';
       } else if (mode === 'evening_event') {
         var extraEve = Math.max(0, count - 15);
-        regTotal = 1200 + (extraEve * 25) + (addKits ? count * 35 : 0);
+        regTotal = 1200 + (extraEve * 25);
         desc = 'Thu/Fri Evening Private Corporate & Team Race Night ($900 w/ 25% Off; $450 deposit locks entire Suite 201 arena 6:00–8:30 PM).';
       } else if (mode === 'lab4') {
         var extraLab = Math.max(0, count - 15);
-        regTotal = 950 + (extraLab * 24) + (addKits ? count * 35 : 0);
+        regTotal = 950 + (extraLab * 24);
         desc = '2-Hour 4-Station Drone Flight Lab (Hover, 3D Sim Pod, Repair & Build Bench, FPV Freestyle LED Arena) with dedicated coaches.';
       } else if (mode === 'school6') {
         var extraCohort = Math.max(0, count - 15);
-        regTotal = 2400 + (extraCohort * 80) + (addKits ? count * 35 : 0);
+        regTotal = 2400 + (extraCohort * 80);
         desc = '6-Week School / Micro-School Pod ($300/wk Founding Rate, up to 15 pilots) progressing through all 4 stations.';
       } else {
-        regTotal = (count * 45) + (addKits ? count * 35 : 0);
+        regTotal = (count * 45);
         desc = 'Daily M–F 3:30–5:30 PM 4-Station Drop-In Pass at 2141 Mission St, Suite 201 (max 12 pilots/day; 30-min reset buffer).';
       }
 
@@ -1691,12 +1684,11 @@
         'Program: ' + typeEl.options[typeEl.selectedIndex].text + '\n' +
         'Location: 2141 Mission St, Suite 201 (Opening Jan 5, 2027)\n' +
         'Pilots: ' + count + '\n' +
-        'Take-Home 3D Kits: ' + (addKits ? 'Yes' : 'No') + '\n' +
         'Estimated Total: $' + finalTotal.toLocaleString() + (use25 ? (' (25% Off Launch Special, Reg. $' + regTotal.toLocaleString() + ')') : '') + '\n\n' +
         'Preferred Date / Notes: ';
     }
 
-    [typeEl, countEl, kitEl, discEl].forEach(function(el) {
+    [typeEl, countEl, discEl].forEach(function(el) {
       if (el) {
         el.addEventListener('input', updateV2Estimator);
         el.addEventListener('change', updateV2Estimator);
