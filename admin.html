@@ -1477,7 +1477,7 @@
           5. NEWSLETTER &amp; CONTACT INBOX
         </button>
         <button type="button" id="btn-tab-payments" class="dash-tab-btn" onclick="switchAdminTab('tab-payments')" style="border-bottom-color:#10B981;">
-          6. GODADDY POS &amp; PAY LINKS
+          6. GODADDY BOOKING, POS &amp; WAIVER
         </button>
       </div>
     </div>
@@ -1993,15 +1993,15 @@ Osito Drone Services | San Francisco, CA</textarea>
     </section>
 
     <!-- =================================================================
-         TAB 6: GODADDY PAYMENTS, PAY LINKS & IN-PERSON POS QR HUB
+         TAB 6: GODADDY BOOKING, PAY LINKS, POS QR & DIGITAL WAIVER HUB
          ================================================================= -->
     <section id="tab-payments" class="dash-panel">
       <div style="background:#232A68; color:#FFFFFF; border:2px solid #10B981; padding:20px 24px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
         <div>
-          <span style="font-family:'Fjalla One',sans-serif; font-size:12px; color:#10B981; text-transform:uppercase; letter-spacing:0.06em;">BANK OF AMERICA CONNECTED • 2141 MISSION ST LAUNCH</span>
-          <h2 style="font-family:'Fjalla One',sans-serif; font-size:24px; margin:4px 0 4px; text-transform:uppercase;">GODADDY PAYMENTS, PAY LINKS &amp; IN-PERSON POS REGISTER</h2>
-          <p style="font-size:13.5px; color:#EEF0FA; margin:0; max-width:760px;">
-            Paste your GoDaddy Pay Link URLs (<code>https://pay.godaddy.com/...</code>) below and click <strong>SAVE &amp; PUBLISH PAY LINKS LIVE</strong>. Every button on Website 2.0 (4-Station Program &amp; Birthdays) immediately routes customers to your GoDaddy Checkout.
+          <span style="font-family:'Fjalla One',sans-serif; font-size:12px; color:#10B981; text-transform:uppercase; letter-spacing:0.06em;">100% GODADDY LAUNCH STACK • SUITE 201 SINGLE-ARENA LOCK</span>
+          <h2 style="font-family:'Fjalla One',sans-serif; font-size:24px; margin:4px 0 4px; text-transform:uppercase;">GODADDY BOOKING, PAY LINKS, POS &amp; WAIVER HUB</h2>
+          <p style="font-size:13.5px; color:#EEF0FA; margin:0; max-width:780px;">
+            Configure your master GoDaddy Online Appointments URL, Digital Minor Waiver link, and GoDaddy Pay Links (<code>https://pay.godaddy.com/...</code>) below, then click <strong>SAVE &amp; PUBLISH LIVE</strong>. Website 2.0 immediately updates across all 3 booking lanes (M–F After-School, Evening Events, Weekend Birthdays).
           </p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -2012,12 +2012,39 @@ Osito Drone Services | San Francisco, CA</textarea>
 
       <div id="pay-admin-alert" class="admin-alert" role="status" style="margin-bottom:16px;"></div>
 
+      <!-- GoDaddy Calendar Portal & Digital Minor Waiver Config Box -->
+      <div style="background:#FFFFFF; border:2px solid #232A68; padding:18px 20px; margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div style="font-family:'Fjalla One',sans-serif; font-size:16px; color:#232A68; text-transform:uppercase;">GODADDY CALENDAR PORTAL &amp; DIGITAL MINOR WAIVER SETTINGS</div>
+          <span style="background:#EEF0FA; border:1px solid #8E93DA; color:#232A68; font-size:11.5px; font-weight:700; padding:4px 10px;">
+            Booking Alerts &amp; Receipts: info@ositodrone.com (Forwards to all 3 Co-Founders) &bull; Single-Room Resource Lock: Suite 201 Flight Arena
+          </span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; align-items:end;">
+          <div>
+            <label for="admin-gd-calendar-url" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:5px;">
+              GoDaddy Online Appointments Portal URL
+            </label>
+            <input type="url" id="admin-gd-calendar-url" placeholder="https://book.ositodrone.com or https://...godaddysites.com/..." style="width:100%; padding:9px 10px; border:1px solid #8E93DA; font-size:13px; background:#F6F6F6;" />
+          </div>
+          <div>
+            <label for="admin-gd-waiver-url" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:5px;">
+              Digital Minor Waiver URL (Smartwaiver / WaiverForever)
+            </label>
+            <div style="display:flex; gap:8px;">
+              <input type="url" id="admin-gd-waiver-url" placeholder="https://waiver.smartwaiver.com/..." style="flex:1; padding:9px 10px; border:1px solid #8E93DA; font-size:13px; background:#F6F6F6;" />
+              <button type="button" onclick="showAdminWaiverQr()" class="osito-action-btn emerald" style="padding:9px 14px; font-size:12px; white-space:nowrap;">SHOW WAIVER KIOSK QR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div style="background:#EEF0FA; border:2px solid #8E93DA; padding:16px 20px; margin-bottom:20px; color:#232A68;">
-        <div style="font-family:'Fjalla One',sans-serif; font-size:15px; text-transform:uppercase; margin-bottom:6px;">3-MINUTE SETUP: HOW TO CREATE YOUR GODADDY PAY LINKS</div>
+        <div style="font-family:'Fjalla One',sans-serif; font-size:15px; text-transform:uppercase; margin-bottom:6px;">SUITE 201 GODADDY LAUNCH SETUP (NO DOUBLE-BOOKINGS)</div>
         <ol style="margin:0; padding-left:20px; font-size:13.5px; line-height:1.65;">
-          <li>Sign in to <strong>GoDaddy Dashboard</strong> &rarr; <strong>Commerce / Payments</strong> &rarr; <strong>Pay Links</strong> &rarr; <strong>Create Pay Link</strong>.</li>
-          <li>Create fixed-price links for the 5 studio slots below (e.g., <strong>$35</strong> 4-Station Pass, <strong>$356 / $713</strong> 2-Hr Lab, <strong>$450 / $1,800</strong> 6-Wk Cohort, <strong>$185 / $371</strong> VIP Birthday, <strong>$26</strong> 3D Kit).</li>
-          <li>Paste each <code>https://pay.godaddy.com/...</code> link into the table below and click <strong>SAVE &amp; PUBLISH LIVE</strong>. Use <strong>SHOW POS QR</strong> on a phone/tablet at 2141 Mission St for instant tap-to-pay!</li>
+          <li>In <strong>GoDaddy Online Appointments</strong>, create <strong>ONE</strong> resource (<code>Suite 201 Flight Arena</code>) synced 2-way with 1 shared Outlook calendar &mdash; never 3 separate co-founder booking calendars.</li>
+          <li>Create your 3 non-overlapping lanes: <strong>M&ndash;F 3:30&ndash;5:30 PM</strong> (12 seats max, 30-min reset), <strong>Evenings 6:00&ndash;8:30 PM &amp; Sun 7:00&ndash;9:30 PM</strong>, and <strong>Sat/Sun Birthdays 10&ndash;12 | 1&ndash;3 | 4&ndash;6</strong> (60-min turnaround buffer).</li>
+          <li>Paste lane appointment URLs + fixed <strong>GoDaddy Pay Links</strong> below and click <strong>SAVE &amp; PUBLISH LIVE</strong>. Use <strong>SHOW POS QR</strong> or <strong>SHOW WAIVER KIOSK QR</strong> on the Suite 201 iPad!</li>
         </ol>
       </div>
 
@@ -2025,26 +2052,56 @@ Osito Drone Services | San Francisco, CA</textarea>
         <table class="crm-table">
           <thead>
             <tr>
-              <th style="width:210px;">PROGRAM / PACKAGE</th>
-              <th style="width:95px;">FULL ($)</th>
-              <th style="width:95px;">DEPOSIT ($)</th>
+              <th style="width:210px;">PROGRAM / LANE PACKAGE</th>
+              <th style="width:82px;">FULL ($)</th>
+              <th style="width:82px;">DEP ($)</th>
+              <th>GODADDY CALENDAR SLOT URL</th>
               <th>GODADDY FULL PAY LINK URL</th>
               <th>GODADDY DEPOSIT PAY LINK URL</th>
-              <th style="width:170px;">POS &amp; PREVIEW</th>
+              <th style="width:155px;">POS &amp; PREVIEW</th>
             </tr>
           </thead>
           <tbody id="admin-payments-tbody"></tbody>
         </table>
       </div>
 
-      <div id="admin-pos-qr-box" style="display:none; background:#FFFFFF; border:3px solid #232A68; padding:22px; text-align:center; max-width:440px; margin:0 auto 20px;">
-        <div style="font-family:'Fjalla One',sans-serif; font-size:12px; color:#059669; letter-spacing:0.06em;">SCAN TO PAY — OSITO DRONE STUDIO (GODADDY POS)</div>
+      <div id="admin-pos-qr-box" style="display:none; background:#FFFFFF; border:3px solid #232A68; padding:22px; text-align:center; max-width:440px; margin:0 auto 22px;">
+        <div id="admin-pos-qr-kicker" style="font-family:'Fjalla One',sans-serif; font-size:12px; color:#059669; letter-spacing:0.06em;">SCAN TO PAY — OSITO DRONE STUDIO (GODADDY POS)</div>
         <h3 id="admin-pos-qr-title" style="font-family:'Fjalla One',sans-serif; font-size:22px; color:#232A68; margin:4px 0 12px; text-transform:uppercase;"></h3>
         <img id="admin-pos-qr-img" src="" alt="GoDaddy POS QR Code" style="width:220px; height:220px; border:2px solid #232A68; display:block; margin:0 auto 12px;" />
         <div id="admin-pos-qr-url" style="font-size:11.5px; color:#5E5E5E; word-break:break-all; margin-bottom:12px;"></div>
         <div style="display:flex; gap:8px; justify-content:center;">
-          <a id="admin-pos-qr-open" href="#" target="_blank" rel="noopener" class="osito-action-btn emerald" style="padding:8px 14px; font-size:12.5px; text-decoration:none;">OPEN CHECKOUT</a>
+          <a id="admin-pos-qr-open" href="#" target="_blank" rel="noopener" class="osito-action-btn emerald" style="padding:8px 14px; font-size:12.5px; text-decoration:none;">OPEN LINK</a>
           <button type="button" onclick="document.getElementById('admin-pos-qr-box').style.display='none'" class="osito-action-btn dark" style="padding:8px 14px; font-size:12.5px;">HIDE QR</button>
+        </div>
+      </div>
+
+      <!-- Suite 201 GoDaddy Ops & 3-Co-Founder -> 3-Part-Timer Handoff Reference Card -->
+      <div style="background:#FFFFFF; border:2px solid #232A68; padding:20px 22px; margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:2px solid #EEF0FA; padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <span style="font-family:'Fjalla One',sans-serif; font-size:11.5px; color:#059669; text-transform:uppercase; letter-spacing:0.05em;">OPERATIONS &amp; STAFFING PLAYBOOK</span>
+            <h3 style="font-family:'Fjalla One',sans-serif; font-size:20px; color:#232A68; margin:2px 0 0; text-transform:uppercase;">SUITE 201 GODADDY OPS &amp; 3-CO-FOUNDER &rarr; 3-PART-TIMER HANDOFF</h3>
+          </div>
+          <span style="background:#232A68; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:11.5px; padding:4px 10px;">LAUNCH &rarr; DELEGATE</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; font-size:13px; color:#161616;">
+          <div style="background:#F6F6F6; border-left:4px solid #232A68; padding:12px 14px;">
+            <strong style="color:#232A68; display:block; margin-bottom:4px;">1. SINGLE-ARENA ROOM LOCK</strong>
+            All 3 lanes share ONE resource (<code>Suite 201 Flight Arena</code>). Weekend Birthdays &amp; Thu/Fri Corporate Nights lock the entire loft with 60-min turnaround buffers; M&ndash;F After-School caps at 12 pilots/day.
+          </div>
+          <div style="background:#F6F6F6; border-left:4px solid #7077CF; padding:12px 14px;">
+            <strong style="color:#232A68; display:block; margin-bottom:4px;">2. INFO@OSITODRONE.COM INBOX CAPTAINS</strong>
+            All bookings alert all 3 co-founders. <strong>Alan:</strong> booking edits, T-72h birthday invoices &amp; cohort counts. <strong>Miguel:</strong> schools, SFUSD POs &amp; corporate nights. <strong>Jesus:</strong> fleet, GlowGates &amp; +$26 3D kit print queue. Always CC <code>info@ositodrone.com</code> on replies.
+          </div>
+          <div style="background:#F6F6F6; border-left:4px solid #10B981; padding:12px 14px;">
+            <strong style="color:#232A68; display:block; margin-bottom:4px;">3. 6-WEEK COHORT SEAT DECREMENT SOP</strong>
+            When a parent buys a 6-Week Cohort ($296) or Monthly Club ($189/mo) Pay Link, log the student on their weekday roster and reduce open GoDaddy drop-in seats on that weekday by 1 (<code>12 &rarr; 11</code>) so drop-ins never overfill the 12-pilot cap.
+          </div>
+          <div style="background:#F6F6F6; border-left:4px solid #F59E0B; padding:12px 14px;">
+            <strong style="color:#232A68; display:block; margin-bottom:4px;">4. 3-TIER PART-TIMER HANDOFF (W-2)</strong>
+            Onboard 3 PT trainers ($22&ndash;$25/hr, W-2 via <strong>Gusto</strong> + shifts in <strong>Homebase</strong>; zero <code>info@</code> forwarding to part-timers): <strong>Tier 1</strong> Station Coach &rarr; <strong>Tier 2</strong> Flight Cage Lead &rarr; <strong>Tier 3</strong> Shift Keyholder. Miguel exits floor on Coach #1, Jesus on Coach #2, Alan on 2 Keyholders.
+          </div>
         </div>
       </div>
     </section>
@@ -5269,13 +5326,23 @@ Osito Drone Services | San Francisco, CA</textarea>
     }
 
     // =========================================================================
-    // 7B. GODADDY POS & PAY LINKS MANAGER (TAB 6)
+    // 7B. GODADDY BOOKING, PAY LINKS, POS QR & WAIVER HUB (TAB 6)
     // =========================================================================
     function renderAdminPaymentsTab() {
       var tbody = document.getElementById('admin-payments-tbody');
       if (!tbody || !window.OSITO_PAYMENT_CONFIG) return;
       var cfg = window.OSITO_PAYMENT_CONFIG.load();
-      var order = ['dropin', 'lab4', 'school6', 'party', 'kit_addon'];
+      var meta = typeof window.OSITO_PAYMENT_CONFIG.loadMeta === 'function'
+        ? window.OSITO_PAYMENT_CONFIG.loadMeta()
+        : { calendarPortalUrl: '', waiverUrl: '' };
+      var calIn = document.getElementById('admin-gd-calendar-url');
+      var wavIn = document.getElementById('admin-gd-waiver-url');
+      if (calIn) calIn.value = meta.calendarPortalUrl || '';
+      if (wavIn) wavIn.value = meta.waiverUrl || '';
+
+      var order = Array.isArray(window.OSITO_PAYMENT_CONFIG.PACKAGE_ORDER)
+        ? window.OSITO_PAYMENT_CONFIG.PACKAGE_ORDER
+        : ['dropin', 'cohort_student', 'flight_club', 'evening_event', 'party', 'lab4', 'school6', 'kit_addon'];
       var html = '';
       for (var i = 0; i < order.length; i++) {
         var id = order[i];
@@ -5283,15 +5350,17 @@ Osito Drone Services | San Francisco, CA</textarea>
         if (!pkg) continue;
         var hasFull = window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.fullPayUrl);
         var hasDep = window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.depositPayUrl);
-        var statusBadge = (hasFull || hasDep)
+        var hasBook = window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.bookingUrl);
+        var statusBadge = (hasFull || hasDep || hasBook)
           ? '<span style="display:inline-block; background:#10B981; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:10.5px; padding:2px 7px;">LIVE LINK ACTIVE</span>'
           : '<span style="display:inline-block; background:#F59E0B; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:10.5px; padding:2px 7px;">INVOICE FALLBACK</span>';
         html += '<tr>' +
           '<td><strong style="color:#232A68;">' + escapeHtmlSafe(pkg.name) + '</strong><div style="font-size:11.5px; color:#5E5E5E; margin:2px 0 4px;">' + escapeHtmlSafe(pkg.subtitle) + '</div>' + statusBadge + '</td>' +
-          '<td><input type="number" id="pay-full-amt-' + id + '" value="' + escapeHtmlSafe(String(pkg.salePrice)) + '" style="width:78px; padding:6px; border:1px solid #8E93DA; font-weight:700;" /></td>' +
-          '<td><input type="number" id="pay-dep-amt-' + id + '" value="' + escapeHtmlSafe(String(pkg.depositPrice)) + '" style="width:78px; padding:6px; border:1px solid #8E93DA; font-weight:700;" ' + (pkg.allowDepositToggle ? '' : 'disabled') + ' /></td>' +
-          '<td><input type="url" id="pay-full-url-' + id + '" value="' + escapeHtmlSafe(pkg.fullPayUrl || '') + '" placeholder="https://pay.godaddy.com/..." style="width:100%; min-width:190px; padding:6px 8px; border:1px solid #8E93DA; font-size:12px;" /></td>' +
-          '<td><input type="url" id="pay-dep-url-' + id + '" value="' + escapeHtmlSafe(pkg.depositPayUrl || '') + '" placeholder="' + (pkg.allowDepositToggle ? 'https://pay.godaddy.com/...' : 'N/A (Full Pass)') + '" style="width:100%; min-width:190px; padding:6px 8px; border:1px solid #8E93DA; font-size:12px;" ' + (pkg.allowDepositToggle ? '' : 'disabled') + ' /></td>' +
+          '<td><input type="number" id="pay-full-amt-' + id + '" value="' + escapeHtmlSafe(String(pkg.salePrice)) + '" style="width:72px; padding:6px; border:1px solid #8E93DA; font-weight:700;" /></td>' +
+          '<td><input type="number" id="pay-dep-amt-' + id + '" value="' + escapeHtmlSafe(String(pkg.depositPrice)) + '" style="width:72px; padding:6px; border:1px solid #8E93DA; font-weight:700;" ' + (pkg.allowDepositToggle ? '' : 'disabled') + ' /></td>' +
+          '<td><input type="url" id="pay-book-url-' + id + '" value="' + escapeHtmlSafe(pkg.bookingUrl || '') + '" placeholder="https://book.ositodrone.com/..." style="width:100%; min-width:165px; padding:6px 8px; border:1px solid #8E93DA; font-size:12px;" /></td>' +
+          '<td><input type="url" id="pay-full-url-' + id + '" value="' + escapeHtmlSafe(pkg.fullPayUrl || '') + '" placeholder="https://pay.godaddy.com/..." style="width:100%; min-width:165px; padding:6px 8px; border:1px solid #8E93DA; font-size:12px;" /></td>' +
+          '<td><input type="url" id="pay-dep-url-' + id + '" value="' + escapeHtmlSafe(pkg.depositPayUrl || '') + '" placeholder="' + (pkg.allowDepositToggle ? 'https://pay.godaddy.com/...' : 'N/A (Full Pass)') + '" style="width:100%; min-width:165px; padding:6px 8px; border:1px solid #8E93DA; font-size:12px;" ' + (pkg.allowDepositToggle ? '' : 'disabled') + ' /></td>' +
           '<td><div style="display:flex; flex-direction:column; gap:6px;">' +
             '<button type="button" class="osito-action-btn emerald" style="padding:6px 10px; font-size:11px;" onclick="showAdminPosQr(\'' + id + '\')">SHOW POS QR</button>' +
             '<button type="button" class="osito-action-btn dark" style="padding:6px 10px; font-size:11px;" onclick="if(window.openOsitoPaymentModal) openOsitoPaymentModal(\'' + id + '\')">TEST CHECKOUT</button>' +
@@ -5304,29 +5373,40 @@ Osito Drone Services | San Francisco, CA</textarea>
     function saveAdminPayLinks(publishCloud) {
       if (!window.OSITO_PAYMENT_CONFIG) return;
       var cfg = window.OSITO_PAYMENT_CONFIG.load();
-      var order = ['dropin', 'lab4', 'school6', 'party', 'kit_addon'];
+      var order = Array.isArray(window.OSITO_PAYMENT_CONFIG.PACKAGE_ORDER)
+        ? window.OSITO_PAYMENT_CONFIG.PACKAGE_ORDER
+        : ['dropin', 'cohort_student', 'flight_club', 'evening_event', 'party', 'lab4', 'school6', 'kit_addon'];
       var activeCount = 0;
       for (var i = 0; i < order.length; i++) {
         var id = order[i];
         if (!cfg[id]) continue;
         var fAmt = document.getElementById('pay-full-amt-' + id);
         var dAmt = document.getElementById('pay-dep-amt-' + id);
+        var bUrl = document.getElementById('pay-book-url-' + id);
         var fUrl = document.getElementById('pay-full-url-' + id);
         var dUrl = document.getElementById('pay-dep-url-' + id);
         if (fAmt && Number(fAmt.value) > 0) cfg[id].salePrice = Number(fAmt.value);
         if (dAmt && Number(dAmt.value) > 0) cfg[id].depositPrice = Number(dAmt.value);
+        if (bUrl) cfg[id].bookingUrl = String(bUrl.value || '').trim();
         if (fUrl) cfg[id].fullPayUrl = String(fUrl.value || '').trim();
         if (dUrl) cfg[id].depositPayUrl = String(dUrl.value || '').trim();
-        if (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(cfg[id].fullPayUrl) || window.OSITO_PAYMENT_CONFIG.isValidPayUrl(cfg[id].depositPayUrl)) {
+        if (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(cfg[id].fullPayUrl) || window.OSITO_PAYMENT_CONFIG.isValidPayUrl(cfg[id].depositPayUrl) || window.OSITO_PAYMENT_CONFIG.isValidPayUrl(cfg[id].bookingUrl)) {
           activeCount += 1;
         }
       }
-      window.OSITO_PAYMENT_CONFIG.save(cfg, Boolean(publishCloud));
+      var calIn = document.getElementById('admin-gd-calendar-url');
+      var wavIn = document.getElementById('admin-gd-waiver-url');
+      var nextMeta = {
+        calendarPortalUrl: calIn ? String(calIn.value || '').trim() : '',
+        waiverUrl: wavIn ? String(wavIn.value || '').trim() : '',
+        bookingEmail: 'info@ositodrone.com'
+      };
+      window.OSITO_PAYMENT_CONFIG.save(cfg, Boolean(publishCloud), nextMeta);
       renderAdminPaymentsTab();
       var alertEl = document.getElementById('pay-admin-alert');
       if (alertEl) {
         alertEl.className = 'admin-alert success';
-        alertEl.textContent = 'Saved GoDaddy Pay Links (' + activeCount + '/5 packages have active GoDaddy URLs) and published to Website 2.0 Cloud Sync!';
+        alertEl.textContent = 'Saved GoDaddy Booking URLs, Waiver & Pay Links (' + activeCount + '/' + order.length + ' packages active) and published to Website 2.0 Cloud Sync!';
         alertEl.style.display = 'block';
       }
     }
@@ -5338,25 +5418,60 @@ Osito Drone Services | San Francisco, CA</textarea>
       if (!pkg) return;
       var chosenUrl = window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.depositPayUrl)
         ? pkg.depositPayUrl
-        : (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.fullPayUrl) ? pkg.fullPayUrl : '');
+        : (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.fullPayUrl)
+          ? pkg.fullPayUrl
+          : (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(pkg.bookingUrl) ? pkg.bookingUrl : ''));
       var alertEl = document.getElementById('pay-admin-alert');
       if (!chosenUrl) {
         if (alertEl) {
           alertEl.className = 'admin-alert error';
-          alertEl.textContent = 'Paste a valid https://pay.godaddy.com/... link for "' + pkg.name + '" and click SAVE & PUBLISH LIVE first to generate its POS QR code.';
+          alertEl.textContent = 'Paste a valid https://pay.godaddy.com/... or GoDaddy calendar URL for "' + pkg.name + '" and click SAVE & PUBLISH LIVE first to generate its POS QR code.';
           alertEl.style.display = 'block';
         }
         return;
       }
       var qrBox = document.getElementById('admin-pos-qr-box');
+      var qrKicker = document.getElementById('admin-pos-qr-kicker');
       var qrTitle = document.getElementById('admin-pos-qr-title');
       var qrImg = document.getElementById('admin-pos-qr-img');
       var qrUrl = document.getElementById('admin-pos-qr-url');
       var qrOpen = document.getElementById('admin-pos-qr-open');
-      if (qrTitle) qrTitle.textContent = pkg.name + ' ($' + (chosenUrl === pkg.depositPayUrl ? pkg.depositPrice : pkg.salePrice) + ')';
+      if (qrKicker) qrKicker.textContent = 'SCAN TO PAY — OSITO DRONE STUDIO (GODADDY POS)';
+      if (qrTitle) qrTitle.textContent = pkg.name + (chosenUrl === pkg.bookingUrl ? ' (Calendar)' : (' ($' + (chosenUrl === pkg.depositPayUrl ? pkg.depositPrice : pkg.salePrice) + ')'));
       if (qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(chosenUrl);
       if (qrUrl) qrUrl.textContent = chosenUrl;
       if (qrOpen) qrOpen.href = chosenUrl;
+      if (qrBox) {
+        qrBox.style.display = 'block';
+        if (qrBox.scrollIntoView) qrBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showAdminWaiverQr() {
+      if (!window.OSITO_PAYMENT_CONFIG) return;
+      var wavIn = document.getElementById('admin-gd-waiver-url');
+      var meta = typeof window.OSITO_PAYMENT_CONFIG.loadMeta === 'function' ? window.OSITO_PAYMENT_CONFIG.loadMeta() : {};
+      var waiverUrl = (wavIn && wavIn.value ? wavIn.value.trim() : '') || (meta.waiverUrl || '');
+      var alertEl = document.getElementById('pay-admin-alert');
+      if (!window.OSITO_PAYMENT_CONFIG.isValidPayUrl(waiverUrl)) {
+        if (alertEl) {
+          alertEl.className = 'admin-alert error';
+          alertEl.textContent = 'Enter a valid https:// Digital Minor Waiver URL (Smartwaiver / WaiverForever) first to generate the Suite 201 Front-Desk Kiosk QR.';
+          alertEl.style.display = 'block';
+        }
+        return;
+      }
+      var qrBox = document.getElementById('admin-pos-qr-box');
+      var qrKicker = document.getElementById('admin-pos-qr-kicker');
+      var qrTitle = document.getElementById('admin-pos-qr-title');
+      var qrImg = document.getElementById('admin-pos-qr-img');
+      var qrUrl = document.getElementById('admin-pos-qr-url');
+      var qrOpen = document.getElementById('admin-pos-qr-open');
+      if (qrKicker) qrKicker.textContent = 'SUITE 201 CHECK-IN KIOSK — DIGITAL MINOR WAIVER QR';
+      if (qrTitle) qrTitle.textContent = 'OSITO DRONE PILOT & MINOR WAIVER';
+      if (qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(waiverUrl);
+      if (qrUrl) qrUrl.textContent = waiverUrl;
+      if (qrOpen) qrOpen.href = waiverUrl;
       if (qrBox) {
         qrBox.style.display = 'block';
         if (qrBox.scrollIntoView) qrBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5370,6 +5485,7 @@ Osito Drone Services | San Francisco, CA</textarea>
       window.renderAdminPaymentsTab = renderAdminPaymentsTab;
       window.saveAdminPayLinks = saveAdminPayLinks;
       window.showAdminPosQr = showAdminPosQr;
+      window.showAdminWaiverQr = showAdminWaiverQr;
       window.verifySubscriberAdmin = verifySubscriberAdmin;
       window.adminVerifySubscriberNow = verifySubscriberAdmin;
       window.sendSubscriberVerifyEmailAdmin = sendSubscriberVerifyEmailAdmin;

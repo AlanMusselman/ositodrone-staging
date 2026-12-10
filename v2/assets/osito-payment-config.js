@@ -1,59 +1,162 @@
 /* ============================================================================
- * Osito Drone LLC — GoDaddy Payments, Deposit/Full Checkout & POS Engine (v2.0)
+ * Osito Drone LLC — GoDaddy Booking, Pay Links, Waiver & POS Engine (v2.1)
  * Shared across Website 2.0 (2141 Mission St, Suite 201) & Staff Admin Portal
  * ============================================================================ */
 (function() {
   var STORAGE_KEY = 'osito_godaddy_pay_links_v2';
+  var META_STORAGE_KEY = 'osito_godaddy_booking_meta_v2';
   var NTFY_URL = 'https://ntfy.sh/osito_drone_inquiries_8a9f2c4e1b7d';
+
+  var PACKAGE_ORDER = [
+    'dropin',
+    'cohort_student',
+    'flight_club',
+    'evening_event',
+    'party',
+    'lab4',
+    'school6',
+    'kit_addon'
+  ];
+
+  var DEFAULT_META = {
+    calendarPortalUrl: '',
+    waiverUrl: '',
+    bookingEmail: 'info@ositodrone.com'
+  };
 
   var DEFAULT_PACKAGES = {
     dropin: {
       id: 'dropin',
-      name: '4-Station Rotation Pass (90 Min)',
-      subtitle: 'Hover • 3D Sim • Repair/Build • FPV Freestyle (2141 Mission St)',
+      name: 'Daily After-School 4-Station Pass (M–F)',
+      subtitle: 'Mon–Fri 3:30–5:30 PM • Max 12 Pilots/Day • All 4 Stations',
       regularPrice: 45,
       salePrice: 35,
       depositPrice: 35,
       depositLabel: 'Pay Full Pass ($35)',
       allowDepositToggle: false,
+      bookingUrl: '',
       fullPayUrl: '',
-      depositPayUrl: ''
+      depositPayUrl: '',
+      slots: [
+        'Mon 3:30–5:30 PM (After-School Pass)',
+        'Tue 3:30–5:30 PM (After-School Pass)',
+        'Wed 3:30–5:30 PM (After-School Pass)',
+        'Thu 3:30–5:30 PM (After-School Pass)',
+        'Fri 3:30–5:30 PM (After-School Pass)'
+      ]
+    },
+    cohort_student: {
+      id: 'cohort_student',
+      name: '6-Week After-School Cadet Cohort (1 Student)',
+      subtitle: 'Same Weekday Every Week (3:30–5:30 PM) • FAA TRUST + Wings',
+      regularPrice: 395,
+      salePrice: 296,
+      depositPrice: 148,
+      depositLabel: '50% Cohort Hold Deposit ($148)',
+      allowDepositToggle: true,
+      bookingUrl: '',
+      fullPayUrl: '',
+      depositPayUrl: '',
+      slots: [
+        'Mondays (6 Weeks) • 3:30–5:30 PM',
+        'Tuesdays (6 Weeks) • 3:30–5:30 PM',
+        'Wednesdays (6 Weeks) • 3:30–5:30 PM',
+        'Thursdays (6 Weeks) • 3:30–5:30 PM',
+        'Fridays (6 Weeks) • 3:30–5:30 PM'
+      ]
+    },
+    flight_club: {
+      id: 'flight_club',
+      name: 'Founding Flight Club Monthly Pass',
+      subtitle: 'Auto-Pay Membership • M–F After-School Access + Sim Pod',
+      regularPrice: 249,
+      salePrice: 189,
+      depositPrice: 189,
+      depositLabel: 'Start Monthly Membership ($189/mo)',
+      allowDepositToggle: false,
+      bookingUrl: '',
+      fullPayUrl: '',
+      depositPayUrl: '',
+      slots: [
+        'Flexible M–F 3:30–5:30 PM After-School Access'
+      ]
+    },
+    evening_event: {
+      id: 'evening_event',
+      name: 'Evening Events (FPV League & Private Team Nights)',
+      subtitle: 'Mon–Wed/Sun FPV Tickets ($35) • Thu–Fri Private Race Nights ($900 / $450 dep)',
+      regularPrice: 1200,
+      salePrice: 900,
+      depositPrice: 450,
+      depositLabel: '50% Private Event Deposit ($450)',
+      allowDepositToggle: true,
+      bookingUrl: '',
+      fullPayUrl: '',
+      depositPayUrl: '',
+      slots: [
+        'Mon 6:00–8:30 PM — Micro-Whoop League ($35/pilot)',
+        'Tue 6:00–8:30 PM — Micro-Whoop League ($35/pilot)',
+        'Wed 6:00–8:30 PM — Open Fly & Part 107 ($35/pilot)',
+        'Thu 6:00–8:30 PM — Private Team Race Night ($900 / $450 dep)',
+        'Fri 6:00–8:30 PM — Private Team Race Night ($900 / $450 dep)',
+        'Sun 7:00–9:30 PM — Community Open Fly ($35/pilot)'
+      ]
+    },
+    party: {
+      id: 'party',
+      name: 'Weekend VIP Drone Birthday Party (Sat/Sun)',
+      subtitle: 'Exclusive 2-Hr Private Loft • Up to 12 Pilots + Kitchenette (60-Min Reset)',
+      regularPrice: 495,
+      salePrice: 371,
+      depositPrice: 185,
+      depositLabel: '50% Date-Hold Deposit ($185)',
+      allowDepositToggle: true,
+      bookingUrl: '',
+      fullPayUrl: '',
+      depositPayUrl: '',
+      slots: [
+        'Saturday 10:00 AM–12:00 PM',
+        'Saturday 1:00 PM–3:00 PM',
+        'Saturday 4:00 PM–6:00 PM',
+        'Sunday 10:00 AM–12:00 PM',
+        'Sunday 1:00 PM–3:00 PM',
+        'Sunday 4:00 PM–6:00 PM'
+      ]
     },
     lab4: {
       id: 'lab4',
-      name: '2-Hr 4-Station Drone Flight Lab',
-      subtitle: 'Up to 15 Pilots • All 4 Stations + 3 Certified Instructors',
+      name: '2-Hr 4-Station Drone Flight Lab (Groups)',
+      subtitle: 'Up to 15 Pilots • All 4 Stations + Dedicated Coaches',
       regularPrice: 950,
       salePrice: 713,
       depositPrice: 356,
       depositLabel: '50% Reservation Deposit ($356)',
       allowDepositToggle: true,
+      bookingUrl: '',
       fullPayUrl: '',
-      depositPayUrl: ''
+      depositPayUrl: '',
+      slots: [
+        'Weekday Morning (9:30–11:30 AM)',
+        'Weekday Early Afternoon (1:00–3:00 PM)',
+        'Weekend Private Lab'
+      ]
     },
     school6: {
       id: 'school6',
-      name: '6-Week 4-Station After-School Academy',
+      name: '6-Week School / Micro-School Pod (Up to 15)',
       subtitle: 'Up to 15 Pilots • 6 Weekly Sessions ($300/wk Founding Rate)',
       regularPrice: 2400,
       salePrice: 1800,
       depositPrice: 450,
       depositLabel: '25% Cohort Hold Deposit ($450)',
       allowDepositToggle: true,
+      bookingUrl: '',
       fullPayUrl: '',
-      depositPayUrl: ''
-    },
-    party: {
-      id: 'party',
-      name: 'VIP Drone Birthday Party (2-Hr Private Arena)',
-      subtitle: 'Up to 12 Pilots • All 4 Stations + Party Tables & Kitchenette',
-      regularPrice: 495,
-      salePrice: 371,
-      depositPrice: 185,
-      depositLabel: '50% Date-Hold Deposit ($185)',
-      allowDepositToggle: true,
-      fullPayUrl: '',
-      depositPayUrl: ''
+      depositPayUrl: '',
+      slots: [
+        'Mon–Fri School Pod (Custom Schedule)',
+        'Homeschool Co-op Morning Pod (9:30 AM–12:00 PM)'
+      ]
     },
     kit_addon: {
       id: 'kit_addon',
@@ -64,8 +167,12 @@
       depositPrice: 26,
       depositLabel: 'Pay Full Kit Add-On ($26)',
       allowDepositToggle: false,
+      bookingUrl: '',
       fullPayUrl: '',
-      depositPayUrl: ''
+      depositPayUrl: '',
+      slots: [
+        'Bundle With Booked Session / Party'
+      ]
     }
   };
 
@@ -73,7 +180,9 @@
     var out = {};
     for (var k in DEFAULT_PACKAGES) {
       if (Object.prototype.hasOwnProperty.call(DEFAULT_PACKAGES, k)) {
-        out[k] = Object.assign({}, DEFAULT_PACKAGES[k]);
+        out[k] = Object.assign({}, DEFAULT_PACKAGES[k], {
+          slots: Array.isArray(DEFAULT_PACKAGES[k].slots) ? DEFAULT_PACKAGES[k].slots.slice() : []
+        });
       }
     }
     return out;
@@ -81,7 +190,37 @@
 
   function isValidPayUrl(url) {
     var u = String(url || '').trim();
-    return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(u);
+    return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(u);
+  }
+
+  function loadMeta() {
+    var merged = Object.assign({}, DEFAULT_META);
+    try {
+      var raw = localStorage.getItem(META_STORAGE_KEY);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          if (typeof saved.calendarPortalUrl === 'string') merged.calendarPortalUrl = saved.calendarPortalUrl.trim();
+          if (typeof saved.waiverUrl === 'string') merged.waiverUrl = saved.waiverUrl.trim();
+          if (typeof saved.bookingEmail === 'string' && saved.bookingEmail.trim()) merged.bookingEmail = saved.bookingEmail.trim();
+        }
+      }
+    } catch (e) {}
+    return merged;
+  }
+
+  function saveMeta(meta, publishCloud) {
+    var clean = Object.assign({}, DEFAULT_META, meta || {});
+    clean.calendarPortalUrl = String(clean.calendarPortalUrl || '').trim();
+    clean.waiverUrl = String(clean.waiverUrl || '').trim();
+    clean.bookingEmail = String(clean.bookingEmail || 'info@ositodrone.com').trim() || 'info@ositodrone.com';
+    try {
+      localStorage.setItem(META_STORAGE_KEY, JSON.stringify(clean));
+    } catch (e) {}
+    if (publishCloud) {
+      savePayConfig(loadPayConfig(), true, clean);
+    }
+    return clean;
   }
 
   function loadPayConfig() {
@@ -93,6 +232,7 @@
         if (saved && typeof saved === 'object') {
           for (var k in merged) {
             if (saved[k] && typeof saved[k] === 'object') {
+              if (typeof saved[k].bookingUrl === 'string') merged[k].bookingUrl = saved[k].bookingUrl.trim();
               if (typeof saved[k].fullPayUrl === 'string') merged[k].fullPayUrl = saved[k].fullPayUrl.trim();
               if (typeof saved[k].depositPayUrl === 'string') merged[k].depositPayUrl = saved[k].depositPayUrl.trim();
               if (Number(saved[k].salePrice) > 0) merged[k].salePrice = Number(saved[k].salePrice);
@@ -105,7 +245,8 @@
     return merged;
   }
 
-  function savePayConfig(cfg, publishCloud) {
+  function savePayConfig(cfg, publishCloud, metaOverride) {
+    var activeMeta = metaOverride ? saveMeta(metaOverride, false) : loadMeta();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
     } catch (e) {}
@@ -116,17 +257,23 @@
           body: JSON.stringify({
             actionType: 'godaddy_pay_links_config',
             updatedAt: new Date().toISOString(),
-            packages: cfg
+            packages: cfg,
+            meta: activeMeta
           })
         }).catch(function() {});
       } catch (e) {}
     }
+    try {
+      if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('osito:payconfig-updated', { detail: { packages: cfg, meta: activeMeta } }));
+      }
+    } catch (e) {}
     return cfg;
   }
 
   function syncPayConfigFromCloud(onDone) {
     if (typeof fetch !== 'function' || typeof process !== 'undefined') {
-      if (onDone) onDone(loadPayConfig());
+      if (onDone) onDone(loadPayConfig(), loadMeta());
       return;
     }
     try {
@@ -134,11 +281,12 @@
         .then(function(r) { return (r && r.ok) ? r.text() : ''; })
         .then(function(ndjson) {
           if (!ndjson) {
-            if (onDone) onDone(loadPayConfig());
+            if (onDone) onDone(loadPayConfig(), loadMeta());
             return;
           }
           var lines = String(ndjson).split(/\r?\n/);
           var latestCfg = null;
+          var latestMeta = null;
           for (var i = 0; i < lines.length; i++) {
             var ln = lines[i].trim();
             if (!ln) continue;
@@ -148,6 +296,9 @@
                 var data = JSON.parse(evt.message);
                 if (data && data.actionType === 'godaddy_pay_links_config' && data.packages) {
                   latestCfg = data.packages;
+                  if (data.meta && typeof data.meta === 'object') {
+                    latestMeta = data.meta;
+                  }
                 }
               }
             } catch (e) {}
@@ -156,23 +307,30 @@
             var merged = loadPayConfig();
             for (var k in merged) {
               if (latestCfg[k]) {
+                if (typeof latestCfg[k].bookingUrl === 'string') merged[k].bookingUrl = latestCfg[k].bookingUrl.trim();
                 if (typeof latestCfg[k].fullPayUrl === 'string') merged[k].fullPayUrl = latestCfg[k].fullPayUrl.trim();
                 if (typeof latestCfg[k].depositPayUrl === 'string') merged[k].depositPayUrl = latestCfg[k].depositPayUrl.trim();
                 if (Number(latestCfg[k].salePrice) > 0) merged[k].salePrice = Number(latestCfg[k].salePrice);
                 if (Number(latestCfg[k].depositPrice) > 0) merged[k].depositPrice = Number(latestCfg[k].depositPrice);
               }
             }
-            savePayConfig(merged, false);
-            if (onDone) onDone(merged);
+            var mergedMeta = loadMeta();
+            if (latestMeta) {
+              if (typeof latestMeta.calendarPortalUrl === 'string') mergedMeta.calendarPortalUrl = latestMeta.calendarPortalUrl.trim();
+              if (typeof latestMeta.waiverUrl === 'string') mergedMeta.waiverUrl = latestMeta.waiverUrl.trim();
+              if (typeof latestMeta.bookingEmail === 'string' && latestMeta.bookingEmail.trim()) mergedMeta.bookingEmail = latestMeta.bookingEmail.trim();
+            }
+            savePayConfig(merged, false, mergedMeta);
+            if (onDone) onDone(merged, mergedMeta);
           } else if (onDone) {
-            onDone(loadPayConfig());
+            onDone(loadPayConfig(), loadMeta());
           }
         })
         .catch(function() {
-          if (onDone) onDone(loadPayConfig());
+          if (onDone) onDone(loadPayConfig(), loadMeta());
         });
     } catch (e) {
-      if (onDone) onDone(loadPayConfig());
+      if (onDone) onDone(loadPayConfig(), loadMeta());
     }
   }
 
@@ -195,7 +353,7 @@
         status: 'New - Payment Intent',
         deliveryState: clean.pay_link_active ? 'Redirected to GoDaddy Checkout' : 'Needs GoDaddy Pay Link Sent',
         submittedAt: new Date().toISOString(),
-        notes: 'Mode: ' + (clean.payment_mode || 'Deposit')
+        notes: 'Slot: ' + (clean.preferred_slot || 'Flexible') + ' | Mode: ' + (clean.payment_mode || 'Deposit')
       });
       localStorage.setItem('osito_contact_submissions_v1', JSON.stringify(inqs));
     } catch (e) {}
@@ -232,16 +390,20 @@
     wrap.setAttribute('aria-modal', 'true');
     wrap.style.cssText = 'display:none; position:fixed; inset:0; z-index:999998; background:rgba(12,16,44,0.86); padding:20px; overflow-y:auto; align-items:center; justify-content:center;';
     wrap.innerHTML =
-      '<div style="max-width:620px; width:100%; margin:auto; background:#FFFFFF; color:#161616; border:3px solid #7077CF; box-shadow:0 20px 50px rgba(0,0,0,0.6); font-family:Roboto,sans-serif;">' +
+      '<div style="max-width:640px; width:100%; margin:auto; background:#FFFFFF; color:#161616; border:3px solid #7077CF; box-shadow:0 20px 50px rgba(0,0,0,0.6); font-family:Roboto,sans-serif;">' +
         '<div style="background:#232A68; color:#FFFFFF; padding:18px 22px; border-bottom:4px solid #10B981; display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">' +
           '<div>' +
-            '<span style="display:inline-block; background:#10B981; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:11px; font-weight:700; padding:3px 9px; letter-spacing:0.06em; text-transform:uppercase;">GODADDY SECURE CHECKOUT • 2141 MISSION ST</span>' +
+            '<span style="display:inline-block; background:#10B981; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:11px; font-weight:700; padding:3px 9px; letter-spacing:0.06em; text-transform:uppercase;">GODADDY BOOKING &amp; CHECKOUT • 2141 MISSION ST</span>' +
             '<h3 id="ositoPayModalTitle" style="font-family:\'Fjalla One\',sans-serif; font-size:24px; margin:6px 0 2px; text-transform:uppercase; letter-spacing:0.03em;">RESERVE &amp; PAY ONLINE</h3>' +
             '<div id="ositoPayModalSub" style="font-size:13px; color:#EEF0FA;"></div>' +
           '</div>' +
           '<button type="button" id="ositoPayModalClose" style="background:#161616; color:#FFFFFF; border:1px solid #7077CF; font-family:\'Fjalla One\',sans-serif; font-size:14px; padding:6px 12px; cursor:pointer;">CLOSE &times;</button>' +
         '</div>' +
         '<div style="padding:22px;">' +
+          '<div id="ositoLiveCalendarBar" style="display:none; background:#ECFDF5; border:2px solid #059669; padding:12px 14px; margin-bottom:16px; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            '<div style="font-size:12.5px; color:#065F46;"><strong>LIVE GODADDY CALENDAR SLOT PICKER:</strong> Lock your exact Suite 201 time window directly on our live calendar.</div>' +
+            '<a id="ositoLiveCalendarLink" href="#" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:1px solid #047857; padding:8px 14px; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-decoration:none; text-transform:uppercase; white-space:nowrap;">OPEN LIVE CALENDAR &rarr;</a>' +
+          '</div>' +
           '<div style="font-size:12px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:8px;">1. CHOOSE PAYMENT OPTION</div>' +
           '<div id="ositoPayModeGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:8px; margin-bottom:16px;">' +
             '<button type="button" data-pay-mode="deposit" id="ositoPayModeDeposit" style="padding:10px; border:2px solid #232A68; background:#EEF0FA; color:#232A68; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;"></button>' +
@@ -251,19 +413,23 @@
           '<div id="ositoPayStatusBanner" style="background:#EEF0FA; border-left:4px solid #7077CF; padding:10px 12px; font-size:12.5px; color:#232A68; margin-bottom:16px;"></div>' +
           '<div id="ositoPayErrorBox" style="display:none; background:#FEE2E2; border-left:4px solid #EF4444; color:#991B1B; padding:10px 12px; font-size:12.5px; margin-bottom:12px;"></div>' +
           '<form id="ositoPayCheckoutForm" novalidate onsubmit="return false;">' +
+            '<div style="margin-bottom:10px;">' +
+              '<label for="ositoPaySlot" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">2. Preferred Slot / Lane Window *</label>' +
+              '<select id="ositoPaySlot" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px;"></select>' +
+            '</div>' +
             '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">' +
-              '<div><label style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Your Name / School *</label><input id="ositoPayName" type="text" required placeholder="Full Name" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-              '<div><label style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Email Address *</label><input id="ositoPayEmail" type="email" required placeholder="you@example.com" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayName" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Your Name / School *</label><input id="ositoPayName" type="text" required placeholder="Full Name" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayEmail" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Email Address *</label><input id="ositoPayEmail" type="email" required placeholder="you@example.com" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
             '</div>' +
             '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">' +
-              '<div><label style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Phone</label><input id="ositoPayPhone" type="tel" placeholder="(415) 555-0199" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-              '<div><label style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Target Date (Jan 5+)</label><input id="ositoPayDate" type="date" min="2027-01-05" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-              '<div><label style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Pilots</label><input id="ositoPayPilots" type="number" min="1" max="40" value="12" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayPhone" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Phone</label><input id="ositoPayPhone" type="tel" placeholder="(415) 555-0199" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayDate" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Target Date (Jan 5+)</label><input id="ositoPayDate" type="date" min="2027-01-05" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayPilots" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Pilots</label><input id="ositoPayPilots" type="number" min="1" max="40" value="12" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
             '</div>' +
             '<button type="submit" id="ositoPaySubmitBtn" style="width:100%; padding:13px 18px; background:#059669; color:#FFFFFF; border:2px solid #10B981; font-family:\'Fjalla One\',sans-serif; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; margin-top:4px;">PROCEED TO GODADDY CHECKOUT</button>' +
           '</form>' +
           '<div id="ositoPaySuccessBox" style="display:none; background:#EEF0FA; border:2px solid #059669; padding:16px; margin-top:14px; text-align:center;"></div>' +
-          '<div style="margin-top:12px; font-size:11.5px; color:#5E5E5E; text-align:center;">Apple Pay • Google Pay • Visa • Mastercard • Amex • Processed securely via GoDaddy Payments</div>' +
+          '<div style="margin-top:12px; font-size:11.5px; color:#5E5E5E; text-align:center;">Apple Pay • Google Pay • Visa • Mastercard • Amex • Processed securely via GoDaddy Payments • Alerts sent to info@ositodrone.com</div>' +
         '</div>' +
       '</div>';
 
@@ -306,22 +472,28 @@
     var amountDue = activeModalMode === 'deposit' ? activeModalPkg.depositPrice : activeModalPkg.salePrice;
 
     if (activeModalMode === 'invoice') {
-      if (banner) banner.innerHTML = '<strong>School PO / GoDaddy Invoice Mode:</strong> We will email a direct GoDaddy Payment Link / Invoice for <strong>$' + amountDue.toLocaleString() + '</strong> within 24 hours.';
+      if (banner) banner.innerHTML = '<strong>School PO / GoDaddy Invoice Mode:</strong> We will email a direct GoDaddy Payment Link / ACH Invoice for <strong>$' + amountDue.toLocaleString() + '</strong> from <code>info@ositodrone.com</code> within 24 hours.';
       if (submitBtn) submitBtn.textContent = 'REQUEST GODADDY INVOICE ($' + amountDue.toLocaleString() + ')';
     } else if (hasLink) {
-      if (banner) banner.innerHTML = '<strong>Instant GoDaddy Card Checkout Ready:</strong> Clicking below logs your date &amp; opens secure GoDaddy Payments for <strong>$' + amountDue.toLocaleString() + '</strong>.';
+      if (banner) banner.innerHTML = '<strong>Instant GoDaddy Card Checkout Ready:</strong> Clicking below locks your slot request &amp; opens secure GoDaddy Payments for <strong>$' + amountDue.toLocaleString() + '</strong>.';
       if (submitBtn) submitBtn.textContent = 'PAY $' + amountDue.toLocaleString() + ' VIA GODADDY CHECKOUT \u2192';
     } else {
-      if (banner) banner.innerHTML = '<strong>Express Payment Link Dispatch:</strong> Enter your email &amp; preferred date below—our team will immediately send your GoDaddy Pay Link for <strong>$' + amountDue.toLocaleString() + '</strong> (Apple Pay / Card).';
-      if (submitBtn) submitBtn.textContent = 'SEND MY $' + amountDue.toLocaleString() + ' GODADDY PAY LINK';
+      if (banner) banner.innerHTML = '<strong>Express Reservation &amp; GoDaddy Pay Link Dispatch:</strong> Choose your slot &amp; date below—our co-founder team at <code>info@ositodrone.com</code> will confirm your Suite 201 lock &amp; send your GoDaddy Pay Link for <strong>$' + amountDue.toLocaleString() + '</strong>.';
+      if (submitBtn) submitBtn.textContent = 'RESERVE SLOT & SEND $' + amountDue.toLocaleString() + ' PAY LINK';
     }
   }
 
   function openOsitoPaymentModal(pkgId, customOpts) {
     var cfg = loadPayConfig();
+    var meta = loadMeta();
     var pkg = Object.assign({}, cfg[pkgId] || cfg.lab4);
     if (customOpts && Number(customOpts.salePrice) > 0) pkg.salePrice = Number(customOpts.salePrice);
-    if (customOpts && Number(customOpts.depositPrice) > 0) pkg.depositPrice = Number(customOpts.depositPrice);
+    if (customOpts && Number(customOpts.depositPrice) > 0) {
+      pkg.depositPrice = Number(customOpts.depositPrice);
+      if (pkg.depositPrice >= pkg.salePrice) {
+        pkg.allowDepositToggle = false;
+      }
+    }
     activeModalPkg = pkg;
     activeModalMode = pkg.allowDepositToggle ? 'deposit' : 'full';
 
@@ -329,11 +501,38 @@
     document.getElementById('ositoPayModalTitle').textContent = pkg.name;
     document.getElementById('ositoPayModalSub').textContent = pkg.subtitle;
 
+    var calBar = document.getElementById('ositoLiveCalendarBar');
+    var calLink = document.getElementById('ositoLiveCalendarLink');
+    var liveCalUrl = isValidPayUrl(pkg.bookingUrl) ? pkg.bookingUrl : (isValidPayUrl(meta.calendarPortalUrl) ? meta.calendarPortalUrl : '');
+    if (calBar && calLink) {
+      if (liveCalUrl) {
+        calLink.href = liveCalUrl;
+        calBar.style.display = 'flex';
+      } else {
+        calBar.style.display = 'none';
+      }
+    }
+
+    var slotSel = document.getElementById('ositoPaySlot');
+    if (slotSel) {
+      var slots = Array.isArray(pkg.slots) && pkg.slots.length ? pkg.slots : ['Flexible Suite 201 Slot'];
+      slotSel.innerHTML = '';
+      for (var sIdx = 0; sIdx < slots.length; sIdx++) {
+        var opt = document.createElement('option');
+        opt.value = slots[sIdx];
+        opt.textContent = slots[sIdx];
+        slotSel.appendChild(opt);
+      }
+      if (customOpts && customOpts.slot) {
+        slotSel.value = customOpts.slot;
+      }
+    }
+
     var depBtn = document.getElementById('ositoPayModeDeposit');
     var fullBtn = document.getElementById('ositoPayModeFull');
     if (depBtn) {
       depBtn.style.display = pkg.allowDepositToggle ? 'block' : 'none';
-      depBtn.innerHTML = 'PAY DEPOSIT ($' + pkg.depositPrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#5E5E5E; text-transform:none; margin-top:2px;">Hold your date today</div>';
+      depBtn.innerHTML = 'PAY DEPOSIT ($' + pkg.depositPrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#5E5E5E; text-transform:none; margin-top:2px;">Hold your Suite 201 slot</div>';
       depBtn.onclick = function() { activeModalMode = 'deposit'; refreshModalModeUI(); };
     }
     if (fullBtn) {
@@ -349,7 +548,7 @@
     if (pilotsInput) {
       if (customOpts && customOpts.pilots) pilotsInput.value = String(customOpts.pilots);
       else if (pkg.id === 'party') pilotsInput.value = '12';
-      else if (pkg.id === 'dropin') pilotsInput.value = '1';
+      else if (pkg.id === 'dropin' || pkg.id === 'cohort_student' || pkg.id === 'flight_club') pilotsInput.value = '1';
       else pilotsInput.value = '15';
     }
 
@@ -369,6 +568,7 @@
       var phone = (document.getElementById('ositoPayPhone').value || '').trim();
       var dt = (document.getElementById('ositoPayDate').value || '').trim() || 'Flexible (Jan 5+)';
       var pilots = (document.getElementById('ositoPayPilots').value || '12').trim();
+      var slotChosen = (document.getElementById('ositoPaySlot') ? document.getElementById('ositoPaySlot').value : '') || 'Flexible';
 
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         if (errBox) {
@@ -383,40 +583,50 @@
       var hasLink = activeModalMode !== 'invoice' && isValidPayUrl(targetUrl);
       var amt = activeModalMode === 'deposit' ? activeModalPkg.depositPrice : activeModalPkg.salePrice;
       var bookingId = 'PAY-' + Date.now().toString().slice(-4);
+      var latestMeta = loadMeta();
+      var hasWaiver = isValidPayUrl(latestMeta.waiverUrl);
 
       dispatchPaymentIntent({
         actionType: 'contact_form_inquiry',
         booking_id: bookingId,
-        _subject: (hasLink ? 'GoDaddy Checkout Started: ' : 'Send GoDaddy Pay Link: ') + activeModalPkg.name + ' ($' + amt + ') — ' + name,
-        _cc: 'alan@ositodrone.com,' + email,
+        _subject: (hasLink ? 'GoDaddy Checkout Started: ' : 'Suite 201 Slot Request: ') + activeModalPkg.name + ' ($' + amt + ') — ' + name,
+        _cc: email,
         _replyto: email,
         name: name,
         email: email,
         phone: phone || 'N/A',
         package_name: activeModalPkg.name,
+        preferred_slot: slotChosen,
         payment_mode: activeModalMode.toUpperCase() + ' ($' + amt + ')',
         target_date: dt,
         pilots: pilots,
         pay_link_active: hasLink,
-        message: 'Studio 2141 Mission St Booking & Payment Request\nPackage: ' + activeModalPkg.name + '\nPayment Mode: ' + activeModalMode.toUpperCase() + ' ($' + amt + ')\nPreferred Date: ' + dt + '\nPilots: ' + pilots + '\nCheckout Link Active: ' + (hasLink ? targetUrl : 'Not set yet — send GoDaddy Pay Link to ' + email)
+        waiver_note: hasWaiver ? ('Digital Waiver URL: ' + latestMeta.waiverUrl) : 'Send Digital Minor Waiver with confirmation email',
+        message: 'Studio 2141 Mission St Booking & Payment Request\nPackage: ' + activeModalPkg.name + '\nSlot Window: ' + slotChosen + '\nPayment Mode: ' + activeModalMode.toUpperCase() + ' ($' + amt + ')\nPreferred Date: ' + dt + '\nPilots: ' + pilots + '\nCheckout Link Active: ' + (hasLink ? targetUrl : 'Not set yet — send GoDaddy Pay Link to ' + email)
       });
+
+      var waiverHtml = hasWaiver
+        ? '<div style="margin-top:12px;"><a href="' + latestMeta.waiverUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#232A68; color:#FFFFFF; border:2px solid #7077CF; padding:9px 16px; font-family:\'Fjalla One\',sans-serif; font-size:13.5px; text-decoration:none; text-transform:uppercase;">SIGN DIGITAL MINOR WAIVER NOW &rarr;</a></div>'
+        : '<p style="font-size:12px; color:#232A68; margin:10px 0 0;"><strong>Digital Minor Waiver:</strong> Included in your confirmation email from <strong>info@ositodrone.com</strong> (all pilots must have a parent-signed waiver before flight).</p>';
 
       if (hasLink) {
         try { window.open(targetUrl, '_blank', 'noopener'); } catch (e) {}
         if (okBox) {
           okBox.innerHTML =
             '<div style="font-family:\'Fjalla One\',sans-serif; font-size:20px; color:#232A68; margin-bottom:6px;">RESERVATION LOGGED (' + bookingId + ') — OPENING GODADDY CHECKOUT</div>' +
-            '<p style="font-size:13.5px; color:#161616; margin:0 0 12px;">If the GoDaddy payment tab did not open automatically, click below:</p>' +
-            '<a href="' + targetUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:2px solid #10B981; padding:11px 20px; font-family:\'Fjalla One\',sans-serif; font-size:15px; text-decoration:none; text-transform:uppercase;">COMPLETE $' + amt.toLocaleString() + ' PAYMENT ON GODADDY &rarr;</a>';
+            '<p style="font-size:13px; color:#161616; margin:0 0 10px;">Slot: <strong>' + slotChosen.replace(/</g, '&lt;') + '</strong> • Date: <strong>' + dt + '</strong></p>' +
+            '<a href="' + targetUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:2px solid #10B981; padding:11px 20px; font-family:\'Fjalla One\',sans-serif; font-size:15px; text-decoration:none; text-transform:uppercase;">COMPLETE $' + amt.toLocaleString() + ' PAYMENT ON GODADDY &rarr;</a>' +
+            waiverHtml;
           okBox.style.display = 'block';
         }
       } else {
         if (formEl) formEl.style.display = 'none';
         if (okBox) {
           okBox.innerHTML =
-            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:21px; color:#232A68; margin-bottom:6px;">REQUEST RECEIVED (' + bookingId + ')!</div>' +
-            '<p style="font-size:14px; color:#059669; font-weight:700; margin:0 0 6px;">Thank you! We will send your secure GoDaddy Payment Link for $' + amt.toLocaleString() + ' within 24 hours.</p>' +
-            '<p style="font-size:12.5px; color:#5E5E5E; margin:0;">Preferred Date: ' + dt + ' • Pilots: ' + pilots + '</p>';
+            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:21px; color:#232A68; margin-bottom:6px;">SLOT REQUEST RECEIVED (' + bookingId + ')!</div>' +
+            '<p style="font-size:14px; color:#059669; font-weight:700; margin:0 0 6px;">Thank you! Our team at info@ositodrone.com will confirm your slot &amp; send your GoDaddy Payment Link for $' + amt.toLocaleString() + ' within 24 hours.</p>' +
+            '<p style="font-size:12.5px; color:#5E5E5E; margin:0;">Slot: ' + slotChosen.replace(/</g, '&lt;') + ' • Preferred Date: ' + dt + ' • Pilots: ' + pilots + '</p>' +
+            waiverHtml;
           okBox.style.display = 'block';
         }
       }
@@ -428,14 +638,19 @@
 
   window.OSITO_PAYMENT_CONFIG = {
     STORAGE_KEY: STORAGE_KEY,
+    META_STORAGE_KEY: META_STORAGE_KEY,
+    PACKAGE_ORDER: PACKAGE_ORDER,
+    DEFAULT_META: DEFAULT_META,
     DEFAULT_PACKAGES: DEFAULT_PACKAGES,
     load: loadPayConfig,
     save: savePayConfig,
+    loadMeta: loadMeta,
+    saveMeta: saveMeta,
     syncFromCloud: syncPayConfigFromCloud,
     isValidPayUrl: isValidPayUrl
   };
   window.openOsitoPaymentModal = openOsitoPaymentModal;
 
-  // Auto-sync latest GoDaddy Pay Links from cloud on page load
+  // Auto-sync latest GoDaddy Booking & Pay Links from cloud on page load
   syncPayConfigFromCloud();
 })();
