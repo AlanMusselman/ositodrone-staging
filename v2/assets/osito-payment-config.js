@@ -351,7 +351,7 @@
         message: clean.message || '',
         recipient: 'info@ositodrone.com',
         status: 'New - Payment Intent',
-        deliveryState: clean.pay_link_active ? 'Redirected to GoDaddy Checkout' : 'Needs GoDaddy Pay Link Sent',
+        deliveryState: clean.pay_link_active ? 'Redirected to Online Checkout' : 'Needs Payment Link Sent',
         submittedAt: new Date().toISOString(),
         notes: 'Slot: ' + (clean.preferred_slot || 'Flexible') + ' | Mode: ' + (clean.payment_mode || 'Deposit')
       });
@@ -393,7 +393,7 @@
       '<div style="max-width:640px; width:100%; margin:auto; background:#FFFFFF; color:#161616; border:3px solid #7077CF; box-shadow:0 20px 50px rgba(0,0,0,0.6); font-family:Roboto,sans-serif;">' +
         '<div style="background:#232A68; color:#FFFFFF; padding:18px 22px; border-bottom:4px solid #10B981; display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">' +
           '<div>' +
-            '<span style="display:inline-block; background:#10B981; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:11px; font-weight:700; padding:3px 9px; letter-spacing:0.06em; text-transform:uppercase;">GODADDY BOOKING &amp; CHECKOUT • 2141 MISSION ST</span>' +
+            '<span style="display:inline-block; background:#10B981; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:11px; font-weight:700; padding:3px 9px; letter-spacing:0.06em; text-transform:uppercase;">SECURE ONLINE BOOKING &amp; CHECKOUT • 2141 MISSION ST</span>' +
             '<h3 id="ositoPayModalTitle" style="font-family:\'Fjalla One\',sans-serif; font-size:24px; margin:6px 0 2px; text-transform:uppercase; letter-spacing:0.03em;">RESERVE &amp; PAY ONLINE</h3>' +
             '<div id="ositoPayModalSub" style="font-size:13px; color:#EEF0FA;"></div>' +
           '</div>' +
@@ -401,14 +401,14 @@
         '</div>' +
         '<div style="padding:22px;">' +
           '<div id="ositoLiveCalendarBar" style="display:none; background:#ECFDF5; border:2px solid #059669; padding:12px 14px; margin-bottom:16px; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
-            '<div style="font-size:12.5px; color:#065F46;"><strong>LIVE GODADDY CALENDAR SLOT PICKER:</strong> Lock your exact Suite 201 time window directly on our live calendar.</div>' +
+            '<div style="font-size:12.5px; color:#065F46;"><strong>LIVE BOOKING CALENDAR:</strong> Lock your exact Suite 201 time window directly on our live calendar.</div>' +
             '<a id="ositoLiveCalendarLink" href="#" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:1px solid #047857; padding:8px 14px; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-decoration:none; text-transform:uppercase; white-space:nowrap;">OPEN LIVE CALENDAR &rarr;</a>' +
           '</div>' +
           '<div style="font-size:12px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:8px;">1. CHOOSE PAYMENT OPTION</div>' +
           '<div id="ositoPayModeGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:8px; margin-bottom:16px;">' +
             '<button type="button" data-pay-mode="deposit" id="ositoPayModeDeposit" style="padding:10px; border:2px solid #232A68; background:#EEF0FA; color:#232A68; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;"></button>' +
             '<button type="button" data-pay-mode="full" id="ositoPayModeFull" style="padding:10px; border:2px solid #E2E2E2; background:#F6F6F6; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;"></button>' +
-            '<button type="button" data-pay-mode="invoice" id="ositoPayModeInvoice" style="padding:10px; border:2px solid #E2E2E2; background:#F6F6F6; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;">SCHOOL PO / INVOICE<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#5E5E5E; text-transform:none; margin-top:2px;">Request GoDaddy Invoice</div></button>' +
+            '<button type="button" data-pay-mode="invoice" id="ositoPayModeInvoice" style="padding:10px; border:2px solid #E2E2E2; background:#F6F6F6; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;">SCHOOL PO / INVOICE<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#5E5E5E; text-transform:none; margin-top:2px;">Request Secure Invoice</div></button>' +
           '</div>' +
           '<div id="ositoPayStatusBanner" style="background:#EEF0FA; border-left:4px solid #7077CF; padding:10px 12px; font-size:12.5px; color:#232A68; margin-bottom:16px;"></div>' +
           '<div id="ositoPayErrorBox" style="display:none; background:#FEE2E2; border-left:4px solid #EF4444; color:#991B1B; padding:10px 12px; font-size:12.5px; margin-bottom:12px;"></div>' +
@@ -426,10 +426,10 @@
               '<div><label for="ositoPayDate" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Target Date (Jan 5+)</label><input id="ositoPayDate" type="date" min="2027-01-05" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
               '<div><label for="ositoPayPilots" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Pilots</label><input id="ositoPayPilots" type="number" min="1" max="40" value="12" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
             '</div>' +
-            '<button type="submit" id="ositoPaySubmitBtn" style="width:100%; padding:13px 18px; background:#059669; color:#FFFFFF; border:2px solid #10B981; font-family:\'Fjalla One\',sans-serif; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; margin-top:4px;">PROCEED TO GODADDY CHECKOUT</button>' +
+            '<button type="submit" id="ositoPaySubmitBtn" style="width:100%; padding:13px 18px; background:#059669; color:#FFFFFF; border:2px solid #10B981; font-family:\'Fjalla One\',sans-serif; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; margin-top:4px;">PROCEED TO SECURE CHECKOUT</button>' +
           '</form>' +
           '<div id="ositoPaySuccessBox" style="display:none; background:#EEF0FA; border:2px solid #059669; padding:16px; margin-top:14px; text-align:center;"></div>' +
-          '<div style="margin-top:12px; font-size:11.5px; color:#5E5E5E; text-align:center;">Apple Pay • Google Pay • Visa • Mastercard • Amex • Processed securely via GoDaddy Payments • Alerts sent to info@ositodrone.com</div>' +
+          '<div style="margin-top:12px; font-size:11.5px; color:#5E5E5E; text-align:center;">Apple Pay • Google Pay • Visa • Mastercard • Amex • Encrypted Online Checkout • Alerts sent to info@ositodrone.com</div>' +
         '</div>' +
       '</div>';
 
@@ -472,13 +472,13 @@
     var amountDue = activeModalMode === 'deposit' ? activeModalPkg.depositPrice : activeModalPkg.salePrice;
 
     if (activeModalMode === 'invoice') {
-      if (banner) banner.innerHTML = '<strong>School PO / GoDaddy Invoice Mode:</strong> We will email a direct GoDaddy Payment Link / ACH Invoice for <strong>$' + amountDue.toLocaleString() + '</strong> from <code>info@ositodrone.com</code> within 24 hours.';
-      if (submitBtn) submitBtn.textContent = 'REQUEST GODADDY INVOICE ($' + amountDue.toLocaleString() + ')';
+      if (banner) banner.innerHTML = '<strong>School PO / Secure Invoice Mode:</strong> We will email a direct Online Payment Link / ACH Invoice for <strong>$' + amountDue.toLocaleString() + '</strong> from <code>info@ositodrone.com</code> within 24 hours.';
+      if (submitBtn) submitBtn.textContent = 'REQUEST SECURE INVOICE ($' + amountDue.toLocaleString() + ')';
     } else if (hasLink) {
-      if (banner) banner.innerHTML = '<strong>Instant GoDaddy Card Checkout Ready:</strong> Clicking below locks your slot request &amp; opens secure GoDaddy Payments for <strong>$' + amountDue.toLocaleString() + '</strong>.';
-      if (submitBtn) submitBtn.textContent = 'PAY $' + amountDue.toLocaleString() + ' VIA GODADDY CHECKOUT \u2192';
+      if (banner) banner.innerHTML = '<strong>Instant Online Card Checkout Ready:</strong> Clicking below locks your slot request &amp; opens secure online checkout for <strong>$' + amountDue.toLocaleString() + '</strong>.';
+      if (submitBtn) submitBtn.textContent = 'PAY $' + amountDue.toLocaleString() + ' VIA SECURE CHECKOUT \u2192';
     } else {
-      if (banner) banner.innerHTML = '<strong>Express Reservation &amp; GoDaddy Pay Link Dispatch:</strong> Choose your slot &amp; date below—our co-founder team at <code>info@ositodrone.com</code> will confirm your Suite 201 lock &amp; send your GoDaddy Pay Link for <strong>$' + amountDue.toLocaleString() + '</strong>.';
+      if (banner) banner.innerHTML = '<strong>Express Reservation &amp; Payment Link Dispatch:</strong> Choose your slot &amp; date below—our team at <code>info@ositodrone.com</code> will confirm your Suite 201 lock &amp; send your secure payment link for <strong>$' + amountDue.toLocaleString() + '</strong>.';
       if (submitBtn) submitBtn.textContent = 'RESERVE SLOT & SEND $' + amountDue.toLocaleString() + ' PAY LINK';
     }
   }
@@ -589,7 +589,7 @@
       dispatchPaymentIntent({
         actionType: 'contact_form_inquiry',
         booking_id: bookingId,
-        _subject: (hasLink ? 'GoDaddy Checkout Started: ' : 'Suite 201 Slot Request: ') + activeModalPkg.name + ' ($' + amt + ') — ' + name,
+        _subject: (hasLink ? 'Online Checkout Started: ' : 'Suite 201 Slot Request: ') + activeModalPkg.name + ' ($' + amt + ') — ' + name,
         _cc: email,
         _replyto: email,
         name: name,
@@ -602,7 +602,7 @@
         pilots: pilots,
         pay_link_active: hasLink,
         waiver_note: hasWaiver ? ('Digital Waiver URL: ' + latestMeta.waiverUrl) : 'Send Digital Minor Waiver with confirmation email',
-        message: 'Studio 2141 Mission St Booking & Payment Request\nPackage: ' + activeModalPkg.name + '\nSlot Window: ' + slotChosen + '\nPayment Mode: ' + activeModalMode.toUpperCase() + ' ($' + amt + ')\nPreferred Date: ' + dt + '\nPilots: ' + pilots + '\nCheckout Link Active: ' + (hasLink ? targetUrl : 'Not set yet — send GoDaddy Pay Link to ' + email)
+        message: 'Studio 2141 Mission St Booking & Payment Request\nPackage: ' + activeModalPkg.name + '\nSlot Window: ' + slotChosen + '\nPayment Mode: ' + activeModalMode.toUpperCase() + ' ($' + amt + ')\nPreferred Date: ' + dt + '\nPilots: ' + pilots + '\nCheckout Link Active: ' + (hasLink ? targetUrl : 'Not set yet — send Online Payment Link to ' + email)
       });
 
       var waiverHtml = hasWaiver
@@ -613,9 +613,9 @@
         try { window.open(targetUrl, '_blank', 'noopener'); } catch (e) {}
         if (okBox) {
           okBox.innerHTML =
-            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:20px; color:#232A68; margin-bottom:6px;">RESERVATION LOGGED (' + bookingId + ') — OPENING GODADDY CHECKOUT</div>' +
+            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:20px; color:#232A68; margin-bottom:6px;">RESERVATION LOGGED (' + bookingId + ') — OPENING SECURE CHECKOUT</div>' +
             '<p style="font-size:13px; color:#161616; margin:0 0 10px;">Slot: <strong>' + slotChosen.replace(/</g, '&lt;') + '</strong> • Date: <strong>' + dt + '</strong></p>' +
-            '<a href="' + targetUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:2px solid #10B981; padding:11px 20px; font-family:\'Fjalla One\',sans-serif; font-size:15px; text-decoration:none; text-transform:uppercase;">COMPLETE $' + amt.toLocaleString() + ' PAYMENT ON GODADDY &rarr;</a>' +
+            '<a href="' + targetUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:2px solid #10B981; padding:11px 20px; font-family:\'Fjalla One\',sans-serif; font-size:15px; text-decoration:none; text-transform:uppercase;">COMPLETE $' + amt.toLocaleString() + ' SECURE PAYMENT &rarr;</a>' +
             waiverHtml;
           okBox.style.display = 'block';
         }
@@ -624,7 +624,7 @@
         if (okBox) {
           okBox.innerHTML =
             '<div style="font-family:\'Fjalla One\',sans-serif; font-size:21px; color:#232A68; margin-bottom:6px;">SLOT REQUEST RECEIVED (' + bookingId + ')!</div>' +
-            '<p style="font-size:14px; color:#059669; font-weight:700; margin:0 0 6px;">Thank you! Our team at info@ositodrone.com will confirm your slot &amp; send your GoDaddy Payment Link for $' + amt.toLocaleString() + ' within 24 hours.</p>' +
+            '<p style="font-size:14px; color:#059669; font-weight:700; margin:0 0 6px;">Thank you! Our team at info@ositodrone.com will confirm your slot &amp; send your secure payment link for $' + amt.toLocaleString() + ' within 24 hours.</p>' +
             '<p style="font-size:12.5px; color:#5E5E5E; margin:0;">Slot: ' + slotChosen.replace(/</g, '&lt;') + ' • Preferred Date: ' + dt + ' • Pilots: ' + pilots + '</p>' +
             waiverHtml;
           okBox.style.display = 'block';
