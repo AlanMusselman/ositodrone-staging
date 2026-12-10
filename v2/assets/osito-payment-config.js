@@ -131,7 +131,7 @@
     lab4: {
       id: 'lab4',
       name: '2-Hr 4-Station Drone Flight Lab (Groups)',
-      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • 10% Below SF Avg',
+      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • All 4 Stations',
       regularPrice: 800,
       salePrice: 720,
       depositPrice: 360,
@@ -150,7 +150,7 @@
     school6: {
       id: 'school6',
       name: '6-Week School / Micro-School Pod (Up to 12)',
-      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • $360/wk (10% Below SF Avg)',
+      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • $360/wk',
       regularPrice: 2400,
       salePrice: 2160,
       depositPrice: 540,
@@ -546,7 +546,7 @@
       depBtn.onclick = function() { activeModalMode = 'deposit'; refreshModalModeUI(); };
     }
     if (fullBtn) {
-      fullBtn.innerHTML = 'PAY FULL ($' + pkg.salePrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#059669; text-transform:none; margin-top:2px;">10% Below SF Market Avg</div>';
+      fullBtn.innerHTML = 'PAY FULL ($' + pkg.salePrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#059669; text-transform:none; margin-top:2px;">All-inclusive rate • $0 hidden fees</div>';
       fullBtn.onclick = function() { activeModalMode = 'full'; refreshModalModeUI(); };
     }
     var invBtn = document.getElementById('ositoPayModeInvoice');
