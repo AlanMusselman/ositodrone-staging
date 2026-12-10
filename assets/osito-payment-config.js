@@ -5,6 +5,7 @@
 (function() {
   var STORAGE_KEY = 'osito_godaddy_pay_links_v2';
   var META_STORAGE_KEY = 'osito_godaddy_booking_meta_v2';
+  var PRICING_VERSION = 'sf_10_undercut_v1';
   var NTFY_URL = 'https://ntfy.sh/osito_drone_inquiries_8a9f2c4e1b7d';
 
   var PACKAGE_ORDER = [
@@ -28,10 +29,10 @@
       id: 'dropin',
       name: 'Daily After-School 4-Station Pass (M–F)',
       subtitle: 'Mon–Fri 3:30–5:30 PM • Max 12 Pilots (4:1 Ratio • 3 Trainers)',
-      regularPrice: 45,
-      salePrice: 35,
-      depositPrice: 35,
-      depositLabel: 'Pay Full Pass ($35)',
+      regularPrice: 60,
+      salePrice: 54,
+      depositPrice: 54,
+      depositLabel: 'Pay Full Pass ($54)',
       allowDepositToggle: false,
       allowInvoice: false,
       bookingUrl: '',
@@ -48,11 +49,11 @@
     cohort_student: {
       id: 'cohort_student',
       name: '6-Week After-School Cadet Cohort (1 Student)',
-      subtitle: 'Same Weekday Every Week (3:30–5:30 PM) • 4:1 Ratio (3 Trainers)',
-      regularPrice: 395,
-      salePrice: 296,
-      depositPrice: 148,
-      depositLabel: '50% Cohort Hold Deposit ($148)',
+      subtitle: 'Same Weekday Every Week (3:30–5:30 PM) • $49.50/wk • 4:1 Ratio',
+      regularPrice: 330,
+      salePrice: 297,
+      depositPrice: 149,
+      depositLabel: '50% Cohort Hold Deposit ($149)',
       allowDepositToggle: true,
       allowInvoice: false,
       bookingUrl: '',
@@ -69,11 +70,11 @@
     flight_club: {
       id: 'flight_club',
       name: 'Founding Flight Club Monthly Pass',
-      subtitle: 'Monthly Pass • M–F After-School Access (4:1 Ratio • 3 Trainers)',
-      regularPrice: 249,
-      salePrice: 189,
-      depositPrice: 189,
-      depositLabel: 'Start Monthly Membership ($189/mo)',
+      subtitle: 'Monthly Pass ($0 Reg Fee) • M–F After-School Access (4:1 Ratio)',
+      regularPrice: 250,
+      salePrice: 225,
+      depositPrice: 225,
+      depositLabel: 'Start Monthly Pass ($225/mo — $0 Reg Fee)',
       allowDepositToggle: false,
       allowInvoice: false,
       bookingUrl: '',
@@ -86,33 +87,33 @@
     evening_event: {
       id: 'evening_event',
       name: 'Evening Events (FPV League & Private Team Nights)',
-      subtitle: 'Mon–Wed/Sun FPV ($35) • Thu–Fri Private Night (Up to 12 Pilots • 3 Trainers)',
-      regularPrice: 1200,
-      salePrice: 900,
-      depositPrice: 450,
-      depositLabel: '50% Private Event Deposit ($450)',
+      subtitle: 'Mon–Wed/Sun FPV ($40) • Thu–Fri Private Night ($990 / $495 dep • Up to 12 Pilots)',
+      regularPrice: 1100,
+      salePrice: 990,
+      depositPrice: 495,
+      depositLabel: '50% Private Event Deposit ($495)',
       allowDepositToggle: true,
       allowInvoice: true,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
       slots: [
-        'Mon 6:00–8:30 PM — Micro-Whoop League ($35/pilot)',
-        'Tue 6:00–8:30 PM — Micro-Whoop League ($35/pilot)',
-        'Wed 6:00–8:30 PM — Open Fly & Part 107 ($35/pilot)',
-        'Thu 6:00–8:30 PM — Private Team Race Night ($900 / $450 dep)',
-        'Fri 6:00–8:30 PM — Private Team Race Night ($900 / $450 dep)',
-        'Sun 7:00–9:30 PM — Community Open Fly ($35/pilot)'
+        'Mon 6:00–8:30 PM — Micro-Whoop League ($40/pilot)',
+        'Tue 6:00–8:30 PM — Micro-Whoop League ($40/pilot)',
+        'Wed 6:00–8:30 PM — Open Fly & Part 107 ($40/pilot)',
+        'Thu 6:00–8:30 PM — Private Team Race Night ($990 / $495 dep)',
+        'Fri 6:00–8:30 PM — Private Team Race Night ($990 / $495 dep)',
+        'Sun 7:00–9:30 PM — Community Open Fly ($40/pilot)'
       ]
     },
     party: {
       id: 'party',
       name: 'Weekend VIP Drone Birthday Party (Sat/Sun)',
       subtitle: 'Exclusive 2-Hr Private Loft • Up to 12 Pilots (4:1 Ratio • 3 Trainers)',
-      regularPrice: 495,
-      salePrice: 371,
-      depositPrice: 185,
-      depositLabel: '50% Date-Hold Deposit ($185)',
+      regularPrice: 600,
+      salePrice: 540,
+      depositPrice: 270,
+      depositLabel: '50% Date-Hold Deposit ($270)',
       allowDepositToggle: true,
       allowInvoice: false,
       bookingUrl: '',
@@ -130,11 +131,11 @@
     lab4: {
       id: 'lab4',
       name: '2-Hr 4-Station Drone Flight Lab (Groups)',
-      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • All 4 Stations',
-      regularPrice: 950,
-      salePrice: 713,
-      depositPrice: 356,
-      depositLabel: '50% Reservation Deposit ($356)',
+      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • 10% Below SF Avg',
+      regularPrice: 800,
+      salePrice: 720,
+      depositPrice: 360,
+      depositLabel: '50% Reservation Deposit ($360)',
       allowDepositToggle: true,
       allowInvoice: true,
       bookingUrl: '',
@@ -149,11 +150,11 @@
     school6: {
       id: 'school6',
       name: '6-Week School / Micro-School Pod (Up to 12)',
-      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • $300/wk Founding Rate',
+      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • $360/wk (10% Below SF Avg)',
       regularPrice: 2400,
-      salePrice: 1800,
-      depositPrice: 450,
-      depositLabel: '25% Cohort Hold Deposit ($450)',
+      salePrice: 2160,
+      depositPrice: 540,
+      depositLabel: '25% Cohort Hold Deposit ($540)',
       allowDepositToggle: true,
       allowInvoice: true,
       bookingUrl: '',
@@ -225,8 +226,10 @@
               if (typeof saved[k].bookingUrl === 'string') merged[k].bookingUrl = saved[k].bookingUrl.trim();
               if (typeof saved[k].fullPayUrl === 'string') merged[k].fullPayUrl = saved[k].fullPayUrl.trim();
               if (typeof saved[k].depositPayUrl === 'string') merged[k].depositPayUrl = saved[k].depositPayUrl.trim();
-              if (Number(saved[k].salePrice) > 0) merged[k].salePrice = Number(saved[k].salePrice);
-              if (Number(saved[k].depositPrice) > 0) merged[k].depositPrice = Number(saved[k].depositPrice);
+              if (saved[k].pricingVersion === PRICING_VERSION) {
+                if (Number(saved[k].salePrice) > 0) merged[k].salePrice = Number(saved[k].salePrice);
+                if (Number(saved[k].depositPrice) > 0) merged[k].depositPrice = Number(saved[k].depositPrice);
+              }
             }
           }
         }
@@ -237,8 +240,16 @@
 
   function savePayConfig(cfg, publishCloud, metaOverride) {
     var activeMeta = metaOverride ? saveMeta(metaOverride, false) : loadMeta();
+    var stamped = cloneDefaults();
+    for (var k in stamped) {
+      if (cfg && cfg[k]) {
+        stamped[k] = Object.assign({}, stamped[k], cfg[k], { pricingVersion: PRICING_VERSION });
+      } else {
+        stamped[k].pricingVersion = PRICING_VERSION;
+      }
+    }
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
     } catch (e) {}
     if (publishCloud && typeof fetch === 'function') {
       try {
@@ -246,8 +257,9 @@
           method: 'POST',
           body: JSON.stringify({
             actionType: 'godaddy_pay_links_config',
+            pricingVersion: PRICING_VERSION,
             updatedAt: new Date().toISOString(),
-            packages: cfg,
+            packages: stamped,
             meta: activeMeta
           })
         }).catch(function() {});
@@ -255,10 +267,10 @@
     }
     try {
       if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-        window.dispatchEvent(new CustomEvent('osito:payconfig-updated', { detail: { packages: cfg, meta: activeMeta } }));
+        window.dispatchEvent(new CustomEvent('osito:payconfig-updated', { detail: { packages: stamped, meta: activeMeta } }));
       }
     } catch (e) {}
-    return cfg;
+    return stamped;
   }
 
   function syncPayConfigFromCloud(onDone) {
@@ -277,6 +289,7 @@
           var lines = String(ndjson).split(/\r?\n/);
           var latestCfg = null;
           var latestMeta = null;
+          var latestPricingVer = '';
           for (var i = 0; i < lines.length; i++) {
             var ln = lines[i].trim();
             if (!ln) continue;
@@ -286,6 +299,7 @@
                 var data = JSON.parse(evt.message);
                 if (data && data.actionType === 'godaddy_pay_links_config' && data.packages) {
                   latestCfg = data.packages;
+                  latestPricingVer = data.pricingVersion || '';
                   if (data.meta && typeof data.meta === 'object') {
                     latestMeta = data.meta;
                   }
@@ -300,8 +314,10 @@
                 if (typeof latestCfg[k].bookingUrl === 'string') merged[k].bookingUrl = latestCfg[k].bookingUrl.trim();
                 if (typeof latestCfg[k].fullPayUrl === 'string') merged[k].fullPayUrl = latestCfg[k].fullPayUrl.trim();
                 if (typeof latestCfg[k].depositPayUrl === 'string') merged[k].depositPayUrl = latestCfg[k].depositPayUrl.trim();
-                if (Number(latestCfg[k].salePrice) > 0) merged[k].salePrice = Number(latestCfg[k].salePrice);
-                if (Number(latestCfg[k].depositPrice) > 0) merged[k].depositPrice = Number(latestCfg[k].depositPrice);
+                if (latestPricingVer === PRICING_VERSION || latestCfg[k].pricingVersion === PRICING_VERSION) {
+                  if (Number(latestCfg[k].salePrice) > 0) merged[k].salePrice = Number(latestCfg[k].salePrice);
+                  if (Number(latestCfg[k].depositPrice) > 0) merged[k].depositPrice = Number(latestCfg[k].depositPrice);
+                }
               }
             }
             var mergedMeta = loadMeta();
@@ -530,7 +546,7 @@
       depBtn.onclick = function() { activeModalMode = 'deposit'; refreshModalModeUI(); };
     }
     if (fullBtn) {
-      fullBtn.innerHTML = 'PAY FULL ($' + pkg.salePrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#059669; text-transform:none; margin-top:2px;">25% Off Launch Special</div>';
+      fullBtn.innerHTML = 'PAY FULL ($' + pkg.salePrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#059669; text-transform:none; margin-top:2px;">10% Below SF Market Avg</div>';
       fullBtn.onclick = function() { activeModalMode = 'full'; refreshModalModeUI(); };
     }
     var invBtn = document.getElementById('ositoPayModeInvoice');
