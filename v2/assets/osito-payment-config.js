@@ -27,12 +27,13 @@
     dropin: {
       id: 'dropin',
       name: 'Daily After-School 4-Station Pass (M–F)',
-      subtitle: 'Mon–Fri 3:30–5:30 PM • Max 12 Pilots/Day • All 4 Stations',
+      subtitle: 'Mon–Fri 3:30–5:30 PM • Max 12 Pilots (4:1 Ratio • 3 Trainers)',
       regularPrice: 45,
       salePrice: 35,
       depositPrice: 35,
       depositLabel: 'Pay Full Pass ($35)',
       allowDepositToggle: false,
+      allowInvoice: false,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -47,12 +48,13 @@
     cohort_student: {
       id: 'cohort_student',
       name: '6-Week After-School Cadet Cohort (1 Student)',
-      subtitle: 'Same Weekday Every Week (3:30–5:30 PM) • FAA TRUST + Wings',
+      subtitle: 'Same Weekday Every Week (3:30–5:30 PM) • 4:1 Ratio (3 Trainers)',
       regularPrice: 395,
       salePrice: 296,
       depositPrice: 148,
       depositLabel: '50% Cohort Hold Deposit ($148)',
       allowDepositToggle: true,
+      allowInvoice: false,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -67,12 +69,13 @@
     flight_club: {
       id: 'flight_club',
       name: 'Founding Flight Club Monthly Pass',
-      subtitle: 'Auto-Pay Membership • M–F After-School Access + Sim Pod',
+      subtitle: 'Monthly Pass • M–F After-School Access (4:1 Ratio • 3 Trainers)',
       regularPrice: 249,
       salePrice: 189,
       depositPrice: 189,
       depositLabel: 'Start Monthly Membership ($189/mo)',
       allowDepositToggle: false,
+      allowInvoice: false,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -83,12 +86,13 @@
     evening_event: {
       id: 'evening_event',
       name: 'Evening Events (FPV League & Private Team Nights)',
-      subtitle: 'Mon–Wed/Sun FPV Tickets ($35) • Thu–Fri Private Race Nights ($900 / $450 dep)',
+      subtitle: 'Mon–Wed/Sun FPV ($35) • Thu–Fri Private Night (Up to 12 Pilots • 3 Trainers)',
       regularPrice: 1200,
       salePrice: 900,
       depositPrice: 450,
       depositLabel: '50% Private Event Deposit ($450)',
       allowDepositToggle: true,
+      allowInvoice: true,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -104,12 +108,13 @@
     party: {
       id: 'party',
       name: 'Weekend VIP Drone Birthday Party (Sat/Sun)',
-      subtitle: 'Exclusive 2-Hr Private Loft • Up to 12 Pilots + Kitchenette (60-Min Reset)',
+      subtitle: 'Exclusive 2-Hr Private Loft • Up to 12 Pilots (4:1 Ratio • 3 Trainers)',
       regularPrice: 495,
       salePrice: 371,
       depositPrice: 185,
       depositLabel: '50% Date-Hold Deposit ($185)',
       allowDepositToggle: true,
+      allowInvoice: false,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -125,12 +130,13 @@
     lab4: {
       id: 'lab4',
       name: '2-Hr 4-Station Drone Flight Lab (Groups)',
-      subtitle: 'Up to 15 Pilots • All 4 Stations + Dedicated Coaches',
+      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • All 4 Stations',
       regularPrice: 950,
       salePrice: 713,
       depositPrice: 356,
       depositLabel: '50% Reservation Deposit ($356)',
       allowDepositToggle: true,
+      allowInvoice: true,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -142,13 +148,14 @@
     },
     school6: {
       id: 'school6',
-      name: '6-Week School / Micro-School Pod (Up to 15)',
-      subtitle: 'Up to 15 Pilots • 6 Weekly Sessions ($300/wk Founding Rate)',
+      name: '6-Week School / Micro-School Pod (Up to 12)',
+      subtitle: 'Up to 12 Pilots • 4:1 Ratio (3 Trainers) • $300/wk Founding Rate',
       regularPrice: 2400,
       salePrice: 1800,
       depositPrice: 450,
       depositLabel: '25% Cohort Hold Deposit ($450)',
       allowDepositToggle: true,
+      allowInvoice: true,
       bookingUrl: '',
       fullPayUrl: '',
       depositPayUrl: '',
@@ -387,28 +394,26 @@
             '<div style="font-size:12.5px; color:#065F46;"><strong>LIVE BOOKING CALENDAR:</strong> Lock your exact Suite 201 time window directly on our live calendar.</div>' +
             '<a id="ositoLiveCalendarLink" href="#" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:1px solid #047857; padding:8px 14px; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-decoration:none; text-transform:uppercase; white-space:nowrap;">OPEN LIVE CALENDAR &rarr;</a>' +
           '</div>' +
-          '<div style="font-size:12px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:8px;">1. CHOOSE PAYMENT OPTION</div>' +
+          '<div id="ositoPayModeLabel" style="font-size:12px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:8px;">1. CHOOSE PAYMENT OPTION</div>' +
           '<div id="ositoPayModeGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:8px; margin-bottom:16px;">' +
             '<button type="button" data-pay-mode="deposit" id="ositoPayModeDeposit" style="padding:10px; border:2px solid #232A68; background:#EEF0FA; color:#232A68; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;"></button>' +
             '<button type="button" data-pay-mode="full" id="ositoPayModeFull" style="padding:10px; border:2px solid #E2E2E2; background:#F6F6F6; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;"></button>' +
             '<button type="button" data-pay-mode="invoice" id="ositoPayModeInvoice" style="padding:10px; border:2px solid #E2E2E2; background:#F6F6F6; color:#161616; font-family:\'Fjalla One\',sans-serif; font-size:13px; text-transform:uppercase; cursor:pointer; text-align:left;">SCHOOL PO / INVOICE<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#5E5E5E; text-transform:none; margin-top:2px;">Request Secure Invoice</div></button>' +
           '</div>' +
-          '<div id="ositoPayStatusBanner" style="background:#EEF0FA; border-left:4px solid #7077CF; padding:10px 12px; font-size:12.5px; color:#232A68; margin-bottom:16px;"></div>' +
+          '<div id="ositoPayStatusBanner" style="background:#EEF0FA; border-left:4px solid #7077CF; padding:10px 12px; font-size:12.5px; color:#232A68; margin-bottom:14px;"></div>' +
           '<div id="ositoPayErrorBox" style="display:none; background:#FEE2E2; border-left:4px solid #EF4444; color:#991B1B; padding:10px 12px; font-size:12.5px; margin-bottom:12px;"></div>' +
           '<form id="ositoPayCheckoutForm" novalidate onsubmit="return false;">' +
-            '<div style="margin-bottom:10px;">' +
-              '<label for="ositoPaySlot" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">2. Preferred Slot / Lane Window *</label>' +
-              '<select id="ositoPaySlot" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px;"></select>' +
+            '<div style="display:grid; grid-template-columns:1.5fr 1fr 0.7fr; gap:10px;">' +
+              '<div><label for="ositoPaySlot" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Slot / Time Window *</label><select id="ositoPaySlot" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;"></select></div>' +
+              '<div><label for="ositoPayDate" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Preferred Date</label><input id="ositoPayDate" type="date" min="2027-01-05" style="width:100%; padding:8px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayPilots" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Pilots (Max 12)</label><input id="ositoPayPilots" type="number" min="1" max="12" value="12" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
             '</div>' +
-            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">' +
-              '<div><label for="ositoPayName" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Your Name / School *</label><input id="ositoPayName" type="text" required placeholder="Full Name" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-              '<div><label for="ositoPayEmail" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Email Address *</label><input id="ositoPayEmail" type="email" required placeholder="you@example.com" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr 0.9fr; gap:10px;">' +
+              '<div><label for="ositoPayName" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Full Name *</label><input id="ositoPayName" type="text" required placeholder="Parent or Organizer" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayEmail" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Email Address *</label><input id="ositoPayEmail" type="email" required placeholder="you@example.com" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
+              '<div><label for="ositoPayPhone" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Phone (Optional)</label><input id="ositoPayPhone" type="tel" placeholder="(415) 555-0199" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
             '</div>' +
-            '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">' +
-              '<div><label for="ositoPayPhone" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Phone</label><input id="ositoPayPhone" type="tel" placeholder="(415) 555-0199" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-              '<div><label for="ositoPayDate" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Target Date (Jan 5+)</label><input id="ositoPayDate" type="date" min="2027-01-05" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-              '<div><label for="ositoPayPilots" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Pilots</label><input id="ositoPayPilots" type="number" min="1" max="40" value="12" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13.5px; margin-bottom:10px;" /></div>' +
-            '</div>' +
+            '<div style="font-size:11.5px; color:#5E5E5E; margin:0 0 8px;">Max 12 pilots per session &bull; <strong>4:1 training ratio (3 trainers)</strong> &bull; All drones &amp; gear supplied</div>' +
             '<button type="submit" id="ositoPaySubmitBtn" style="width:100%; padding:13px 18px; background:#059669; color:#FFFFFF; border:2px solid #10B981; font-family:\'Fjalla One\',sans-serif; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; margin-top:4px;">PROCEED TO SECURE CHECKOUT</button>' +
           '</form>' +
           '<div id="ositoPaySuccessBox" style="display:none; background:#EEF0FA; border:2px solid #059669; padding:16px; margin-top:14px; text-align:center;"></div>' +
@@ -511,8 +516,14 @@
       }
     }
 
+    var modeLbl = document.getElementById('ositoPayModeLabel');
+    var modeGrid = document.getElementById('ositoPayModeGrid');
     var depBtn = document.getElementById('ositoPayModeDeposit');
     var fullBtn = document.getElementById('ositoPayModeFull');
+    var showModeGrid = Boolean(pkg.allowDepositToggle || pkg.allowInvoice);
+    if (modeLbl) modeLbl.style.display = showModeGrid ? 'block' : 'none';
+    if (modeGrid) modeGrid.style.display = showModeGrid ? 'grid' : 'none';
+
     if (depBtn) {
       depBtn.style.display = pkg.allowDepositToggle ? 'block' : 'none';
       depBtn.innerHTML = 'PAY DEPOSIT ($' + pkg.depositPrice.toLocaleString() + ')<div style="font-family:Roboto,sans-serif; font-size:11px; font-weight:400; color:#5E5E5E; text-transform:none; margin-top:2px;">Hold your Suite 201 slot</div>';
@@ -524,15 +535,16 @@
     }
     var invBtn = document.getElementById('ositoPayModeInvoice');
     if (invBtn) {
+      invBtn.style.display = pkg.allowInvoice ? 'block' : 'none';
       invBtn.onclick = function() { activeModalMode = 'invoice'; refreshModalModeUI(); };
     }
 
     var pilotsInput = document.getElementById('ositoPayPilots');
     if (pilotsInput) {
-      if (customOpts && customOpts.pilots) pilotsInput.value = String(customOpts.pilots);
-      else if (pkg.id === 'party') pilotsInput.value = '12';
-      else if (pkg.id === 'dropin' || pkg.id === 'cohort_student' || pkg.id === 'flight_club') pilotsInput.value = '1';
-      else pilotsInput.value = '15';
+      var rawPilots = (customOpts && customOpts.pilots)
+        ? Number(customOpts.pilots)
+        : ((pkg.id === 'dropin' || pkg.id === 'cohort_student' || pkg.id === 'flight_club') ? 1 : 12);
+      pilotsInput.value = String(Math.min(12, Math.max(1, rawPilots || 12)));
     }
 
     var errBox = document.getElementById('ositoPayErrorBox');
@@ -550,7 +562,8 @@
       var email = (document.getElementById('ositoPayEmail').value || '').trim().toLowerCase();
       var phone = (document.getElementById('ositoPayPhone').value || '').trim();
       var dt = (document.getElementById('ositoPayDate').value || '').trim() || 'Flexible (Jan 5+)';
-      var pilots = (document.getElementById('ositoPayPilots').value || '12').trim();
+      var pilotsNum = Math.min(12, Math.max(1, parseInt(document.getElementById('ositoPayPilots').value || '12', 10) || 12));
+      var pilots = String(pilotsNum);
       var slotChosen = (document.getElementById('ositoPaySlot') ? document.getElementById('ositoPaySlot').value : '') || 'Flexible';
 
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
