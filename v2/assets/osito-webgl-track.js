@@ -273,112 +273,128 @@
     }
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
+
+    var p0 = trackCurve.getPointAt(0);
+    var t0 = trackCurve.getTangentAt(0);
+    var flatT0 = new THREE.Vector3(t0.x, 0, t0.z).normalize();
+    var yaw0 = Math.atan2(flatT0.x, flatT0.z);
+
+    var stripGroup = new THREE.Group();
+    stripGroup.position.set(p0.x, 0.008, p0.z);
+    stripGroup.rotation.set(0, yaw0, 0);
+
     var strip = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.2, 0.8),
+      new THREE.PlaneGeometry(2.7, 0.72),
       new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32, polygonOffset: true, polygonOffsetFactor: -1 })
     );
     strip.rotation.x = -Math.PI / 2;
-    var p0 = trackCurve.getPointAt(0);
-    var t0 = trackCurve.getTangentAt(0);
-    strip.position.set(p0.x, 0.012, p0.z);
-    strip.rotation.z = -Math.atan2(t0.x, t0.z);
-    scene.add(strip);
+    stripGroup.add(strip);
+    scene.add(stripGroup);
   }
   createCheckeredStrip();
 
-  // Anodized Charcoal Aluminum Gates with Restrained White/Indigo/Emerald LEDs
+  // Anodized Charcoal Aluminum Gates — strictly plumb vertical (0 deg pitch/roll) and flush on oak floor (y = 0)
   var gateAccentColors = [0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf, 0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf];
   var metalMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.42, metalness: 0.65 });
 
   for (var gi = 0; gi < 8; gi++) {
     var u = gi / 8;
     var pos = trackCurve.getPointAt(u);
-    var tan = trackCurve.getTangentAt(u).normalize();
+    var tan = trackCurve.getTangentAt(u);
+    var flatTan = new THREE.Vector3(tan.x, 0, tan.z).normalize();
+    var yaw = Math.atan2(flatTan.x, flatTan.z);
     var colorHex = gateAccentColors[gi];
 
     var gateGroup = new THREE.Group();
-    gateGroup.position.copy(pos);
-    gateGroup.lookAt(pos.clone().add(tan));
+    gateGroup.position.set(pos.x, 0, pos.z);
+    gateGroup.rotation.set(0, yaw, 0);
 
     var ledMat = new THREE.MeshBasicMaterial({ color: colorHex });
 
     if (gi === 0) {
-      // Architectural Start/Finish Arch anchored cleanly onto the oak planks
+      // Architectural Start/Finish Arch anchored cleanly onto the oak planks (y = 0)
       var archW = 2.6;
       var archH = pos.y + 1.05;
-      var floorOffset = -pos.y;
 
       var leftPillar = new THREE.Mesh(new THREE.BoxGeometry(0.11, archH, 0.11), metalMat);
-      leftPillar.position.set(-archW / 2, floorOffset + archH / 2, 0);
+      leftPillar.position.set(-archW / 2, archH / 2, 0);
       gateGroup.add(leftPillar);
 
       var rightPillar = new THREE.Mesh(new THREE.BoxGeometry(0.11, archH, 0.11), metalMat);
-      rightPillar.position.set(archW / 2, floorOffset + archH / 2, 0);
+      rightPillar.position.set(archW / 2, archH / 2, 0);
       gateGroup.add(rightPillar);
 
       var topBeam = new THREE.Mesh(new THREE.BoxGeometry(archW + 0.18, 0.12, 0.14), metalMat);
-      topBeam.position.set(0, floorOffset + archH, 0);
+      topBeam.position.set(0, archH, 0);
       gateGroup.add(topBeam);
 
       // Clean recessed LED trim strip inside the arch
       var stripL = new THREE.Mesh(new THREE.BoxGeometry(0.028, archH - 0.18, 0.03), ledMat);
-      stripL.position.set(-archW / 2 + 0.06, floorOffset + archH / 2, 0);
+      stripL.position.set(-archW / 2 + 0.06, archH / 2, 0);
       gateGroup.add(stripL);
 
       var stripR = new THREE.Mesh(new THREE.BoxGeometry(0.028, archH - 0.18, 0.03), ledMat);
-      stripR.position.set(archW / 2 - 0.06, floorOffset + archH / 2, 0);
+      stripR.position.set(archW / 2 - 0.06, archH / 2, 0);
       gateGroup.add(stripR);
 
       var stripTop = new THREE.Mesh(new THREE.BoxGeometry(archW - 0.12, 0.032, 0.03), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
-      stripTop.position.set(0, floorOffset + archH - 0.065, 0);
+      stripTop.position.set(0, archH - 0.065, 0);
       gateGroup.add(stripTop);
 
       var baseL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), metalMat);
-      baseL.position.set(-archW / 2, floorOffset + 0.025, 0);
+      baseL.position.set(-archW / 2, 0.025, 0);
       gateGroup.add(baseL);
 
       var baseR = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), metalMat);
-      baseR.position.set(archW / 2, floorOffset + 0.025, 0);
+      baseR.position.set(archW / 2, 0.025, 0);
       gateGroup.add(baseR);
     } else if (gi % 2 === 1) {
-      // Matte Black Ring Frame + Crisp Inner Light Ring
-      var ringR = 1.15;
+      // Matte Black Ring Frame + Crisp Inner Light Ring built upward from y = 0
+      var ringR = 1.10;
+      var ringCenterY = Math.max(pos.y, ringR + 0.16);
+
       var outerRing = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.052, 12, 40), metalMat);
+      outerRing.position.set(0, ringCenterY, 0);
       gateGroup.add(outerRing);
 
       var innerLed = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.016, 8, 40), ledMat);
+      innerLed.position.set(0, ringCenterY, 0);
       gateGroup.add(innerLed);
 
-      var standH = Math.max(0.15, pos.y - ringR);
+      var standH = ringCenterY - ringR - 0.04;
       var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.05, standH, 10), metalMat);
-      stand.position.set(0, -ringR - standH / 2, 0);
+      stand.position.set(0, 0.05 + standH / 2, 0);
       gateGroup.add(stand);
 
       var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.05, 14), metalMat);
-      foot.position.set(0, -pos.y + 0.025, 0);
+      foot.position.set(0, 0.025, 0);
       gateGroup.add(foot);
     } else {
-      // Anodized Hexagonal Gate + Inner LED Trim
-      var hexR = 1.24;
+      // Anodized Flat-Top Hexagonal Gate + Inner LED Trim built upward from y = 0
+      var hexR = 1.18;
+      var hexCenterY = Math.max(pos.y, hexR * 0.866 + 0.16);
+
       var hexOuter = new THREE.Mesh(new THREE.TorusGeometry(hexR, 0.054, 8, 6), metalMat);
+      hexOuter.position.set(0, hexCenterY, 0);
       gateGroup.add(hexOuter);
 
       var hexLed = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.016, 6, 6), ledMat);
+      hexLed.position.set(0, hexCenterY, 0);
       gateGroup.add(hexLed);
 
-      var hStand = Math.max(0.15, pos.y - hexR * 0.86);
+      var hStand = hexCenterY - hexR * 0.866 - 0.04;
       var post = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.048, hStand, 8), metalMat);
-      post.position.set(0, -hexR * 0.86 - hStand / 2, 0);
+      post.position.set(0, 0.05 + hStand / 2, 0);
       gateGroup.add(post);
 
       var hFoot = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.05, 0.36), metalMat);
-      hFoot.position.set(0, -pos.y + 0.025, 0);
+      hFoot.position.set(0, 0.025, 0);
       gateGroup.add(hFoot);
     }
 
     if (gi % 2 === 0 || gi === 1) {
       var gateLight = new THREE.PointLight(colorHex, 0.85, 6.5, 1.8);
-      gateLight.position.set(0, -pos.y * 0.35, 0);
+      gateLight.position.set(0, pos.y * 0.65, 0);
       gateGroup.add(gateLight);
     }
 
