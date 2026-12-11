@@ -42,7 +42,7 @@
   scene.background = new THREE.Color(0x17181d);
   scene.fog = new THREE.FogExp2(0x17181d, 0.013);
 
-  var camera = new THREE.PerspectiveCamera(48, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 120);
+  var camera = new THREE.PerspectiveCamera(42, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 120);
   camera.position.set(-4.2, 1.85, 11.2);
 
   var maxAniso = 4;
@@ -296,6 +296,7 @@
   // Anodized Charcoal Aluminum Gates — strictly plumb vertical (0 deg pitch/roll) and flush on oak floor (y = 0)
   var gateAccentColors = [0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf, 0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf];
   var metalMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.42, metalness: 0.65 });
+  var shadowMat = new THREE.MeshBasicMaterial({ color: 0x0a0b0f, transparent: true, opacity: 0.34, depthWrite: false });
 
   for (var gi = 0; gi < 8; gi++) {
     var u = gi / 8;
@@ -348,8 +349,18 @@
       var baseR = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), metalMat);
       baseR.position.set(archW / 2, 0.025, 0);
       gateGroup.add(baseR);
+
+      var shadowL = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.58), shadowMat);
+      shadowL.rotation.x = -Math.PI / 2;
+      shadowL.position.set(-archW / 2, 0.004, 0);
+      gateGroup.add(shadowL);
+
+      var shadowR = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.58), shadowMat);
+      shadowR.rotation.x = -Math.PI / 2;
+      shadowR.position.set(archW / 2, 0.004, 0);
+      gateGroup.add(shadowR);
     } else if (gi % 2 === 1) {
-      // Matte Black Ring Frame + Crisp Inner Light Ring built upward from y = 0
+      // Matte Black Ring Frame + Crisp Inner Light Ring + Plumb Square Column built upward from y = 0
       var ringR = 1.10;
       var ringCenterY = Math.max(pos.y, ringR + 0.16);
 
@@ -361,16 +372,21 @@
       innerLed.position.set(0, ringCenterY, 0);
       gateGroup.add(innerLed);
 
-      var standH = ringCenterY - ringR - 0.04;
-      var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.05, standH, 10), metalMat);
-      stand.position.set(0, 0.05 + standH / 2, 0);
+      var standH = ringCenterY - ringR - 0.035;
+      var stand = new THREE.Mesh(new THREE.BoxGeometry(0.085, standH, 0.085), metalMat);
+      stand.position.set(0, 0.045 + standH / 2, 0);
       gateGroup.add(stand);
 
-      var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.05, 14), metalMat);
-      foot.position.set(0, 0.025, 0);
+      var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.045, 20), metalMat);
+      foot.position.set(0, 0.0225, 0);
       gateGroup.add(foot);
+
+      var footShadow = new THREE.Mesh(new THREE.CircleGeometry(0.44, 24), shadowMat);
+      footShadow.rotation.x = -Math.PI / 2;
+      footShadow.position.set(0, 0.004, 0);
+      gateGroup.add(footShadow);
     } else {
-      // Anodized Flat-Top Hexagonal Gate + Inner LED Trim built upward from y = 0
+      // Anodized Flat-Top Hexagonal Gate + Inner LED Trim + Plumb Square Column built upward from y = 0
       var hexR = 1.18;
       var hexCenterY = Math.max(pos.y, hexR * 0.866 + 0.16);
 
@@ -382,14 +398,19 @@
       hexLed.position.set(0, hexCenterY, 0);
       gateGroup.add(hexLed);
 
-      var hStand = hexCenterY - hexR * 0.866 - 0.04;
-      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.048, hStand, 8), metalMat);
-      post.position.set(0, 0.05 + hStand / 2, 0);
+      var hStand = hexCenterY - hexR * 0.866 - 0.035;
+      var post = new THREE.Mesh(new THREE.BoxGeometry(0.085, hStand, 0.085), metalMat);
+      post.position.set(0, 0.045 + hStand / 2, 0);
       gateGroup.add(post);
 
-      var hFoot = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.05, 0.36), metalMat);
-      hFoot.position.set(0, 0.025, 0);
+      var hFoot = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.045, 0.40), metalMat);
+      hFoot.position.set(0, 0.0225, 0);
       gateGroup.add(hFoot);
+
+      var hShadow = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.56), shadowMat);
+      hShadow.rotation.x = -Math.PI / 2;
+      hShadow.position.set(0, 0.004, 0);
+      gateGroup.add(hShadow);
     }
 
     if (gi % 2 === 0 || gi === 1) {
@@ -521,16 +542,16 @@
   // 6. Asymmetric 5-Waypoint Camera Choreography (Raceway Framed Right/Open)
   // --------------------------------------------------------------------------
   var CAMERA_SHOTS = [
-    // 0: Start Gate — Hero low sweep framing Start Arch & hardwood on the right
-    { pos: new THREE.Vector3(-4.2, 1.75, 11.4), look: new THREE.Vector3(1.6, 1.35, 3.0) },
+    // 0: Start Gate — Hero level sweep framing Start Arch & hardwood on the right
+    { pos: new THREE.Vector3(-4.2, 1.65, 12.2), look: new THREE.Vector3(1.6, 1.50, 3.0) },
     // 1: 4 Stations — Mid-track view looking right across oak planks & gates
-    { pos: new THREE.Vector3(10.4, 2.55, 6.2), look: new THREE.Vector3(0.5, 1.55, -2.5) },
+    { pos: new THREE.Vector3(10.8, 2.00, 6.4), look: new THREE.Vector3(0.5, 1.60, -2.5) },
     // 2: Programs — High loft corner looking diagonally over the entire race loop
-    { pos: new THREE.Vector3(4.8, 4.20, -11.4), look: new THREE.Vector3(-2.6, 1.30, -1.2) },
+    { pos: new THREE.Vector3(4.8, 3.35, -12.0), look: new THREE.Vector3(-2.6, 1.45, -1.2) },
     // 3: Birthdays — Low sweeping angle past the hexagonal & circular gates
-    { pos: new THREE.Vector3(-11.2, 1.70, -3.6), look: new THREE.Vector3(0.2, 1.45, 3.2) },
+    { pos: new THREE.Vector3(-11.6, 1.65, -3.6), look: new THREE.Vector3(0.2, 1.55, 3.2) },
     // 4: Quick Book — Clean overview of the checkered Start/Finish pit zone
-    { pos: new THREE.Vector3(-7.4, 2.95, 9.2), look: new THREE.Vector3(0.8, 1.25, 3.6) }
+    { pos: new THREE.Vector3(-7.8, 2.30, 9.8), look: new THREE.Vector3(0.8, 1.45, 3.6) }
   ];
 
   var activeSection = 0;
