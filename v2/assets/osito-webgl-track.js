@@ -1,7 +1,7 @@
 /* ============================================================================
- * Osito Drone Studio (2141 Mission St, Suite 201) — WebGL Micro-Drone Race Track
- * Procedural Varnished Hardwood Loft Floor + 8 GlowGates + 2 Ducted Whoops
- * Frame-rate independent dt physics & 5-waypoint scroll camera choreography.
+ * Osito Drone Studio (2141 Mission St, Suite 201) — WebGL Micro-Drone Raceway
+ * Sunlit White-Oak Hardwood Loft Floor + Anodized Aluminum Gates + 2 CUB-75s
+ * Asymmetric camera framing for clean left-anchored editorial typography.
  * ============================================================================ */
 (function() {
   'use strict';
@@ -36,14 +36,14 @@
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.12;
 
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b0e1f);
-  scene.fog = new THREE.FogExp2(0x0b0e1f, 0.019);
+  scene.background = new THREE.Color(0x17181d);
+  scene.fog = new THREE.FogExp2(0x17181d, 0.013);
 
-  var camera = new THREE.PerspectiveCamera(52, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 120);
-  camera.position.set(0, 1.85, 11.5);
+  var camera = new THREE.PerspectiveCamera(48, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 120);
+  camera.position.set(-4.2, 1.85, 11.2);
 
   var maxAniso = 4;
   try {
@@ -51,7 +51,7 @@
   } catch (e) {}
 
   // --------------------------------------------------------------------------
-  // 1. Procedural Varnished Hardwood Floor Textures (Diffuse + Bump + Gloss)
+  // 1. Procedural Satin White-Oak Hardwood Loft Floor (Diffuse + Bump)
   // --------------------------------------------------------------------------
   function buildHardwoodTextures() {
     var size = 1024;
@@ -65,26 +65,25 @@
     bumpCanvas.height = size;
     var bctx = bumpCanvas.getContext('2d');
 
-    // Warm base fill
-    ctx.fillStyle = '#8b572a';
+    ctx.fillStyle = '#b5804f';
     ctx.fillRect(0, 0, size, size);
     bctx.fillStyle = '#888888';
     bctx.fillRect(0, 0, size, size);
 
     var rows = 8;
     var plankH = size / rows;
-    var seed = 1337;
+    var seed = 2141;
     function rand() {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     }
 
     var palette = [
-      [176, 114, 58],
-      [158, 98, 46],
-      [191, 130, 72],
-      [142, 86, 40],
-      [168, 108, 54]
+      [199, 149, 99],
+      [181, 128, 79],
+      [210, 165, 116],
+      [159, 109, 63],
+      [188, 138, 88]
     ];
 
     for (var r = 0; r < rows; r++) {
@@ -93,47 +92,46 @@
       while (x < size) {
         var w = 260 + Math.floor(rand() * 260);
         var col = palette[Math.floor(rand() * palette.length)];
-        var toneShift = Math.floor((rand() - 0.5) * 18);
+        var toneShift = Math.floor((rand() - 0.5) * 16);
         var rr = Math.min(255, Math.max(0, col[0] + toneShift));
-        var gg = Math.min(255, Math.max(0, col[1] + Math.floor(toneShift * 0.75)));
-        var bb = Math.min(255, Math.max(0, col[2] + Math.floor(toneShift * 0.5)));
+        var gg = Math.min(255, Math.max(0, col[1] + Math.floor(toneShift * 0.78)));
+        var bb = Math.min(255, Math.max(0, col[2] + Math.floor(toneShift * 0.55)));
 
         ctx.fillStyle = 'rgb(' + rr + ',' + gg + ',' + bb + ')';
         ctx.fillRect(x, y, w, plankH);
 
-        // Slight plank height variation in bump map
-        var bVal = 132 + Math.floor((rand() - 0.5) * 28);
+        var bVal = 132 + Math.floor((rand() - 0.5) * 24);
         bctx.fillStyle = 'rgb(' + bVal + ',' + bVal + ',' + bVal + ')';
         bctx.fillRect(x, y, w, plankH);
 
-        // Organic longitudinal wood grain streaks
-        for (var g = 0; g < 38; g++) {
+        // Subtle organic wood grain
+        for (var g = 0; g < 44; g++) {
           var gy = y + 3 + rand() * (plankH - 6);
-          var gh = 1 + rand() * 2.2;
+          var gh = 0.8 + rand() * 1.8;
           var dark = rand() > 0.35;
-          ctx.fillStyle = dark ? 'rgba(62, 32, 12, 0.14)' : 'rgba(235, 185, 125, 0.10)';
+          ctx.fillStyle = dark ? 'rgba(72, 42, 18, 0.12)' : 'rgba(244, 212, 168, 0.10)';
           ctx.beginPath();
           ctx.moveTo(x + 2, gy);
           var midX = x + w * 0.5;
-          var bend = (rand() - 0.5) * 5;
+          var bend = (rand() - 0.5) * 4;
           ctx.quadraticCurveTo(midX, gy + bend, x + w - 2, gy);
           ctx.lineTo(x + w - 2, gy + gh);
           ctx.quadraticCurveTo(midX, gy + bend + gh, x + 2, gy + gh);
           ctx.closePath();
           ctx.fill();
 
-          bctx.fillStyle = dark ? 'rgba(95,95,95,0.25)' : 'rgba(170,170,170,0.18)';
+          bctx.fillStyle = dark ? 'rgba(100,100,100,0.22)' : 'rgba(166,166,166,0.16)';
           bctx.fillRect(x + 2, gy, w - 4, 1);
         }
 
-        // Subtle plank seam bevels
-        ctx.fillStyle = 'rgba(28, 14, 5, 0.72)';
-        ctx.fillRect(x, y, w, 2);
-        ctx.fillRect(x, y, 2, plankH);
+        // Crisp bevel seams
+        ctx.fillStyle = 'rgba(42, 24, 10, 0.55)';
+        ctx.fillRect(x, y, w, 1.8);
+        ctx.fillRect(x, y, 1.8, plankH);
 
-        bctx.fillStyle = '#222222';
-        bctx.fillRect(x, y, w, 2.5);
-        bctx.fillRect(x, y, 2.5, plankH);
+        bctx.fillStyle = '#262626';
+        bctx.fillRect(x, y, w, 2);
+        bctx.fillRect(x, y, 2, plankH);
 
         x += w;
       }
@@ -159,28 +157,44 @@
   var floorMat = new THREE.MeshStandardMaterial({
     map: woodTex.map,
     bumpMap: woodTex.bumpMap,
-    bumpScale: 0.025,
-    roughness: 0.30,
-    metalness: 0.08
+    bumpScale: 0.02,
+    roughness: 0.28,
+    metalness: 0.06
   });
-  var floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), floorMat);
+  var floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), floorMat);
   floorMesh.rotation.x = -Math.PI / 2;
   floorMesh.position.y = 0;
   scene.add(floorMesh);
 
-  // Subtle Suite 201 loft perimeter framing & overhead beams
+  // --------------------------------------------------------------------------
+  // 2. Mission District Loft Architecture (Steel Beams, Daylight Windows, Net)
+  // --------------------------------------------------------------------------
   var loftGroup = new THREE.Group();
-  var beamMat = new THREE.MeshStandardMaterial({ color: 0x161926, roughness: 0.7, metalness: 0.3 });
+  var beamMat = new THREE.MeshStandardMaterial({ color: 0x1e2028, roughness: 0.65, metalness: 0.35 });
   for (var bz = -16; bz <= 16; bz += 8) {
-    var beam = new THREE.Mesh(new THREE.BoxGeometry(32, 0.28, 0.32), beamMat);
-    beam.position.set(0, 5.8, bz);
+    var beam = new THREE.Mesh(new THREE.BoxGeometry(34, 0.26, 0.30), beamMat);
+    beam.position.set(0, 5.9, bz);
     loftGroup.add(beam);
   }
-  // Subtle safety-netting grid boundary panels around the raceway
-  var netGridMat = new THREE.LineBasicMaterial({ color: 0x4b539e, transparent: true, opacity: 0.14 });
+
+  // Tall Mission St daylight window panes along far north/west walls
+  var winMat = new THREE.MeshBasicMaterial({ color: 0xf4efe6, transparent: true, opacity: 0.14 });
+  var mullionMat = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.5, metalness: 0.4 });
+  for (var wx = -10; wx <= 10; wx += 5) {
+    var pane = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.8), winMat);
+    pane.position.set(wx, 3.1, -14.8);
+    loftGroup.add(pane);
+
+    var frame = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.08, 0.08), mullionMat);
+    frame.position.set(wx, 5.0, -14.78);
+    loftGroup.add(frame);
+  }
+
+  // Restrained architectural netting grid
+  var netGridMat = new THREE.LineBasicMaterial({ color: 0x8e93da, transparent: true, opacity: 0.10 });
   function addNetWall(w, h, x, y, z, rotY) {
-    var cols = Math.floor(w / 1.2);
-    var rows = Math.floor(h / 1.0);
+    var cols = Math.floor(w / 1.4);
+    var rows = Math.floor(h / 1.1);
     var pts = [];
     for (var c = 0; c <= cols; c++) {
       var lx = -w / 2 + (c / cols) * w;
@@ -197,51 +211,51 @@
     lines.rotation.y = rotY;
     loftGroup.add(lines);
   }
-  addNetWall(30, 5.2, 0, 2.6, -14.5, 0);
-  addNetWall(30, 5.2, 0, 2.6, 14.5, 0);
+  addNetWall(30, 5.2, 0, 2.6, -14.4, 0);
+  addNetWall(30, 5.2, 0, 2.6, 14.4, 0);
   addNetWall(29, 5.2, -15, 2.6, 0, Math.PI / 2);
   addNetWall(29, 5.2, 15, 2.6, 0, Math.PI / 2);
   scene.add(loftGroup);
 
   // --------------------------------------------------------------------------
-  // 2. Lighting (Warm Overhead Loft Spots + Ambient Fill)
+  // 3. Sunlit Studio Lighting (Warm Daylight Key + Cool Sky Fill)
   // --------------------------------------------------------------------------
-  var hemiLight = new THREE.HemisphereLight(0x8e93da, 0x2a1a0d, 0.85);
+  var hemiLight = new THREE.HemisphereLight(0xeef0fa, 0x4a321c, 1.05);
   scene.add(hemiLight);
 
-  var dirLight = new THREE.DirectionalLight(0xffe6c2, 1.05);
-  dirLight.position.set(6, 11, 8);
+  var dirLight = new THREE.DirectionalLight(0xfff2dc, 1.55);
+  dirLight.position.set(7, 12, 9);
   scene.add(dirLight);
 
-  var fillLight = new THREE.DirectionalLight(0x7077cf, 0.55);
-  fillLight.position.set(-9, 7, -6);
+  var fillLight = new THREE.DirectionalLight(0x9ea5e8, 0.55);
+  fillLight.position.set(-10, 7, -8);
   scene.add(fillLight);
 
   // --------------------------------------------------------------------------
-  // 3. Closed 3D Micro-Drone Race Track Spline + 8 Glowing LED Gates
+  // 4. Micro-Drone Race Track Spline + Painted Floor Line + Anodized Gates
   // --------------------------------------------------------------------------
   var trackWaypoints = [
-    new THREE.Vector3(0.0, 1.15, 7.6),
-    new THREE.Vector3(5.6, 1.55, 6.4),
-    new THREE.Vector3(8.8, 2.25, 1.6),
-    new THREE.Vector3(7.4, 1.35, -4.6),
-    new THREE.Vector3(2.2, 2.55, -8.2),
-    new THREE.Vector3(-4.8, 1.65, -7.2),
-    new THREE.Vector3(-8.8, 1.25, -1.8),
-    new THREE.Vector3(-6.4, 2.10, 4.8)
+    new THREE.Vector3(0.8, 1.15, 7.2),
+    new THREE.Vector3(6.2, 1.55, 5.8),
+    new THREE.Vector3(9.2, 2.20, 1.0),
+    new THREE.Vector3(7.5, 1.35, -4.8),
+    new THREE.Vector3(2.2, 2.45, -8.2),
+    new THREE.Vector3(-4.6, 1.60, -7.0),
+    new THREE.Vector3(-8.6, 1.25, -1.6),
+    new THREE.Vector3(-5.8, 2.05, 4.8)
   ];
   var trackCurve = new THREE.CatmullRomCurve3(trackWaypoints, true, 'catmullrom', 0.5);
 
-  // Glowing floor guide line hugging the hardwood floor directly under the track
+  // Crisp studio tape/paint line flush on the oak hardwood floor
   var floorSamples = [];
-  var sampleCount = 160;
+  var sampleCount = 180;
   for (var si = 0; si <= sampleCount; si++) {
     var pt = trackCurve.getPointAt(si / sampleCount);
-    floorSamples.push(new THREE.Vector3(pt.x, 0.03, pt.z));
+    floorSamples.push(new THREE.Vector3(pt.x, 0.015, pt.z));
   }
   var floorTrackCurve = new THREE.CatmullRomCurve3(floorSamples, true);
-  var floorLineGeo = new THREE.TubeGeometry(floorTrackCurve, 180, 0.045, 6, true);
-  var floorLineMat = new THREE.MeshBasicMaterial({ color: 0x7077cf, transparent: true, opacity: 0.55 });
+  var floorLineGeo = new THREE.TubeGeometry(floorTrackCurve, 180, 0.032, 6, true);
+  var floorLineMat = new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.4, metalness: 0.05 });
   scene.add(new THREE.Mesh(floorLineGeo, floorLineMat));
 
   // Painted Checkered Start/Finish Line on Hardwood Floor under Gate 0
@@ -260,8 +274,8 @@
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     var strip = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.4, 0.85),
-      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -1 })
+      new THREE.PlaneGeometry(3.2, 0.8),
+      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32, polygonOffset: true, polygonOffsetFactor: -1 })
     );
     strip.rotation.x = -Math.PI / 2;
     var p0 = trackCurve.getPointAt(0);
@@ -272,85 +286,98 @@
   }
   createCheckeredStrip();
 
-  // Build 8 Glowing Race Gates along the spline
-  var gateColors = [0x10b981, 0x7077cf, 0xf5b256, 0x10b981, 0x7077cf, 0x10b981, 0xf5b256, 0x7077cf];
-  var baseMat = new THREE.MeshStandardMaterial({ color: 0x1a1d2e, roughness: 0.45, metalness: 0.55 });
+  // Anodized Charcoal Aluminum Gates with Restrained White/Indigo/Emerald LEDs
+  var gateAccentColors = [0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf, 0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf];
+  var metalMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.42, metalness: 0.65 });
 
   for (var gi = 0; gi < 8; gi++) {
     var u = gi / 8;
     var pos = trackCurve.getPointAt(u);
     var tan = trackCurve.getTangentAt(u).normalize();
-    var colorHex = gateColors[gi];
+    var colorHex = gateAccentColors[gi];
 
     var gateGroup = new THREE.Group();
     gateGroup.position.copy(pos);
-    var lookTarget = pos.clone().add(tan);
-    gateGroup.lookAt(lookTarget);
+    gateGroup.lookAt(pos.clone().add(tan));
 
-    var neonMat = new THREE.MeshBasicMaterial({ color: colorHex });
-    var innerCoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 });
+    var ledMat = new THREE.MeshBasicMaterial({ color: colorHex });
 
     if (gi === 0) {
-      // Start/Finish Square Arch anchored to the hardwood floor
+      // Architectural Start/Finish Arch anchored cleanly onto the oak planks
       var archW = 2.6;
       var archH = pos.y + 1.05;
       var floorOffset = -pos.y;
 
-      var leftPost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, archH, 10), neonMat);
-      leftPost.position.set(-archW / 2, floorOffset + archH / 2, 0);
-      gateGroup.add(leftPost);
+      var leftPillar = new THREE.Mesh(new THREE.BoxGeometry(0.11, archH, 0.11), metalMat);
+      leftPillar.position.set(-archW / 2, floorOffset + archH / 2, 0);
+      gateGroup.add(leftPillar);
 
-      var rightPost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, archH, 10), neonMat);
-      rightPost.position.set(archW / 2, floorOffset + archH / 2, 0);
-      gateGroup.add(rightPost);
+      var rightPillar = new THREE.Mesh(new THREE.BoxGeometry(0.11, archH, 0.11), metalMat);
+      rightPillar.position.set(archW / 2, floorOffset + archH / 2, 0);
+      gateGroup.add(rightPillar);
 
-      var topBar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, archW + 0.14, 10), new THREE.MeshBasicMaterial({ color: 0xf5b256 }));
-      topBar.rotation.z = Math.PI / 2;
-      topBar.position.set(0, floorOffset + archH, 0);
-      gateGroup.add(topBar);
+      var topBeam = new THREE.Mesh(new THREE.BoxGeometry(archW + 0.18, 0.12, 0.14), metalMat);
+      topBeam.position.set(0, floorOffset + archH, 0);
+      gateGroup.add(topBeam);
 
-      var basePadL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.08, 0.36), baseMat);
-      basePadL.position.set(-archW / 2, floorOffset + 0.04, 0);
-      gateGroup.add(basePadL);
-      var basePadR = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.08, 0.36), baseMat);
-      basePadR.position.set(archW / 2, floorOffset + 0.04, 0);
-      gateGroup.add(basePadR);
+      // Clean recessed LED trim strip inside the arch
+      var stripL = new THREE.Mesh(new THREE.BoxGeometry(0.028, archH - 0.18, 0.03), ledMat);
+      stripL.position.set(-archW / 2 + 0.06, floorOffset + archH / 2, 0);
+      gateGroup.add(stripL);
+
+      var stripR = new THREE.Mesh(new THREE.BoxGeometry(0.028, archH - 0.18, 0.03), ledMat);
+      stripR.position.set(archW / 2 - 0.06, floorOffset + archH / 2, 0);
+      gateGroup.add(stripR);
+
+      var stripTop = new THREE.Mesh(new THREE.BoxGeometry(archW - 0.12, 0.032, 0.03), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
+      stripTop.position.set(0, floorOffset + archH - 0.065, 0);
+      gateGroup.add(stripTop);
+
+      var baseL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), metalMat);
+      baseL.position.set(-archW / 2, floorOffset + 0.025, 0);
+      gateGroup.add(baseL);
+
+      var baseR = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.05, 0.38), metalMat);
+      baseR.position.set(archW / 2, floorOffset + 0.025, 0);
+      gateGroup.add(baseR);
     } else if (gi % 2 === 1) {
-      // Glowing Circular Race Hoop on Hardwood Floor Stand
+      // Matte Black Ring Frame + Crisp Inner Light Ring
       var ringR = 1.15;
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.048, 12, 36), neonMat);
-      gateGroup.add(ring);
-      var coreRing = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.018, 8, 36), innerCoreMat);
-      gateGroup.add(coreRing);
+      var outerRing = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.052, 12, 40), metalMat);
+      gateGroup.add(outerRing);
+
+      var innerLed = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.016, 8, 40), ledMat);
+      gateGroup.add(innerLed);
 
       var standH = Math.max(0.15, pos.y - ringR);
-      var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, standH, 8), baseMat);
+      var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.05, standH, 10), metalMat);
       stand.position.set(0, -ringR - standH / 2, 0);
       gateGroup.add(stand);
 
-      var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.07, 12), baseMat);
-      foot.position.set(0, -pos.y + 0.035, 0);
+      var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.05, 14), metalMat);
+      foot.position.set(0, -pos.y + 0.025, 0);
       gateGroup.add(foot);
     } else {
-      // Hexagonal / Diamond Gate Frame
+      // Anodized Hexagonal Gate + Inner LED Trim
       var hexR = 1.24;
-      var hex = new THREE.Mesh(new THREE.TorusGeometry(hexR, 0.05, 8, 6), neonMat);
-      gateGroup.add(hex);
-      var hexInner = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.03, 0.018, 6, 6), innerCoreMat);
-      gateGroup.add(hexInner);
+      var hexOuter = new THREE.Mesh(new THREE.TorusGeometry(hexR, 0.054, 8, 6), metalMat);
+      gateGroup.add(hexOuter);
+
+      var hexLed = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.016, 6, 6), ledMat);
+      gateGroup.add(hexLed);
 
       var hStand = Math.max(0.15, pos.y - hexR * 0.86);
-      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, hStand, 8), baseMat);
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.048, hStand, 8), metalMat);
       post.position.set(0, -hexR * 0.86 - hStand / 2, 0);
       gateGroup.add(post);
-      var hFoot = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.36), baseMat);
-      hFoot.position.set(0, -pos.y + 0.03, 0);
+
+      var hFoot = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.05, 0.36), metalMat);
+      hFoot.position.set(0, -pos.y + 0.025, 0);
       gateGroup.add(hFoot);
     }
 
-    // Cast subtle colored pool of light onto the varnished hardwood floor underneath
     if (gi % 2 === 0 || gi === 1) {
-      var gateLight = new THREE.PointLight(colorHex, 1.45, 7.2, 1.7);
+      var gateLight = new THREE.PointLight(colorHex, 0.85, 6.5, 1.8);
       gateLight.position.set(0, -pos.y * 0.35, 0);
       gateGroup.add(gateLight);
     }
@@ -359,20 +386,18 @@
   }
 
   // --------------------------------------------------------------------------
-  // 4. Two Animated Ducted Micro-Whoop Drones (Hero CUB-75 + Rival)
+  // 5. Two Ducted Sub-250g Micro-Whoops (CUB-75 Hero + Rival)
   // --------------------------------------------------------------------------
   function buildMicroWhoop(accentHex) {
     var drone = new THREE.Group();
-    var frameMat = new THREE.MeshStandardMaterial({ color: 0x1b1e2c, roughness: 0.4, metalness: 0.5 });
-    var accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.3, metalness: 0.25, emissive: accentHex, emissiveIntensity: 0.22 });
-    var propMat = new THREE.MeshBasicMaterial({ color: 0xeef0fa, transparent: true, opacity: 0.32, side: THREE.DoubleSide });
+    var frameMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.42, metalness: 0.55 });
+    var accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.32, metalness: 0.2 });
+    var propMat = new THREE.MeshBasicMaterial({ color: 0xf4efe6, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
 
-    // Central canopy
     var canopy = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.065, 0.19), accentMat);
     canopy.position.set(0, 0.025, 0);
     drone.add(canopy);
 
-    // FPV Camera lens
     var cam = new THREE.Mesh(
       new THREE.CylinderGeometry(0.022, 0.022, 0.04, 10),
       new THREE.MeshBasicMaterial({ color: 0x111111 })
@@ -381,9 +406,8 @@
     cam.position.set(0, 0.035, 0.105);
     drone.add(cam);
 
-    // Tail LED beacon
     var tailLed = new THREE.Mesh(
-      new THREE.SphereGeometry(0.024, 8, 8),
+      new THREE.SphereGeometry(0.022, 8, 8),
       new THREE.MeshBasicMaterial({ color: accentHex })
     );
     tailLed.position.set(0, 0.03, -0.11);
@@ -417,11 +441,7 @@
       propDiscs.push(disc);
     }
 
-    var droneLight = new THREE.PointLight(accentHex, 0.9, 4.2, 2.0);
-    droneLight.position.set(0, -0.05, 0);
-    drone.add(droneLight);
-
-    drone.scale.setScalar(1.35);
+    drone.scale.setScalar(1.38);
     scene.add(drone);
     return { group: drone, props: propDiscs };
   }
@@ -429,19 +449,18 @@
   var heroDrone = buildMicroWhoop(0x10b981);
   var wingDrone = buildMicroWhoop(0x7077cf);
 
-  // Glowing motion-trail ribbons behind each drone
   function createTrail(colorHex, segments) {
     var positions = new Float32Array(segments * 3);
     var geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    var mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.72 });
+    var mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.45 });
     var line = new THREE.Line(geo, mat);
     line.frustumCulled = false;
     scene.add(line);
     return { line: line, positions: positions, segments: segments };
   }
-  var heroTrail = createTrail(0x10b981, 28);
-  var wingTrail = createTrail(0x7077cf, 24);
+  var heroTrail = createTrail(0x10b981, 22);
+  var wingTrail = createTrail(0x7077cf, 20);
 
   function updateDroneOnTrack(droneObj, trailObj, progress, speedBoost, timeSec, lateralOffset) {
     var u = ((progress % 1) + 1) % 1;
@@ -452,32 +471,29 @@
 
     var right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
     var finalPos = pos.clone().addScaledVector(right, lateralOffset);
-    finalPos.y += Math.sin(timeSec * 3.8 + lateralOffset * 5) * 0.04;
+    finalPos.y += Math.sin(timeSec * 3.8 + lateralOffset * 5) * 0.035;
 
     droneObj.group.position.copy(finalPos);
-    var target = finalPos.clone().add(tan);
-    droneObj.group.lookAt(target);
+    droneObj.group.lookAt(finalPos.clone().add(tan));
 
-    // Curvature-driven aerodynamic banking roll + forward speed pitch
     var turnCross = tan.x * tanNext.z - tan.z * tanNext.x;
-    var bankAngle = Math.max(-0.55, Math.min(0.55, turnCross * 9.5));
+    var bankAngle = Math.max(-0.52, Math.min(0.52, turnCross * 9.0));
     droneObj.group.rotateZ(bankAngle);
-    droneObj.group.rotateX(0.18 + speedBoost * 0.14);
+    droneObj.group.rotateX(0.18 + speedBoost * 0.12);
 
     for (var p = 0; p < droneObj.props.length; p++) {
       droneObj.props[p].rotation.z += 0.55;
     }
 
-    // Update trailing spline ribbon
     var arr = trailObj.positions;
     var segs = trailObj.segments;
     for (var s = 0; s < segs; s++) {
-      var tu = ((u - (s / segs) * 0.055) % 1 + 1) % 1;
+      var tu = ((u - (s / segs) * 0.045) % 1 + 1) % 1;
       var tp = trackCurve.getPointAt(tu);
       var tt = trackCurve.getTangentAt(tu).normalize();
       var tr = new THREE.Vector3().crossVectors(tt, new THREE.Vector3(0, 1, 0)).normalize();
       tp.addScaledVector(tr, lateralOffset);
-      tp.y += Math.sin(timeSec * 3.8 - s * 0.25 + lateralOffset * 5) * 0.035;
+      tp.y += Math.sin(timeSec * 3.8 - s * 0.25 + lateralOffset * 5) * 0.03;
       arr[s * 3] = tp.x;
       arr[s * 3 + 1] = tp.y;
       arr[s * 3 + 2] = tp.z;
@@ -486,19 +502,19 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Scroll-Driven 5-Section Camera Choreography
+  // 6. Asymmetric 5-Waypoint Camera Choreography (Raceway Framed Right/Open)
   // --------------------------------------------------------------------------
   var CAMERA_SHOTS = [
-    // 0: Start Gate — Low sweeping hero angle over varnished hardwood floor
-    { pos: new THREE.Vector3(-1.4, 1.55, 11.4), look: new THREE.Vector3(1.8, 1.35, 3.2) },
-    // 1: 4 Stations — Mid-track banking angle along slalom corridor
-    { pos: new THREE.Vector3(10.8, 2.55, 5.2), look: new THREE.Vector3(2.2, 1.65, -2.2) },
-    // 2: Programs — Elevated sweeping corner overlooking the whole oak raceway
-    { pos: new THREE.Vector3(5.6, 4.10, -11.2), look: new THREE.Vector3(-2.4, 1.35, -1.6) },
-    // 3: Weekend Birthdays — Low dynamic sweep past the glowing finish arch
-    { pos: new THREE.Vector3(-11.4, 1.70, -4.4), look: new THREE.Vector3(-1.2, 1.45, 3.6) },
+    // 0: Start Gate — Hero low sweep framing Start Arch & hardwood on the right
+    { pos: new THREE.Vector3(-4.2, 1.75, 11.4), look: new THREE.Vector3(1.6, 1.35, 3.0) },
+    // 1: 4 Stations — Mid-track view looking right across oak planks & gates
+    { pos: new THREE.Vector3(10.4, 2.55, 6.2), look: new THREE.Vector3(0.5, 1.55, -2.5) },
+    // 2: Programs — High loft corner looking diagonally over the entire race loop
+    { pos: new THREE.Vector3(4.8, 4.20, -11.4), look: new THREE.Vector3(-2.6, 1.30, -1.2) },
+    // 3: Birthdays — Low sweeping angle past the hexagonal & circular gates
+    { pos: new THREE.Vector3(-11.2, 1.70, -3.6), look: new THREE.Vector3(0.2, 1.45, 3.2) },
     // 4: Quick Book — Clean overview of the checkered Start/Finish pit zone
-    { pos: new THREE.Vector3(-6.2, 2.85, 9.6), look: new THREE.Vector3(0.4, 1.25, 3.8) }
+    { pos: new THREE.Vector3(-7.4, 2.95, 9.2), look: new THREE.Vector3(0.8, 1.25, 3.6) }
   ];
 
   var activeSection = 0;
@@ -545,28 +561,26 @@
     var dt = Math.min(Math.max(rawDt, 0.001), 0.05);
     elapsedSec += dt;
 
-    // Decay scroll speed burst smoothly
     scrollSurge *= Math.pow(0.06, dt);
     var motionScale = reduceMotion ? 0.18 : 1.0;
 
-    heroProgress = (heroProgress + dt * (0.072 + scrollSurge * 0.18) * motionScale) % 1;
-    wingProgress = (wingProgress + dt * (0.066 + scrollSurge * 0.15) * motionScale) % 1;
+    heroProgress = (heroProgress + dt * (0.068 + scrollSurge * 0.16) * motionScale) % 1;
+    wingProgress = (wingProgress + dt * (0.062 + scrollSurge * 0.14) * motionScale) % 1;
 
     updateDroneOnTrack(heroDrone, heroTrail, heroProgress, scrollSurge, elapsedSec, 0.12);
     updateDroneOnTrack(wingDrone, wingTrail, wingProgress, scrollSurge * 0.8, elapsedSec + 1.4, -0.18);
 
-    // Smooth dt-scaled camera glide toward active section waypoint + subtle orbit & pointer parallax
     var shot = CAMERA_SHOTS[activeSection] || CAMERA_SHOTS[0];
-    var orbitX = Math.sin(elapsedSec * 0.35) * 0.38 * motionScale;
-    var orbitY = Math.cos(elapsedSec * 0.28) * 0.14 * motionScale;
+    var orbitX = Math.sin(elapsedSec * 0.32) * 0.32 * motionScale;
+    var orbitY = Math.cos(elapsedSec * 0.25) * 0.12 * motionScale;
     var targetPos = shot.pos.clone();
-    targetPos.x += orbitX + pointerX * 0.35 * motionScale;
-    targetPos.y += orbitY - pointerY * 0.18 * motionScale;
+    targetPos.x += orbitX + pointerX * 0.30 * motionScale;
+    targetPos.y += orbitY - pointerY * 0.16 * motionScale;
 
     var targetLook = shot.look.clone();
-    targetLook.x += pointerX * 0.25 * motionScale;
+    targetLook.x += pointerX * 0.22 * motionScale;
 
-    var damp = 1 - Math.exp(-4.2 * dt);
+    var damp = 1 - Math.exp(-4.0 * dt);
     currentCamPos.lerp(targetPos, damp);
     currentLookAt.lerp(targetLook, damp);
 
