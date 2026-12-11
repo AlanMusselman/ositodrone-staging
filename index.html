@@ -264,22 +264,23 @@
     /* Ultra-Minimal Right Hairline Index Rail */
     #trackHud {
       position: fixed;
-      right: 26px;
+      right: 22px;
       top: 50%;
       transform: translateY(-50%);
       z-index: 90;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 14px;
-      border-right: 1px solid rgba(255, 255, 255, 0.22);
-      padding-right: 12px;
+      gap: 12px;
+      background: rgba(22, 22, 22, 0.68);
+      border-right: 2px solid rgba(255, 255, 255, 0.28);
+      padding: 12px 12px 12px 14px;
     }
 
     .hud-step {
       background: transparent;
       border: 0;
-      color: rgba(255, 255, 255, 0.46);
+      color: rgba(255, 255, 255, 0.72);
       font-family: 'Fjalla One', sans-serif;
       font-size: 12px;
       letter-spacing: 0.08em;
@@ -288,6 +289,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
       transition: color 0.15s ease;
     }
 
