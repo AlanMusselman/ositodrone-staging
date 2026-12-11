@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://formsubmit.co https://ntfy.sh; frame-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
@@ -1009,16 +1009,17 @@
                 <input id="v2BookEmail" class="form-input" type="email" required placeholder="Email Address *" />
               </div>
               <textarea id="v2BookDetails" class="form-textarea" rows="2" required placeholder="Preferred date, program, or school PO details *"></textarea>
+              <input id="v2BookHp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; opacity:0;" />
               <button id="v2BookSubmitBtn" type="submit" class="btn-inline" style="width:100%; padding:8px;">Send Message</button>
             </form>
             <div id="v2BookingSuccess" role="status" aria-live="polite" style="display:none; background:var(--lav); border:1px solid var(--royal); padding:8px; margin-top:8px; font-size:12.5px; color:var(--royal); font-weight:700;">
-              Message sent to info@ositodrone.com. We will reply within 24 hours.
             </div>
           </div>
         </details>
 
         <form id="ositoV2SubscribeForm" novalidate onsubmit="return false;" style="display:flex; gap:6px; margin-top:12px;">
           <input id="v2SubEmail" type="email" required placeholder="Join Jan 5 opening email list..." style="flex:1; padding:7px 10px; border:1px solid #CCCCCC; font-size:12.5px;" />
+          <input id="v2SubHp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; opacity:0;" />
           <button id="v2SubBtn" type="submit" class="btn-inline">Join</button>
         </form>
         <div id="v2SubFeedback" role="status" aria-live="polite" style="display:none; font-size:12px; color:var(--emerald); font-weight:700; margin-top:6px;"></div>
@@ -1033,7 +1034,8 @@
 
   <script src="./assets/three.min.js"></script>
   <script src="./assets/osito-webgl-track.js?v=20261210_plumb2"></script>
-  <script src="./assets/osito-payment-config.js?v=20261210_plumb2"></script>
+  <script src="./assets/osito-leads.js?v=20261210_leads1"></script>
+  <script src="./assets/osito-payment-config.js?v=20261210_leads1"></script>
   <script>
   (function() {
     'use strict';
@@ -1288,36 +1290,17 @@
       window.OSITO_PAYMENT_CONFIG.syncFromCloud(applyMetaButtons);
     }
 
-    // 5. Cloud Relay (FormSubmit + ntfy.sh)
+    // 5. Reliable lead capture (Google Sheet backend via assets/osito-leads.js)
     function isValidEmail(em) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(em || '').trim());
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(em || '').trim());
     }
 
-    function sendV2CloudRelay(payload) {
-      var clean = Object.assign({ _template: 'table', _captcha: 'false' }, payload || {});
-      try {
-        fetch('https://ntfy.sh/osito_drone_inquiries_8a9f2c4e1b7d', {
-          method: 'POST',
-          body: JSON.stringify(clean)
-        }).catch(function() {});
-      } catch (e) {}
-
-      var fsPayload = Object.assign({}, clean);
-      delete fsPayload.actionType;
-      delete fsPayload.to;
-      delete fsPayload.cc;
-      delete fsPayload.recipient;
-      if (!fsPayload.name && fsPayload.email) {
-        fsPayload.name = String(fsPayload.email).split('@')[0];
-      }
-      try {
-        fetch('https://formsubmit.co/ajax/info@ositodrone.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(fsPayload)
-        }).catch(function() {});
-      } catch (e) {}
+    function escV2(v) {
+      return String(v === undefined || v === null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+
+    var pageOpenedAt = Date.now();
 
     var bookForm = document.getElementById('ositoV2BookingForm');
     if (bookForm) {
@@ -1326,54 +1309,54 @@
         var errBox = document.getElementById('v2BookingError');
         var okBox = document.getElementById('v2BookingSuccess');
         var btn = document.getElementById('v2BookSubmitBtn');
+        var hp = document.getElementById('v2BookHp');
         var n = (document.getElementById('v2BookName').value || '').trim();
         var em = (document.getElementById('v2BookEmail').value || '').trim().toLowerCase();
         var msg = (document.getElementById('v2BookDetails').value || '').trim();
 
         if (errBox) errBox.style.display = 'none';
+        if (okBox) okBox.style.display = 'none';
         if (!n || !isValidEmail(em) || !msg) {
           if (errBox) {
-            errBox.textContent = 'Please enter your Name, a valid Email Address, and your message.';
+            errBox.textContent = 'Please enter your name, a valid email address, and your message.';
             errBox.style.display = 'block';
           }
           return false;
         }
 
-        var inqId = 'INQ-' + Date.now().toString().slice(-4);
-        sendV2CloudRelay({
-          actionType: 'contact_form_inquiry',
-          _subject: 'Website 2.0 Inquiry — 2141 Mission St (' + inqId + ')',
-          _cc: em,
-          _replyto: em,
-          inquiry_id: inqId,
-          studio: '2141 Mission St, Suite 201',
-          name: n,
-          email: em,
-          message: msg,
-          submitted_at: new Date().toISOString()
+        var leads = window.OSITO_LEADS;
+        var mailHref = leads
+          ? leads.mailtoHref('Website question from ' + n, [msg, '', 'Name: ' + n, 'Email: ' + em])
+          : 'mailto:info@ositodrone.com';
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+        }
+
+        var sending = leads
+          ? leads.submit('inquiry', { name: n, email: em, message: msg, company_website: hp ? hp.value : '' }, { startedAt: pageOpenedAt })
+          : Promise.resolve({ ok: false, error: 'not_configured' });
+
+        sending.then(function(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Send Message';
+          }
+          if (res && res.ok) {
+            if (okBox) {
+              okBox.innerHTML = 'Message received (' + escV2(res.id) + '). We will reply from info@ositodrone.com within 24 hours. A copy is on its way to ' + escV2(em) + '.';
+              okBox.style.display = 'block';
+            }
+            bookForm.reset();
+            return;
+          }
+          if (errBox) {
+            errBox.innerHTML = escV2(leads ? leads.errorMessage(res) : 'Online sending is not available right now.') +
+              ' <a href="' + escV2(mailHref) + '" style="color:#991B1B; font-weight:700;">Email us instead &rarr;</a>';
+            errBox.style.display = 'block';
+          }
         });
-
-        try {
-          var inqs = JSON.parse(localStorage.getItem('osito_contact_submissions_v1') || '[]');
-          if (!Array.isArray(inqs)) inqs = [];
-          inqs.unshift({
-            id: inqId,
-            name: n,
-            email: em,
-            phone: 'N/A',
-            message: '[Website 2.0 • 2141 Mission St] ' + msg,
-            recipient: 'info@ositodrone.com',
-            status: 'New - Unread',
-            deliveryState: 'Sent to info@ositodrone.com',
-            submittedAt: new Date().toISOString(),
-            notes: ''
-          });
-          localStorage.setItem('osito_contact_submissions_v1', JSON.stringify(inqs));
-        } catch (err) {}
-
-        if (btn) btn.textContent = 'Sent';
-        if (okBox) okBox.style.display = 'block';
-        bookForm.reset();
         return false;
       };
     }
@@ -1385,57 +1368,46 @@
         var emInput = document.getElementById('v2SubEmail');
         var subBtn = document.getElementById('v2SubBtn');
         var fb = document.getElementById('v2SubFeedback');
+        var hp = document.getElementById('v2SubHp');
         var em = (emInput ? emInput.value : '').trim().toLowerCase();
 
+        function showFb(color, html) {
+          if (!fb) return;
+          fb.style.display = 'block';
+          fb.style.color = color;
+          fb.innerHTML = html;
+        }
+
         if (!isValidEmail(em)) {
-          if (fb) {
-            fb.style.display = 'block';
-            fb.style.color = '#DC2626';
-            fb.textContent = 'Please enter a valid email address.';
-          }
+          showFb('#DC2626', 'Please enter a valid email address.');
           return false;
         }
 
-        var subId = 'SUB-' + Date.now().toString().slice(-4);
-        var code = String(Math.floor(100000 + Math.random() * 900000));
-        sendV2CloudRelay({
-          actionType: 'newsletter_verification_email',
-          _subject: 'Website 2.0 Opening List Signup: ' + em,
-          _cc: em,
-          _replyto: em,
-          subscriber_id: subId,
-          name: em.split('@')[0],
-          email: em,
-          verification_code: code,
-          status: 'Verified',
-          message: 'Added to the 2141 Mission St opening list. Reference: ' + code
-        });
-
-        try {
-          var subs = JSON.parse(localStorage.getItem('osito_newsletter_subscribers_v1') || '[]');
-          if (!Array.isArray(subs)) subs = [];
-          subs.unshift({
-            id: subId,
-            email: em,
-            name: em.split('@')[0],
-            segment: '2141 Mission St Studio & Birthdays',
-            status: 'Verified',
-            verifyCode: code,
-            source: 'Website 2.0 Launch Bar',
-            subscribedAt: new Date().toISOString(),
-            verifiedAt: new Date().toISOString(),
-            notes: 'Subscribed via Website 2.0.'
-          });
-          localStorage.setItem('osito_newsletter_subscribers_v1', JSON.stringify(subs));
-        } catch (err) {}
-
-        if (subBtn) subBtn.textContent = 'Joined';
-        if (emInput) emInput.value = '';
-        if (fb) {
-          fb.style.display = 'block';
-          fb.style.color = '#059669';
-          fb.textContent = 'Added ' + em + ' to the 2141 Mission St list.';
+        var leads = window.OSITO_LEADS;
+        if (subBtn) {
+          subBtn.disabled = true;
+          subBtn.textContent = '...';
         }
+        var sending = leads
+          ? leads.submit('signup', { email: em, source: 'Website 2.0 opening list', company_website: hp ? hp.value : '' }, { startedAt: pageOpenedAt })
+          : Promise.resolve({ ok: false, error: 'not_configured' });
+
+        sending.then(function(res) {
+          if (subBtn) {
+            subBtn.disabled = false;
+            subBtn.textContent = 'Join';
+          }
+          if (res && res.ok) {
+            if (emInput) emInput.value = '';
+            showFb('#059669', 'You are on the list. We will email ' + escV2(em) + ' when booking opens.');
+            return;
+          }
+          var mailHref = leads
+            ? leads.mailtoHref('Add me to the opening list', ['Please add ' + em + ' to the Osito Drone Studio opening list.'])
+            : 'mailto:info@ositodrone.com';
+          showFb('#DC2626', escV2(leads ? leads.errorMessage(res) : 'Signup is not available right now.') +
+            ' <a href="' + escV2(mailHref) + '" style="color:#DC2626; font-weight:700;">Email us &rarr;</a>');
+        });
         return false;
       };
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://formsubmit.co https://ntfy.sh https://generativelanguage.googleapis.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://formsubmit.co https://ntfy.sh https://generativelanguage.googleapis.com https://script.google.com https://script.googleusercontent.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
@@ -5401,14 +5401,32 @@ Osito Drone Services | San Francisco, CA</textarea>
         waiverUrl: wavIn ? String(wavIn.value || '').trim() : '',
         bookingEmail: 'info@ositodrone.com'
       };
-      window.OSITO_PAYMENT_CONFIG.save(cfg, Boolean(publishCloud), nextMeta);
+      var savedCfg = window.OSITO_PAYMENT_CONFIG.save(cfg, false, nextMeta);
       renderAdminPaymentsTab();
       var alertEl = document.getElementById('pay-admin-alert');
-      if (alertEl) {
-        alertEl.className = 'admin-alert success';
-        alertEl.textContent = 'Saved GoDaddy Booking URLs, Waiver & Pay Links (' + activeCount + '/' + order.length + ' packages active) and published to Website 2.0 Cloud Sync!';
+      function showPayAlert(kind, text) {
+        if (!alertEl) return;
+        alertEl.className = 'admin-alert ' + kind;
+        alertEl.textContent = text;
         alertEl.style.display = 'block';
       }
+      var summary = activeCount + '/' + order.length + ' packages active';
+      if (!publishCloud || typeof window.OSITO_PAYMENT_CONFIG.publish !== 'function') {
+        showPayAlert('success', 'Saved GoDaddy Booking URLs, Waiver & Pay Links on this computer (' + summary + ').');
+        return;
+      }
+      showPayAlert('success', 'Publishing to the leads Google Sheet...');
+      window.OSITO_PAYMENT_CONFIG.publish(savedCfg, nextMeta).then(function(res) {
+        if (res && res.ok) {
+          showPayAlert('success', 'Published GoDaddy Booking URLs, Waiver & Pay Links to the website (' + summary + '). Live within 10 minutes.');
+        } else if (res && res.error === 'not_configured') {
+          showPayAlert('error', 'Saved on this computer only. The leads backend URL is not set yet in assets/osito-leads.js.');
+        } else if (res && res.error === 'bad_admin_key') {
+          showPayAlert('error', 'Saved on this computer only. Admin publish key was wrong (Leads sheet > Osito Leads > Show admin publish key).');
+        } else {
+          showPayAlert('error', 'Saved on this computer only. Publishing failed (' + ((res && res.error) || 'unknown') + '). You can also edit the Pay Links tab in the leads sheet directly.');
+        }
+      });
     }
 
     function showAdminPosQr(pkgId) {
@@ -5960,6 +5978,7 @@ Osito Drone Services | San Francisco, CA</textarea>
   } catch (err) {}
 })();
 </script>
-<script src="./assets/osito-payment-config.js"></script>
+<script src="./assets/osito-leads.js?v=20261210_leads1"></script>
+  <script src="./assets/osito-payment-config.js?v=20261210_leads1"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   var STORAGE_KEY = 'osito_godaddy_pay_links_v2';
   var META_STORAGE_KEY = 'osito_godaddy_booking_meta_v2';
   var PRICING_VERSION = 'sf_10_undercut_v1';
-  var NTFY_URL = 'https://ntfy.sh/osito_drone_inquiries_8a9f2c4e1b7d';
+  var ADMIN_KEY_STORAGE = 'osito_leads_admin_key_v1';
 
   var PACKAGE_ORDER = [
     'dropin',
@@ -251,20 +251,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
     } catch (e) {}
-    if (publishCloud && typeof fetch === 'function') {
-      try {
-        fetch(NTFY_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            actionType: 'godaddy_pay_links_config',
-            pricingVersion: PRICING_VERSION,
-            updatedAt: new Date().toISOString(),
-            packages: stamped,
-            meta: activeMeta
-          })
-        }).catch(function() {});
-      } catch (e) {}
-    }
+    // publishCloud is handled by publishPayConfig() (returns a Promise with the real result).
     try {
       if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
         window.dispatchEvent(new CustomEvent('osito:payconfig-updated', { detail: { packages: stamped, meta: activeMeta } }));
@@ -273,71 +260,70 @@
     return stamped;
   }
 
+  // Pay links / calendar / waiver come from the private leads Google Sheet
+  // ("Pay Links" + "Settings" tabs), which only the team can edit.
   function syncPayConfigFromCloud(onDone) {
-    if (typeof fetch !== 'function' || typeof process !== 'undefined') {
+    var leads = (typeof window !== 'undefined') ? window.OSITO_LEADS : null;
+    if (!leads || typeof leads.getConfig !== 'function') {
       if (onDone) onDone(loadPayConfig(), loadMeta());
       return;
     }
-    try {
-      fetch(NTFY_URL + '/json?poll=1&since=all')
-        .then(function(r) { return (r && r.ok) ? r.text() : ''; })
-        .then(function(ndjson) {
-          if (!ndjson) {
-            if (onDone) onDone(loadPayConfig(), loadMeta());
-            return;
-          }
-          var lines = String(ndjson).split(/\r?\n/);
-          var latestCfg = null;
-          var latestMeta = null;
-          var latestPricingVer = '';
-          for (var i = 0; i < lines.length; i++) {
-            var ln = lines[i].trim();
-            if (!ln) continue;
-            try {
-              var evt = JSON.parse(ln);
-              if (evt && evt.event === 'message' && evt.message) {
-                var data = JSON.parse(evt.message);
-                if (data && data.actionType === 'godaddy_pay_links_config' && data.packages) {
-                  latestCfg = data.packages;
-                  latestPricingVer = data.pricingVersion || '';
-                  if (data.meta && typeof data.meta === 'object') {
-                    latestMeta = data.meta;
-                  }
-                }
-              }
-            } catch (e) {}
-          }
-          if (latestCfg) {
-            var merged = loadPayConfig();
-            for (var k in merged) {
-              if (latestCfg[k]) {
-                if (typeof latestCfg[k].bookingUrl === 'string') merged[k].bookingUrl = latestCfg[k].bookingUrl.trim();
-                if (typeof latestCfg[k].fullPayUrl === 'string') merged[k].fullPayUrl = latestCfg[k].fullPayUrl.trim();
-                if (typeof latestCfg[k].depositPayUrl === 'string') merged[k].depositPayUrl = latestCfg[k].depositPayUrl.trim();
-                if (latestPricingVer === PRICING_VERSION || latestCfg[k].pricingVersion === PRICING_VERSION) {
-                  if (Number(latestCfg[k].salePrice) > 0) merged[k].salePrice = Number(latestCfg[k].salePrice);
-                  if (Number(latestCfg[k].depositPrice) > 0) merged[k].depositPrice = Number(latestCfg[k].depositPrice);
-                }
-              }
-            }
-            var mergedMeta = loadMeta();
-            if (latestMeta) {
-              if (typeof latestMeta.calendarPortalUrl === 'string') mergedMeta.calendarPortalUrl = latestMeta.calendarPortalUrl.trim();
-              if (typeof latestMeta.waiverUrl === 'string') mergedMeta.waiverUrl = latestMeta.waiverUrl.trim();
-              if (typeof latestMeta.bookingEmail === 'string' && latestMeta.bookingEmail.trim()) mergedMeta.bookingEmail = latestMeta.bookingEmail.trim();
-            }
-            savePayConfig(merged, false, mergedMeta);
-            if (onDone) onDone(merged, mergedMeta);
-          } else if (onDone) {
-            onDone(loadPayConfig(), loadMeta());
-          }
-        })
-        .catch(function() {
-          if (onDone) onDone(loadPayConfig(), loadMeta());
-        });
-    } catch (e) {
-      if (onDone) onDone(loadPayConfig(), loadMeta());
+    leads.getConfig().then(function(data) {
+      if (!data || !data.packages) {
+        if (onDone) onDone(loadPayConfig(), loadMeta());
+        return;
+      }
+      var merged = loadPayConfig();
+      for (var k in merged) {
+        var src = data.packages[k];
+        if (!src) continue;
+        merged[k].bookingUrl = isValidPayUrl(src.bookingUrl) ? String(src.bookingUrl).trim() : '';
+        merged[k].fullPayUrl = isValidPayUrl(src.fullPayUrl) ? String(src.fullPayUrl).trim() : '';
+        merged[k].depositPayUrl = isValidPayUrl(src.depositPayUrl) ? String(src.depositPayUrl).trim() : '';
+        if (Number(src.salePrice) > 0) merged[k].salePrice = Number(src.salePrice);
+        if (Number(src.depositPrice) > 0) merged[k].depositPrice = Number(src.depositPrice);
+      }
+      var mergedMeta = loadMeta();
+      if (data.meta) {
+        mergedMeta.calendarPortalUrl = isValidPayUrl(data.meta.calendarPortalUrl) ? String(data.meta.calendarPortalUrl).trim() : '';
+        mergedMeta.waiverUrl = isValidPayUrl(data.meta.waiverUrl) ? String(data.meta.waiverUrl).trim() : '';
+      }
+      savePayConfig(merged, false, mergedMeta);
+      if (onDone) onDone(merged, mergedMeta);
+    });
+  }
+
+  // Staff Admin publish: writes pay links to the leads sheet. Resolves { ok, error }.
+  function publishPayConfig(cfg, meta) {
+    var leads = (typeof window !== 'undefined') ? window.OSITO_LEADS : null;
+    if (!leads || !leads.isConfigured()) {
+      return Promise.resolve({ ok: false, error: 'not_configured' });
     }
+    var key = '';
+    try { key = localStorage.getItem(ADMIN_KEY_STORAGE) || ''; } catch (e) {}
+    if (!key && typeof window.prompt === 'function') {
+      key = String(window.prompt('Enter the admin publish key (Leads sheet > Osito Leads menu > Show admin publish key):') || '').trim();
+    }
+    if (!key) return Promise.resolve({ ok: false, error: 'bad_admin_key' });
+    var slim = {};
+    for (var k in cfg) {
+      if (!cfg[k]) continue;
+      slim[k] = {
+        name: cfg[k].name,
+        salePrice: cfg[k].salePrice,
+        depositPrice: cfg[k].depositPrice,
+        bookingUrl: cfg[k].bookingUrl,
+        fullPayUrl: cfg[k].fullPayUrl,
+        depositPayUrl: cfg[k].depositPayUrl
+      };
+    }
+    return leads.publishConfig(slim, meta || loadMeta(), key).then(function(res) {
+      try {
+        if (res && res.ok) localStorage.setItem(ADMIN_KEY_STORAGE, key);
+        else if (res && res.error === 'bad_admin_key') localStorage.removeItem(ADMIN_KEY_STORAGE);
+      } catch (e) {}
+      return res;
+    });
   }
 
   function dispatchPaymentIntent(payload) {
@@ -364,26 +350,23 @@
       localStorage.setItem('osito_contact_submissions_v1', JSON.stringify(inqs));
     } catch (e) {}
 
-    try {
-      if (typeof fetch === 'function') {
-        fetch(NTFY_URL, {
-          method: 'POST',
-          body: JSON.stringify(clean)
-        }).catch(function() {});
-
-        var fsPayload = Object.assign({}, clean);
-        delete fsPayload.actionType;
-        delete fsPayload.to;
-        delete fsPayload.cc;
-        delete fsPayload.recipient;
-        delete fsPayload.pay_link_active;
-        fetch('https://formsubmit.co/ajax/info@ositodrone.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(fsPayload)
-        }).catch(function() {});
-      }
-    } catch (e) {}
+    var leads = (typeof window !== 'undefined') ? window.OSITO_LEADS : null;
+    if (!leads || typeof leads.submit !== 'function') {
+      return Promise.resolve({ ok: false, error: 'not_configured' });
+    }
+    return leads.submit('booking', {
+      clientId: clean.booking_id,
+      name: clean.name,
+      email: clean.email,
+      phone: clean.phone,
+      package_name: clean.package_name,
+      preferred_slot: clean.preferred_slot,
+      target_date: clean.target_date,
+      pilots: clean.pilots,
+      payment_mode: clean.payment_mode,
+      checkout_url: clean.checkout_url || '',
+      company_website: clean.company_website || ''
+    }, { startedAt: clean.started_at });
   }
 
   function ensureCheckoutModal() {
@@ -429,6 +412,7 @@
               '<div><label for="ositoPayEmail" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Email Address *</label><input id="ositoPayEmail" type="email" required placeholder="you@example.com" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
               '<div><label for="ositoPayPhone" style="display:block; font-size:11.5px; font-weight:700; color:#232A68; text-transform:uppercase; margin-bottom:4px;">Phone (Optional)</label><input id="ositoPayPhone" type="tel" placeholder="(415) 555-0199" style="width:100%; padding:9px 10px; border:1px solid #8E93DA; background:#F6F6F6; font-size:13px; margin-bottom:10px;" /></div>' +
             '</div>' +
+            '<input id="ositoPayHp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; opacity:0;" />' +
             '<div style="font-size:11.5px; color:#5E5E5E; margin:0 0 8px;">Max 12 pilots per session &bull; <strong>4:1 training ratio (3 trainers)</strong> &bull; All drones &amp; gear supplied</div>' +
             '<button type="submit" id="ositoPaySubmitBtn" style="width:100%; padding:13px 18px; background:#059669; color:#FFFFFF; border:2px solid #10B981; font-family:\'Fjalla One\',sans-serif; font-size:16px; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; margin-top:4px;">PROCEED TO SECURE CHECKOUT</button>' +
           '</form>' +
@@ -449,6 +433,12 @@
 
   var activeModalPkg = null;
   var activeModalMode = 'deposit';
+  var modalOpenedAt = 0;
+
+  function escHtml(v) {
+    return String(v === undefined || v === null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
 
   function refreshModalModeUI() {
     if (!activeModalPkg) return;
@@ -594,57 +584,89 @@
       var targetUrl = activeModalMode === 'deposit' ? activeModalPkg.depositPayUrl : (activeModalMode === 'full' ? activeModalPkg.fullPayUrl : '');
       var hasLink = activeModalMode !== 'invoice' && isValidPayUrl(targetUrl);
       var amt = activeModalMode === 'deposit' ? activeModalPkg.depositPrice : activeModalPkg.salePrice;
-      var bookingId = 'PAY-' + Date.now().toString().slice(-4);
+      var nowD = new Date();
+      var bookingId = 'OS-B' + ('0' + (nowD.getMonth() + 1)).slice(-2) + ('0' + nowD.getDate()).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000);
       var latestMeta = loadMeta();
       var hasWaiver = isValidPayUrl(latestMeta.waiverUrl);
+      var submitBtn = document.getElementById('ositoPaySubmitBtn');
+      var hpEl = document.getElementById('ositoPayHp');
+      var paymentLabel = activeModalMode.toUpperCase() + ' ($' + amt + ')';
 
-      dispatchPaymentIntent({
-        actionType: 'contact_form_inquiry',
+      var sendPromise = dispatchPaymentIntent({
         booking_id: bookingId,
-        _subject: (hasLink ? 'Online Checkout Started: ' : 'Suite 201 Slot Request: ') + activeModalPkg.name + ' ($' + amt + ') — ' + name,
-        _cc: email,
-        _replyto: email,
+        started_at: modalOpenedAt,
+        company_website: hpEl ? hpEl.value : '',
         name: name,
         email: email,
-        phone: phone || 'N/A',
+        phone: phone,
         package_name: activeModalPkg.name,
         preferred_slot: slotChosen,
-        payment_mode: activeModalMode.toUpperCase() + ' ($' + amt + ')',
+        payment_mode: paymentLabel,
         target_date: dt,
         pilots: pilots,
-        pay_link_active: hasLink,
-        waiver_note: hasWaiver ? ('Digital Waiver URL: ' + latestMeta.waiverUrl) : 'Send Digital Minor Waiver with confirmation email',
-        message: 'Studio 2141 Mission St Booking & Payment Request\nPackage: ' + activeModalPkg.name + '\nSlot Window: ' + slotChosen + '\nPayment Mode: ' + activeModalMode.toUpperCase() + ' ($' + amt + ')\nPreferred Date: ' + dt + '\nPilots: ' + pilots + '\nCheckout Link Active: ' + (hasLink ? targetUrl : 'Not set yet — send Online Payment Link to ' + email)
+        checkout_url: hasLink ? targetUrl : ''
       });
 
       var waiverHtml = hasWaiver
-        ? '<div style="margin-top:12px;"><a href="' + latestMeta.waiverUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#232A68; color:#FFFFFF; border:2px solid #7077CF; padding:9px 16px; font-family:\'Fjalla One\',sans-serif; font-size:13.5px; text-decoration:none; text-transform:uppercase;">SIGN DIGITAL MINOR WAIVER NOW &rarr;</a></div>'
+        ? '<div style="margin-top:12px;"><a href="' + escHtml(latestMeta.waiverUrl) + '" target="_blank" rel="noopener" style="display:inline-block; background:#232A68; color:#FFFFFF; border:2px solid #7077CF; padding:9px 16px; font-family:\'Fjalla One\',sans-serif; font-size:13.5px; text-decoration:none; text-transform:uppercase;">SIGN DIGITAL MINOR WAIVER NOW &rarr;</a></div>'
         : '<p style="font-size:12px; color:#232A68; margin:10px 0 0;"><strong>Digital Minor Waiver:</strong> Included in your confirmation email from <strong>info@ositodrone.com</strong> (all pilots must have a parent-signed waiver before flight).</p>';
 
+      var summaryLine = 'Slot: <strong>' + escHtml(slotChosen) + '</strong> &bull; Date: <strong>' + escHtml(dt) + '</strong> &bull; Pilots: <strong>' + escHtml(pilots) + '</strong>';
+
       if (hasLink) {
+        // Open checkout immediately (inside the click) so popup blockers allow it; the request logs in the background.
         try { window.open(targetUrl, '_blank', 'noopener'); } catch (e) {}
         if (okBox) {
           okBox.innerHTML =
-            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:20px; color:#232A68; margin-bottom:6px;">RESERVATION LOGGED (' + bookingId + ') — OPENING SECURE CHECKOUT</div>' +
-            '<p style="font-size:13px; color:#161616; margin:0 0 10px;">Slot: <strong>' + slotChosen.replace(/</g, '&lt;') + '</strong> • Date: <strong>' + dt + '</strong></p>' +
-            '<a href="' + targetUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:2px solid #10B981; padding:11px 20px; font-family:\'Fjalla One\',sans-serif; font-size:15px; text-decoration:none; text-transform:uppercase;">COMPLETE $' + amt.toLocaleString() + ' SECURE PAYMENT &rarr;</a>' +
+            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:20px; color:#232A68; margin-bottom:6px;">OPENING SECURE CHECKOUT (' + bookingId + ')</div>' +
+            '<p style="font-size:13px; color:#161616; margin:0 0 10px;">' + summaryLine + '</p>' +
+            '<a href="' + escHtml(targetUrl) + '" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#FFFFFF; border:2px solid #10B981; padding:11px 20px; font-family:\'Fjalla One\',sans-serif; font-size:15px; text-decoration:none; text-transform:uppercase;">COMPLETE $' + amt.toLocaleString() + ' SECURE PAYMENT &rarr;</a>' +
             waiverHtml;
           okBox.style.display = 'block';
         }
-      } else {
-        if (formEl) formEl.style.display = 'none';
-        if (okBox) {
-          okBox.innerHTML =
-            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:21px; color:#232A68; margin-bottom:6px;">SLOT REQUEST RECEIVED (' + bookingId + ')!</div>' +
-            '<p style="font-size:14px; color:#059669; font-weight:700; margin:0 0 6px;">Thank you! Our team at info@ositodrone.com will confirm your slot &amp; send your secure payment link for $' + amt.toLocaleString() + ' within 24 hours.</p>' +
-            '<p style="font-size:12.5px; color:#5E5E5E; margin:0;">Slot: ' + slotChosen.replace(/</g, '&lt;') + ' • Preferred Date: ' + dt + ' • Pilots: ' + pilots + '</p>' +
-            waiverHtml;
-          okBox.style.display = 'block';
-        }
+        return false;
       }
+
+      // No checkout link yet: wait for the server to confirm the request was saved.
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'SENDING YOUR REQUEST...';
+      }
+      sendPromise.then(function(res) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'PROCEED TO SECURE CHECKOUT';
+        }
+        if (res && res.ok) {
+          if (formEl) formEl.style.display = 'none';
+          if (okBox) {
+            okBox.innerHTML =
+              '<div style="font-family:\'Fjalla One\',sans-serif; font-size:21px; color:#232A68; margin-bottom:6px;">REQUEST RECEIVED (' + escHtml(res.id || bookingId) + ')</div>' +
+              '<p style="font-size:14px; color:#059669; font-weight:700; margin:0 0 6px;">Thanks! A confirmation is on its way to ' + escHtml(email) + '. We will confirm your slot and send your secure payment link for $' + amt.toLocaleString() + ' within 24 hours.</p>' +
+              '<p style="font-size:12.5px; color:#5E5E5E; margin:0;">' + summaryLine + '</p>' +
+              waiverHtml;
+            okBox.style.display = 'block';
+          }
+          return;
+        }
+        var leads = window.OSITO_LEADS;
+        var mailHref = leads ? leads.mailtoHref('Slot request: ' + activeModalPkg.name + ' (' + bookingId + ')', [
+          'Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || '-'), 'Package: ' + activeModalPkg.name,
+          'Slot: ' + slotChosen, 'Preferred date: ' + dt, 'Pilots: ' + pilots, 'Payment: ' + paymentLabel, 'Reference: ' + bookingId
+        ]) : 'mailto:info@ositodrone.com';
+        var msg = leads ? leads.errorMessage(res) : 'Online sending is not available right now. Please email us.';
+        if (errBox) {
+          errBox.innerHTML = escHtml(msg) +
+            ' <a href="' + escHtml(mailHref) + '" style="color:#991B1B; font-weight:700;">Email your request to info@ositodrone.com &rarr;</a>';
+          errBox.style.display = 'block';
+        }
+      });
       return false;
     };
 
+    modalOpenedAt = Date.now();
+    var submitBtnReset = document.getElementById('ositoPaySubmitBtn');
+    if (submitBtnReset) submitBtnReset.disabled = false;
     modal.style.display = 'flex';
   }
 
@@ -659,6 +681,7 @@
     loadMeta: loadMeta,
     saveMeta: saveMeta,
     syncFromCloud: syncPayConfigFromCloud,
+    publish: publishPayConfig,
     isValidPayUrl: isValidPayUrl
   };
   window.openOsitoPaymentModal = openOsitoPaymentModal;
