@@ -14,10 +14,12 @@
 
   // 2) Each website button maps to an Acuity category (exact name) — or, once known,
   //    a specific appointment type ID / catalog link for a one-click jump.
+  //    Cohort (6-session package) and Flight Club (monthly subscription) both redeem
+  //    the same 12-seat After-School class, so all three share one capacity cap.
   var BOOKING_TARGETS = {
     dropin:         { label: 'After-School Drop-In',        category: 'After-School',     typeId: '', url: '' },
     cohort_student: { label: '6-Week Cadet Cohort',         category: 'After-School',     typeId: '', url: '' },
-    flight_club:    { label: 'Monthly Flight Club',         category: 'Flight Club',      typeId: '', url: '' },
+    flight_club:    { label: 'Monthly Flight Club',         category: 'After-School',     typeId: '', url: '' },
     open_fly:       { label: 'Evening Open Fly',            category: 'Evening Open Fly', typeId: '', url: '' },
     evening_event:  { label: 'Private Team Race Night',     category: 'Private Events',   typeId: '', url: '' },
     party:          { label: 'Weekend Birthday Party',      category: 'Private Events',   typeId: '', url: '' },
