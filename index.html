@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' https://*.as.me https://app.acuityscheduling.com https://*.acuityscheduling.com; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
@@ -865,7 +865,7 @@
             </div>
             <div class="sched-right">
               <span class="sched-price">$54</span>
-              <button type="button" class="btn-inline" onclick="openOsitoPaymentModal('dropin')">Reserve</button>
+              <button type="button" class="btn-inline" onclick="ositoBook('dropin')">Reserve</button>
             </div>
           </div>
           <div class="sched-row">
@@ -875,7 +875,7 @@
             </div>
             <div class="sched-right">
               <span class="sched-price">$297</span>
-              <button type="button" class="btn-inline" onclick="openOsitoPaymentModal('cohort_student')">Reserve</button>
+              <button type="button" class="btn-inline" onclick="ositoBook('cohort_student')">Reserve</button>
             </div>
           </div>
           <div class="sched-row">
@@ -885,7 +885,7 @@
             </div>
             <div class="sched-right">
               <span class="sched-price">$225/mo</span>
-              <button type="button" class="btn-inline" onclick="openOsitoPaymentModal('flight_club')">Join</button>
+              <button type="button" class="btn-inline" onclick="ositoBook('flight_club')">Join</button>
             </div>
           </div>
         </div>
@@ -902,7 +902,7 @@
             </div>
             <div class="sched-right">
               <span class="sched-price">$40</span>
-              <button type="button" class="btn-inline" onclick="openOsitoPaymentModal('evening_event', { salePrice: 40, depositPrice: 40, pilots: 1 })">Reserve</button>
+              <button type="button" class="btn-inline" onclick="ositoBook('open_fly')">Reserve</button>
             </div>
           </div>
           <div class="sched-row">
@@ -912,7 +912,7 @@
             </div>
             <div class="sched-right">
               <span class="sched-price">$990</span>
-              <button type="button" class="btn-inline" onclick="openOsitoPaymentModal('evening_event')">Book</button>
+              <button type="button" class="btn-inline" onclick="ositoBook('evening_event')">Request</button>
             </div>
           </div>
           <div class="sched-row" style="border-bottom:0;">
@@ -921,7 +921,7 @@
               <span>Private cohorts up to 12 pilots</span>
             </div>
             <div class="sched-right">
-              <button type="button" class="btn-inline" onclick="openOsitoPaymentModal('lab4')">Group Lab</button>
+              <button type="button" class="btn-inline" onclick="ositoBook('lab4')">Request</button>
             </div>
           </div>
         </div>
@@ -954,7 +954,7 @@
             <li><strong>1:30 – 2:00</strong><span>Cake, pizza &amp; Osito Pilot Wings</span></li>
           </ul>
 
-          <button type="button" onclick="openOsitoPaymentModal('party')" class="btn" style="width:100%;">Reserve a Weekend Slot ($270 Deposit)</button>
+          <button type="button" onclick="ositoBook('party')" class="btn" style="width:100%;">Request a Weekend Slot ($270 Deposit)</button>
         </div>
       </div>
     </section>
@@ -993,36 +993,15 @@
           </div>
         </div>
 
-        <button type="button" id="v2PayEstimateBtn" class="btn" style="width:100%; margin-bottom:8px;">Continue to Checkout &rarr;</button>
+        <button type="button" id="v2PayEstimateBtn" class="btn" style="width:100%; margin-bottom:8px;">Pick a Time &amp; Book &rarr;</button>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a id="v2LiveCalendarPortalBtn" href="#book-now" class="btn btn-white" style="flex:1; border-color:var(--royal); color:var(--royal); padding:8px 12px; font-size:12px;">Open Live Calendar</a>
-          <a id="v2DigitalWaiverBtn" href="#start" style="display:none; flex:1; border-color:var(--charcoal); color:var(--charcoal); padding:8px 12px; font-size:12px;" class="btn btn-white" target="_blank" rel="noopener">Digital Waiver</a>
+          <button type="button" class="btn btn-white" onclick="ositoBook('all')" style="flex:1; border-color:var(--royal); color:var(--royal); padding:8px 12px; font-size:12px;">See All Open Times</button>
+          <button type="button" class="btn btn-white" onclick="ositoBook('party')" style="flex:1; border-color:var(--charcoal); color:var(--charcoal); padding:8px 12px; font-size:12px;">Plan a Birthday</button>
         </div>
-
-        <details class="po-details">
-          <summary><span>Questions or School Purchase Order?</span><span>+</span></summary>
-          <div style="margin-top:10px;">
-            <div id="v2BookingError" role="alert" style="display:none; background:#FEE2E2; border-left:3px solid #EF4444; color:#991B1B; padding:7px 9px; font-size:12px; margin-bottom:8px;"></div>
-            <form id="ositoV2BookingForm" novalidate onsubmit="return false;">
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <input id="v2BookName" class="form-input" type="text" required placeholder="Your Name / School *" />
-                <input id="v2BookEmail" class="form-input" type="email" required placeholder="Email Address *" />
-              </div>
-              <textarea id="v2BookDetails" class="form-textarea" rows="2" required placeholder="Preferred date, program, or school PO details *"></textarea>
-              <input id="v2BookHp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; opacity:0;" />
-              <button id="v2BookSubmitBtn" type="submit" class="btn-inline" style="width:100%; padding:8px;">Send Message</button>
-            </form>
-            <div id="v2BookingSuccess" role="status" aria-live="polite" style="display:none; background:var(--lav); border:1px solid var(--royal); padding:8px; margin-top:8px; font-size:12.5px; color:var(--royal); font-weight:700;">
-            </div>
-          </div>
-        </details>
-
-        <form id="ositoV2SubscribeForm" novalidate onsubmit="return false;" style="display:flex; gap:6px; margin-top:12px;">
-          <input id="v2SubEmail" type="email" required placeholder="Join Jan 5 opening email list..." style="flex:1; padding:7px 10px; border:1px solid #CCCCCC; font-size:12.5px;" />
-          <input id="v2SubHp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; opacity:0;" />
-          <button id="v2SubBtn" type="submit" class="btn-inline">Join</button>
-        </form>
-        <div id="v2SubFeedback" role="status" aria-live="polite" style="display:none; font-size:12px; color:var(--emerald); font-weight:700; margin-top:6px;"></div>
+        <p style="font-size:12px; color:var(--muted); line-height:1.5; margin:12px 0 0;">
+          Live availability, secure card payment, and the parent waiver all happen in one step. You get an instant confirmation, a calendar invite, and a reminder the day before.
+          Questions or a school purchase order? <a href="mailto:info@ositodrone.com?subject=Question%20for%20Osito%20Drone%20Studio" style="color:var(--royal); font-weight:700;">Email info@ositodrone.com</a>
+        </p>
 
         <div class="sheet-footer">
           <span>&copy; 2026 Osito Drone Services</span>
@@ -1034,8 +1013,7 @@
 
   <script src="./assets/three.min.js"></script>
   <script src="./assets/osito-webgl-track.js?v=20261210_plumb2"></script>
-  <script src="./assets/osito-leads.js?v=20261210_leads1"></script>
-  <script src="./assets/osito-payment-config.js?v=20261210_leads1"></script>
+  <script src="./assets/osito-booking.js?v=20261212_acuity1"></script>
   <script>
   (function() {
     'use strict';
@@ -1092,7 +1070,7 @@
     }
 
     function isModalOpen() {
-      var m = document.getElementById('ositoPaymentCheckoutModal');
+      var m = document.getElementById('ositoBookingPanel');
       return Boolean(m && m.style.display && m.style.display !== 'none');
     }
 
@@ -1238,177 +1216,7 @@
     var payEstBtn = document.getElementById('v2PayEstimateBtn');
     if (payEstBtn) {
       payEstBtn.onclick = function() {
-        if (typeof window.openOsitoPaymentModal === 'function') {
-          var m = latestEstimateState.mode;
-          var dep = m === 'school6'
-            ? Math.round(latestEstimateState.total * 0.25)
-            : ((m === 'dropin' || m === 'flight_club') ? latestEstimateState.total : Math.round(latestEstimateState.total * 0.5));
-          window.openOsitoPaymentModal(m, {
-            salePrice: latestEstimateState.total,
-            depositPrice: dep,
-            pilots: latestEstimateState.count
-          });
-        }
-      };
-    }
-
-    // 4. Dynamic Calendar & Digital Waiver Meta Links
-    function applyMetaButtons() {
-      if (!window.OSITO_PAYMENT_CONFIG) return;
-      var meta = window.OSITO_PAYMENT_CONFIG.loadMeta();
-      var calBtn = document.getElementById('v2LiveCalendarPortalBtn');
-      var wavBtn = document.getElementById('v2DigitalWaiverBtn');
-      if (calBtn) {
-        if (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(meta.calendarPortalUrl)) {
-          calBtn.href = meta.calendarPortalUrl;
-          calBtn.target = '_blank';
-          calBtn.rel = 'noopener';
-          calBtn.onclick = null;
-          calBtn.textContent = 'Open Live Calendar';
-        } else {
-          calBtn.href = '#book-now';
-          calBtn.removeAttribute('target');
-          calBtn.onclick = function() {
-            if (window.openOsitoPaymentModal) window.openOsitoPaymentModal('party');
-            return false;
-          };
-          calBtn.textContent = 'Reserve Weekend Party';
-        }
-      }
-      if (wavBtn) {
-        if (window.OSITO_PAYMENT_CONFIG.isValidPayUrl(meta.waiverUrl)) {
-          wavBtn.href = meta.waiverUrl;
-          wavBtn.style.display = 'inline-block';
-        } else {
-          wavBtn.style.display = 'none';
-        }
-      }
-    }
-    applyMetaButtons();
-    window.addEventListener('osito:payconfig-updated', applyMetaButtons);
-    if (window.OSITO_PAYMENT_CONFIG && typeof window.OSITO_PAYMENT_CONFIG.syncFromCloud === 'function') {
-      window.OSITO_PAYMENT_CONFIG.syncFromCloud(applyMetaButtons);
-    }
-
-    // 5. Reliable lead capture (Google Sheet backend via assets/osito-leads.js)
-    function isValidEmail(em) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(em || '').trim());
-    }
-
-    function escV2(v) {
-      return String(v === undefined || v === null ? '' : v)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    var pageOpenedAt = Date.now();
-
-    var bookForm = document.getElementById('ositoV2BookingForm');
-    if (bookForm) {
-      bookForm.onsubmit = function(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        var errBox = document.getElementById('v2BookingError');
-        var okBox = document.getElementById('v2BookingSuccess');
-        var btn = document.getElementById('v2BookSubmitBtn');
-        var hp = document.getElementById('v2BookHp');
-        var n = (document.getElementById('v2BookName').value || '').trim();
-        var em = (document.getElementById('v2BookEmail').value || '').trim().toLowerCase();
-        var msg = (document.getElementById('v2BookDetails').value || '').trim();
-
-        if (errBox) errBox.style.display = 'none';
-        if (okBox) okBox.style.display = 'none';
-        if (!n || !isValidEmail(em) || !msg) {
-          if (errBox) {
-            errBox.textContent = 'Please enter your name, a valid email address, and your message.';
-            errBox.style.display = 'block';
-          }
-          return false;
-        }
-
-        var leads = window.OSITO_LEADS;
-        var mailHref = leads
-          ? leads.mailtoHref('Website question from ' + n, [msg, '', 'Name: ' + n, 'Email: ' + em])
-          : 'mailto:info@ositodrone.com';
-
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = 'Sending...';
-        }
-
-        var sending = leads
-          ? leads.submit('inquiry', { name: n, email: em, message: msg, company_website: hp ? hp.value : '' }, { startedAt: pageOpenedAt })
-          : Promise.resolve({ ok: false, error: 'not_configured' });
-
-        sending.then(function(res) {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = 'Send Message';
-          }
-          if (res && res.ok) {
-            if (okBox) {
-              okBox.innerHTML = 'Message received (' + escV2(res.id) + '). We will reply from info@ositodrone.com within 24 hours. A copy is on its way to ' + escV2(em) + '.';
-              okBox.style.display = 'block';
-            }
-            bookForm.reset();
-            return;
-          }
-          if (errBox) {
-            errBox.innerHTML = escV2(leads ? leads.errorMessage(res) : 'Online sending is not available right now.') +
-              ' <a href="' + escV2(mailHref) + '" style="color:#991B1B; font-weight:700;">Email us instead &rarr;</a>';
-            errBox.style.display = 'block';
-          }
-        });
-        return false;
-      };
-    }
-
-    var subForm = document.getElementById('ositoV2SubscribeForm');
-    if (subForm) {
-      subForm.onsubmit = function(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        var emInput = document.getElementById('v2SubEmail');
-        var subBtn = document.getElementById('v2SubBtn');
-        var fb = document.getElementById('v2SubFeedback');
-        var hp = document.getElementById('v2SubHp');
-        var em = (emInput ? emInput.value : '').trim().toLowerCase();
-
-        function showFb(color, html) {
-          if (!fb) return;
-          fb.style.display = 'block';
-          fb.style.color = color;
-          fb.innerHTML = html;
-        }
-
-        if (!isValidEmail(em)) {
-          showFb('#DC2626', 'Please enter a valid email address.');
-          return false;
-        }
-
-        var leads = window.OSITO_LEADS;
-        if (subBtn) {
-          subBtn.disabled = true;
-          subBtn.textContent = '...';
-        }
-        var sending = leads
-          ? leads.submit('signup', { email: em, source: 'Website 2.0 opening list', company_website: hp ? hp.value : '' }, { startedAt: pageOpenedAt })
-          : Promise.resolve({ ok: false, error: 'not_configured' });
-
-        sending.then(function(res) {
-          if (subBtn) {
-            subBtn.disabled = false;
-            subBtn.textContent = 'Join';
-          }
-          if (res && res.ok) {
-            if (emInput) emInput.value = '';
-            showFb('#059669', 'You are on the list. We will email ' + escV2(em) + ' when booking opens.');
-            return;
-          }
-          var mailHref = leads
-            ? leads.mailtoHref('Add me to the opening list', ['Please add ' + em + ' to the Osito Drone Studio opening list.'])
-            : 'mailto:info@ositodrone.com';
-          showFb('#DC2626', escV2(leads ? leads.errorMessage(res) : 'Signup is not available right now.') +
-            ' <a href="' + escV2(mailHref) + '" style="color:#DC2626; font-weight:700;">Email us &rarr;</a>');
-        });
-        return false;
+        if (typeof window.ositoBook === 'function') window.ositoBook(latestEstimateState.mode);
       };
     }
 
