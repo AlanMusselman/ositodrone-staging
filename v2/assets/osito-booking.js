@@ -10,7 +10,7 @@
 
   // 1) After creating the Acuity account, paste the scheduling page link here,
   //    e.g. 'https://ositodrone.as.me/'  (Acuity > Scheduling Page > Link).
-  var ACUITY_URL = '';
+  var ACUITY_URL = 'https://ositodrone.as.me/';
 
   // 2) Each website button maps to an Acuity category (exact name) — or, once known,
   //    a specific appointment type ID / catalog link for a one-click jump.
