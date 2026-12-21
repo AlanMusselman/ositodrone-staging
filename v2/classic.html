@@ -865,7 +865,7 @@
   <div class="launch-ribbon">
     <span class="osito-editable">
       <strong>OPENING JANUARY 5 AT 2141 MISSION ST, SUITE 201 (SAN FRANCISCO)</strong>
-      — Now Booking January 4-Station Programs, After-School Cohorts &amp; VIP Drone Birthdays!
+      — Now Booking January 4-Station Programs, After-School Programs &amp; VIP Drone Birthdays!
     </span>
     <a href="#book-now">RESERVE NOW &rarr;</a>
   </div>
@@ -1110,7 +1110,7 @@
 
         <div class="price-card">
           <div>
-            <span class="font-display" style="background:var(--royal); color:var(--white); font-size:11.5px; padding:4px 9px;">SCHOOL / POD COHORT • 6 WEEKS</span>
+            <span class="font-display" style="background:var(--royal); color:var(--white); font-size:11.5px; padding:4px 9px;">SCHOOL GROUP PROGRAM • 6 WEEKS</span>
             <h3 class="font-display osito-editable" style="font-size:22px; color:var(--royal); margin:12px 0 4px;">6-WEEK 4-STATION ACADEMY</h3>
             <div class="price-tag-row">
               <span class="price-now osito-editable">$2,160</span>
@@ -1290,13 +1290,13 @@
             </p>
             <ul class="station-list" style="margin-bottom:14px;">
               <li><strong>Single-Day Drop-In ($54):</strong> 2-hour after-school session (max 12 seats).</li>
-              <li><strong>6-Week Cadet Cohort ($297):</strong> $49.50/wk same weekday + FAA TRUST.</li>
+              <li><strong>6-Week Pilot Program ($297):</strong> $49.50/wk same weekday + FAA TRUST.</li>
               <li><strong>Founding Flight Club ($225/mo):</strong> Priority M–F after-school access ($0 reg fee).</li>
             </ul>
           </div>
           <div>
             <button type="button" onclick="openOsitoPaymentModal('dropin')" class="btn btn-emerald" style="width:100%; margin-bottom:8px;">RESERVE M–F DROP-IN ($54) &rarr;</button>
-            <button type="button" onclick="openOsitoPaymentModal('cohort_student')" class="btn btn-dark" style="width:100%; font-size:12.5px; padding:9px 12px;">ENROLL 6-WK COHORT ($297)</button>
+            <button type="button" onclick="openOsitoPaymentModal('cohort_student')" class="btn btn-dark" style="width:100%; font-size:12.5px; padding:9px 12px;">ENROLL 6-WK PROGRAM ($297)</button>
           </div>
         </div>
 
@@ -1386,7 +1386,7 @@
           <select id="v2EstType" class="form-select">
             <option value="party">Weekend VIP Drone Birthday Party — Private Loft ($540)</option>
             <option value="dropin">Daily M–F After-School 4-Station Drop-In ($54/pilot)</option>
-            <option value="cohort_student">6-Week After-School Cadet Cohort — 1 Student ($297)</option>
+            <option value="cohort_student">6-Week After-School Pilot Program — 1 Student ($297)</option>
             <option value="flight_club">Founding Flight Club Monthly Pass ($225/mo)</option>
             <option value="evening_event">Evening Private Corporate / Team Race Night ($990)</option>
             <option value="lab4" selected>2-Hr 4-Station Flight Lab — Up to 12 Pilots ($720)</option>
@@ -1483,7 +1483,7 @@
         </div>
         <div class="faq-card">
           <h3>When does the 2141 Mission St, Suite 201 studio open?</h3>
-          <p>Our target launch is <strong>January 5, 2027</strong>. You can reserve January/February 4-Station cohorts and weekend VIP Birthday Parties today.</p>
+          <p>Our target launch is <strong>January 5, 2027</strong>. You can reserve January/February 4-Station programs and weekend VIP Birthday Parties today.</p>
         </div>
       </div>
     </div>
@@ -1622,7 +1622,7 @@
         desc = '2-Hour Private VIP Drone Birthday Party at 2141 Mission St, Suite 201 (up to 12 pilots, 4:1 ratio with 3 trainers; $270 deposit locks slot).';
       } else if (mode === 'cohort_student') {
         finalTotal = count * 297;
-        desc = '6-Week After-School Cadet Cohort ($297/student, $49.50/wk, M–F 3:30–5:30 PM, 4:1 ratio with 3 trainers + FAA TRUST).';
+        desc = '6-Week After-School Pilot Program ($297/student, $49.50/wk, M–F 3:30–5:30 PM, 4:1 ratio with 3 trainers + FAA TRUST).';
       } else if (mode === 'flight_club') {
         finalTotal = count * 225;
         desc = 'Founding Flight Club Monthly Pass ($225/mo per pilot, $0 reg fee; M–F 3:30–5:30 PM after-school access, 4:1 ratio).';
