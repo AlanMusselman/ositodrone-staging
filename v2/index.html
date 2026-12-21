@@ -508,54 +508,77 @@
       margin: 0;
     }
 
-    /* Section 03: Clean Schedule Timetable */
-    .sched-group {
+    /* Section 03: Three Session Options (mirrors the Acuity booking page) */
+    .option-list {
+      border-top: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
-    .sched-hdr {
-      background: var(--surface);
-      border-top: 2px solid var(--royal);
-      border-bottom: 1px solid var(--border);
-      padding: 7px 10px;
-      display: flex;
-      justify-content: space-between;
+    .option-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 16px;
       align-items: center;
-      font-size: 11.5px;
+      padding: 14px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .option-card h3 {
+      font-size: 17px;
+      color: var(--charcoal);
+      margin: 0;
+    }
+
+    .option-meta {
+      font-size: 12px;
       font-weight: 700;
       color: var(--royal);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      margin: 2px 0 4px;
     }
 
-    .sched-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 4px;
-      border-bottom: 1px solid var(--border);
+    .option-desc {
       font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0;
     }
 
-    .sched-name strong { display: block; color: var(--charcoal); font-size: 13.5px; }
-    .sched-name span { font-size: 12px; color: var(--muted); }
-
-    .sched-right {
+    .option-side {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      grid-row: span 3;
+      align-self: center;
     }
 
-    .sched-price {
+    .option-price {
       font-family: 'Fjalla One', sans-serif;
-      font-size: 18px;
+      font-size: 26px;
+      line-height: 1;
       color: var(--charcoal);
       white-space: nowrap;
     }
 
-    /* Section 04: Birthdays Photo Header + Timeline */
+    .option-price small {
+      font-family: 'Roboto', sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+
+    .option-card .btn-inline { padding: 8px 16px; font-size: 13px; }
+
+    .fine-print {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Section 04: Birthdays & Private Groups */
     .bday-sheet {
       padding: 0;
       overflow: hidden;
@@ -604,61 +627,36 @@
       font-size: 12.5px;
     }
 
-    /* Section 05: Quick Book Form */
-    .form-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--charcoal);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .form-input, .form-select, .form-textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #CCCCCC;
-      background: var(--surface);
-      color: var(--charcoal);
-      font-family: 'Roboto', sans-serif;
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none;
-      border-color: var(--royal);
-      background: var(--white);
-    }
-
-    .summary-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--royal);
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    details.po-details {
-      margin-top: 12px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    details.po-details summary {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--royal);
-      cursor: pointer;
+    /* Section 05: How Booking Works */
+    .step-list {
       list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 0;
+      margin: 0 0 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .step-list li span {
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 20px;
+      color: var(--peri);
+      line-height: 1;
+    }
+
+    .step-list li strong {
+      display: block;
+      font-size: 14px;
+      color: var(--charcoal);
     }
 
     .sheet-footer {
@@ -743,7 +741,7 @@
 
       <nav class="nav-menu" id="v2NavMenu" aria-label="Primary Navigation">
         <button type="button" class="nav-link" data-go-slide="1">Stations</button>
-        <button type="button" class="nav-link" data-go-slide="2">Schedule</button>
+        <button type="button" class="nav-link" data-go-slide="2">Sessions</button>
         <button type="button" class="nav-link" data-go-slide="3">Birthdays</button>
         <div class="nav-dropdown" id="v2ToolboxDropdown">
           <a class="nav-link" href="../toolbox.html" id="v2ToolboxTrigger">Toolbox &#9662;</a>
@@ -757,7 +755,7 @@
           </div>
         </div>
         <a class="nav-link" href="../admin.html">Staff</a>
-        <button type="button" class="btn" data-go-slide="4" style="padding:7px 16px; font-size:12.5px;">Reserve</button>
+        <button type="button" class="btn" data-go-slide="2" style="padding:7px 16px; font-size:12.5px;">Book</button>
       </nav>
     </div>
   </header>
@@ -766,7 +764,7 @@
   <aside id="trackHud" aria-label="Page Sections">
     <button type="button" class="hud-step active" data-go-slide="0" aria-label="Section 1 Start">01</button>
     <button type="button" class="hud-step" data-go-slide="1" aria-label="Section 2 Stations">02</button>
-    <button type="button" class="hud-step" data-go-slide="2" aria-label="Section 3 Schedule">03</button>
+    <button type="button" class="hud-step" data-go-slide="2" aria-label="Section 3 Sessions">03</button>
     <button type="button" class="hud-step" data-go-slide="3" aria-label="Section 4 Birthdays">04</button>
     <button type="button" class="hud-step" data-go-slide="4" aria-label="Section 5 Book">05</button>
   </aside>
@@ -781,7 +779,7 @@
         <div class="kicker-line osito-editable">San Francisco &middot; Opening Jan 5</div>
         <h1 class="osito-editable">OSITO DRONE STUDIO</h1>
         <p class="osito-editable">
-          An indoor micro-drone loft at 2141 Mission St. After-school cohorts, evening FPV nights, and private weekend birthdays over our hardwood raceway.
+          An indoor micro-drone loft at 2141 Mission St. Every session is two hours with a trainer: drop in with a group, book one-on-one, or take the whole loft for a party.
         </p>
         <div class="hero-specs">
           <span>Max 12 Pilots</span>
@@ -791,7 +789,7 @@
           <span>All Gear Included</span>
         </div>
         <div class="cta-row">
-          <button type="button" class="btn btn-white" data-go-slide="4">Reserve a Slot</button>
+          <button type="button" class="btn btn-white" data-go-slide="2">Book a Session</button>
           <a href="../flight-sim.html" class="btn btn-ghost-light">Try 3D Flight Sim &rarr;</a>
         </div>
       </div>
@@ -839,167 +837,102 @@
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <a href="../flight-sim.html" style="font-size:13px; font-weight:700; color:var(--royal); text-decoration:none;">Launch 3D Simulator &rarr;</a>
-          <button type="button" class="btn-inline" data-go-slide="2">See Schedule &amp; Rates &rarr;</button>
+          <button type="button" class="btn-inline" data-go-slide="2">See Sessions &amp; Prices &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 03: STUDIO SCHEDULE & RATES -->
+    <!-- SECTION 03: THREE SESSION OPTIONS (same as the Acuity booking page) -->
     <section id="programs" class="scene-slide" data-slide="2">
       <div class="studio-sheet">
-        <div class="sheet-kicker">03 / Schedule &amp; Rates</div>
-        <h2 class="osito-editable">Weekdays &amp; Evenings</h2>
+        <div class="sheet-kicker">03 / Sessions</div>
+        <h2 class="osito-editable">Pick Your Session</h2>
         <p class="sheet-sub osito-editable">
-          Capped at 12 pilots per session with a 4:1 ratio and turnaround buffers between blocks.
+          Every session is 2 hours with an Osito trainer. Drones, controllers, and batteries are included.
         </p>
 
-        <div class="sched-group">
-          <div class="sched-hdr">
-            <span>Daily After-School &middot; Mon–Fri</span>
-            <span>3:30 – 5:30 PM</span>
+        <div class="option-list">
+          <div class="option-card">
+            <h3 class="osito-editable">Group Drop-In</h3>
+            <div class="option-side">
+              <span class="option-price osito-editable">$54<small>/ pilot</small></span>
+              <button type="button" class="btn-inline" onclick="ositoBook('group_dropin')">Book</button>
+            </div>
+            <div class="option-meta osito-editable">Mon&ndash;Fri &middot; 3:30&ndash;5:30 PM</div>
+            <p class="option-desc osito-editable">Join a group of up to 12 pilots with 3 trainers. Book a seat for each pilot.</p>
           </div>
-          <div class="sched-row">
-            <div class="sched-name">
-              <strong>Single-Day Drop-In</strong>
-              <span>2-hour 4-station session</span>
+
+          <div class="option-card">
+            <h3 class="osito-editable">Single Pilot</h3>
+            <div class="option-side">
+              <span class="option-price osito-editable">$45</span>
+              <button type="button" class="btn-inline" onclick="ositoBook('single')">Book</button>
             </div>
-            <div class="sched-right">
-              <span class="sched-price">$54</span>
-              <button type="button" class="btn-inline" onclick="ositoBook('dropin')">Reserve</button>
-            </div>
+            <div class="option-meta osito-editable">One-on-one &middot; Pick any open time</div>
+            <p class="option-desc osito-editable">A trainer works with one pilot at their own pace.</p>
           </div>
-          <div class="sched-row">
-            <div class="sched-name">
-              <strong>6-Week Cadet Cohort</strong>
-              <span>$49.50/wk same weekday &middot; FAA TRUST</span>
+
+          <div class="option-card">
+            <h3 class="osito-editable">Private Group</h3>
+            <div class="option-side">
+              <span class="option-price osito-editable">$720</span>
+              <button type="button" class="btn-inline" onclick="ositoBook('private_group')">Book</button>
             </div>
-            <div class="sched-right">
-              <span class="sched-price">$297</span>
-              <button type="button" class="btn-inline" onclick="ositoBook('cohort_student')">Reserve</button>
-            </div>
-          </div>
-          <div class="sched-row">
-            <div class="sched-name">
-              <strong>Monthly Flight Club</strong>
-              <span>Ongoing M–F access &middot; $0 reg fee</span>
-            </div>
-            <div class="sched-right">
-              <span class="sched-price">$225/mo</span>
-              <button type="button" class="btn-inline" onclick="ositoBook('flight_club')">Join</button>
-            </div>
+            <div class="option-meta osito-editable">Up to 12 pilots &middot; Whole loft</div>
+            <p class="option-desc osito-editable">The studio is yours for birthdays, teams, and school groups, with 3 trainers.</p>
           </div>
         </div>
 
-        <div class="sched-group" style="margin-bottom:0;">
-          <div class="sched-hdr">
-            <span>Evening Events &amp; Schools</span>
-            <span>6:00 – 8:30 PM &amp; Sun</span>
-          </div>
-          <div class="sched-row">
-            <div class="sched-name">
-              <strong>Mon–Wed &amp; Sun FPV League / Open Fly</strong>
-              <span>Individual pilot pass</span>
-            </div>
-            <div class="sched-right">
-              <span class="sched-price">$40</span>
-              <button type="button" class="btn-inline" onclick="ositoBook('open_fly')">Reserve</button>
-            </div>
-          </div>
-          <div class="sched-row">
-            <div class="sched-name">
-              <strong>Thu &amp; Fri Private Team Race Night</strong>
-              <span>Full loft for up to 12 &middot; $495 deposit</span>
-            </div>
-            <div class="sched-right">
-              <span class="sched-price">$990</span>
-              <button type="button" class="btn-inline" onclick="ositoBook('evening_event')">Request</button>
-            </div>
-          </div>
-          <div class="sched-row" style="border-bottom:0;">
-            <div class="sched-name">
-              <strong>2-Hr Group Lab ($720) &middot; 6-Wk School Pod ($2,160)</strong>
-              <span>Private cohorts up to 12 pilots</span>
-            </div>
-            <div class="sched-right">
-              <button type="button" class="btn-inline" onclick="ositoBook('lab4')">Request</button>
-            </div>
-          </div>
-        </div>
+        <p class="fine-print osito-editable">A parent or guardian signs the safety waiver while booking. You get a confirmation email right away.</p>
       </div>
     </section>
 
-    <!-- SECTION 04: WEEKEND BIRTHDAYS -->
+    <!-- SECTION 04: BIRTHDAYS & PRIVATE GROUPS -->
     <section id="birthdays" class="scene-slide" data-slide="3">
       <div class="studio-sheet bday-sheet">
         <img class="bday-photo" src="./assets/birthday-arena.jpg" alt="Kids flying micro-drones inside Osito Drone Studio" />
         <div class="bday-body">
-          <div class="sheet-kicker">04 / Sat &amp; Sun &middot; 10–12, 1–3, 4–6</div>
-          <h2 class="osito-editable">Private Drone Birthdays</h2>
+          <div class="sheet-kicker">04 / Birthdays &amp; Private Groups</div>
+          <h2 class="osito-editable">Private Drone Parties</h2>
           <p class="sheet-sub osito-editable" style="margin-bottom:0;">
-            Two private hours with the entire 2141 Mission St loft, 3 trainers (4:1 ratio), all flight gear, and our kitchenette &amp; wood tables for pizza and cake.
+            Two private hours with the whole 2141 Mission St loft, 3 trainers, all flight gear, and tables for pizza and cake.
           </p>
 
           <div class="bday-price-bar">
             <div>
-              <span class="font-display" style="font-size:32px; color:var(--charcoal);">$540</span>
+              <span class="font-display osito-editable" style="font-size:32px; color:var(--charcoal);">$720</span>
               <span style="font-size:13px; color:var(--muted);"> / 2 hrs &middot; up to 12 pilots</span>
             </div>
-            <span style="font-size:12.5px; color:var(--royal); font-weight:700;">$270 deposit holds date</span>
+            <span style="font-size:12.5px; color:var(--royal); font-weight:700;">Private Group session</span>
           </div>
 
           <ul class="timeline-list">
-            <li><strong>0:00 – 0:25</strong><span>Safety briefing &amp; 3D simulator warmup</span></li>
-            <li><strong>0:25 – 0:55</strong><span>Netted hover flight &amp; pit-crew challenge</span></li>
-            <li><strong>0:55 – 1:30</strong><span>LED gate races with 4K spectator screens</span></li>
-            <li><strong>1:30 – 2:00</strong><span>Cake, pizza &amp; Osito Pilot Wings</span></li>
+            <li><strong>0:00 &ndash; 0:25</strong><span>Safety briefing &amp; 3D simulator warmup</span></li>
+            <li><strong>0:25 &ndash; 0:55</strong><span>Netted hover flight &amp; pit-crew challenge</span></li>
+            <li><strong>0:55 &ndash; 1:30</strong><span>LED gate races with spectator screens</span></li>
+            <li><strong>1:30 &ndash; 2:00</strong><span>Cake, pizza &amp; Osito Pilot Wings</span></li>
           </ul>
 
-          <button type="button" onclick="ositoBook('party')" class="btn" style="width:100%;">Request a Weekend Slot ($270 Deposit)</button>
+          <button type="button" onclick="ositoBook('private_group')" class="btn" style="width:100%;">Book a Private Group</button>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 05: BOOK & STUDIO INFO -->
+    <!-- SECTION 05: HOW BOOKING WORKS -->
     <section id="book-now" class="scene-slide" data-slide="4">
       <div class="studio-sheet">
         <div class="sheet-kicker">05 / 2141 Mission St, Suite 201</div>
-        <h2 class="osito-editable">Book Your Session</h2>
-        <p class="sheet-sub">
-          M–F 3:30–8:30 PM &middot; Sat/Sun Birthdays 10 AM–6 PM &middot; <a href="mailto:info@ositodrone.com" style="color:var(--royal); font-weight:700;">info@ositodrone.com</a>
-        </p>
+        <h2 class="osito-editable">How Booking Works</h2>
+        <p class="sheet-sub">Booking takes about two minutes.</p>
 
-        <label class="form-label" for="v2EstType">Package</label>
-        <select id="v2EstType" class="form-select">
-          <option value="party">Weekend VIP Drone Birthday Party — Private Loft ($540)</option>
-          <option value="dropin">Daily M–F After-School Drop-In ($54/pilot)</option>
-          <option value="cohort_student">6-Week After-School Cadet Cohort — 1 Student ($297)</option>
-          <option value="flight_club">Monthly Flight Club Pass ($225/mo)</option>
-          <option value="evening_event">Evening Private Corporate / Team Race Night ($990)</option>
-          <option value="lab4" selected>2-Hr 4-Station Flight Lab — Up to 12 Pilots ($720)</option>
-          <option value="school6">6-Week School / Micro-School Pod — Up to 12 Pilots ($2,160)</option>
-        </select>
+        <ol class="step-list">
+          <li><span>1</span><div><strong>Choose a session</strong>Group Drop-In, Single Pilot, or Private Group.</div></li>
+          <li><span>2</span><div><strong>Pick an open time</strong>The calendar only shows times that still have room.</div></li>
+          <li><span>3</span><div><strong>Sign the waiver &amp; pay</strong>Read and accept the safety waiver, then pay by card.</div></li>
+        </ol>
 
-        <label class="form-label" for="v2EstCount">Pilots (Max 12 &middot; 4:1 Ratio): <span id="v2EstCountVal" style="color:var(--royal);">12 Pilots</span></label>
-        <input id="v2EstCount" type="range" min="1" max="12" value="12" style="width:100%; accent-color:var(--royal); margin-bottom:10px;" />
-
-        <div class="summary-strip">
-          <div>
-            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Total</div>
-            <div id="v2EstTotal" class="font-display" style="font-size:28px; color:var(--charcoal); line-height:1;">$720</div>
-          </div>
-          <div style="text-align:right; font-size:12px; color:var(--muted);">
-            <div id="v2EstPerPilot" style="font-weight:700; color:var(--royal);">$60 / pilot</div>
-            <div id="v2EstDesc" style="max-width:260px;"></div>
-          </div>
-        </div>
-
-        <button type="button" id="v2PayEstimateBtn" class="btn" style="width:100%; margin-bottom:8px;">Pick a Time &amp; Book &rarr;</button>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-white" onclick="ositoBook('all')" style="flex:1; border-color:var(--royal); color:var(--royal); padding:8px 12px; font-size:12px;">See All Open Times</button>
-          <button type="button" class="btn btn-white" onclick="ositoBook('party')" style="flex:1; border-color:var(--charcoal); color:var(--charcoal); padding:8px 12px; font-size:12px;">Plan a Birthday</button>
-        </div>
-        <p style="font-size:12px; color:var(--muted); line-height:1.5; margin:12px 0 0;">
-          Live availability, secure card payment, and the parent waiver all happen in one step. You get an instant confirmation, a calendar invite, and a reminder the day before.
+        <button type="button" class="btn" onclick="ositoBook('all')" style="width:100%; margin-bottom:10px;">See All Open Times &rarr;</button>
+        <p class="fine-print">
           Questions or a school purchase order? <a href="mailto:info@ositodrone.com?subject=Question%20for%20Osito%20Drone%20Studio" style="color:var(--royal); font-weight:700;">Email info@ositodrone.com</a>
         </p>
 
@@ -1013,7 +946,7 @@
 
   <script src="./assets/three.min.js"></script>
   <script src="./assets/osito-webgl-track.js?v=20261210_plumb2"></script>
-  <script src="./assets/osito-booking.js?v=20261221_acuity4"></script>
+  <script src="./assets/osito-booking.js?v=20261221_simple1"></script>
   <script>
   (function() {
     'use strict';
@@ -1156,67 +1089,6 @@
           e.preventDefault();
           tbWrap.classList.toggle('open');
         }
-      };
-    }
-
-    // 3. Quick Reserve Estimator (Max 12 Pilots, 4:1 Ratio, 3 Trainers)
-    var typeEl = document.getElementById('v2EstType');
-    var countEl = document.getElementById('v2EstCount');
-    var countValEl = document.getElementById('v2EstCountVal');
-    var totalEl = document.getElementById('v2EstTotal');
-    var perEl = document.getElementById('v2EstPerPilot');
-    var descEl = document.getElementById('v2EstDesc');
-    var latestEstimateState = { mode: 'lab4', total: 720, count: 12 };
-
-    function updateV2Estimator() {
-      if (!typeEl || !countEl) return;
-      var mode = typeEl.value;
-      var count = Math.min(12, Math.max(1, parseInt(countEl.value, 10) || 12));
-      var finalTotal = 0;
-      var desc = '';
-
-      if (mode === 'party') {
-        finalTotal = 540;
-        desc = '2-hr private loft, up to 12 pilots ($270 deposit)';
-      } else if (mode === 'cohort_student') {
-        finalTotal = count * 297;
-        desc = '6-week M–F 3:30–5:30 PM ($49.50/wk + FAA TRUST)';
-      } else if (mode === 'flight_club') {
-        finalTotal = count * 225;
-        desc = 'Monthly M–F after-school access ($0 reg fee)';
-      } else if (mode === 'evening_event') {
-        finalTotal = 990;
-        desc = 'Thu/Fri 6–8:30 PM private race night ($495 deposit)';
-      } else if (mode === 'lab4') {
-        finalTotal = 720;
-        desc = '2-hr 4-station session, up to 12 pilots, 3 trainers';
-      } else if (mode === 'school6') {
-        finalTotal = 2160;
-        desc = '6-week school pod ($360/wk), up to 12 pilots';
-      } else {
-        finalTotal = count * 54;
-        desc = '2-hr M–F after-school drop-in, 4:1 ratio';
-      }
-
-      if (countValEl) countValEl.textContent = count + (count === 1 ? ' Pilot' : ' Pilots');
-      if (totalEl) totalEl.textContent = '$' + finalTotal.toLocaleString();
-      if (perEl) perEl.textContent = '$' + Math.max(1, Math.round(finalTotal / count)) + ' / pilot';
-      if (descEl) descEl.textContent = desc;
-      latestEstimateState = { mode: mode, total: finalTotal, count: count };
-    }
-
-    [typeEl, countEl].forEach(function(el) {
-      if (el) {
-        el.addEventListener('input', updateV2Estimator);
-        el.addEventListener('change', updateV2Estimator);
-      }
-    });
-    updateV2Estimator();
-
-    var payEstBtn = document.getElementById('v2PayEstimateBtn');
-    if (payEstBtn) {
-      payEstBtn.onclick = function() {
-        if (typeof window.ositoBook === 'function') window.ositoBook(latestEstimateState.mode);
       };
     }
 

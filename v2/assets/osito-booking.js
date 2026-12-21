@@ -1,82 +1,91 @@
 /* ============================================================================
  * Osito Drone Studio — Online Booking (Acuity Scheduling + Stripe)
- * Every "Reserve / Book / Join" button opens the matching Acuity booking page
- * inside a full-screen panel. Acuity handles live availability, the 12-pilot
- * cap, deposits/payments (Stripe), waiver agreement, confirmations, .ics
- * invites, reminders, and reschedule/cancel links. No custom backend.
+ * Three 2-hour sessions, each opening its Acuity booking page in a clean
+ * panel sized to Acuity's layout. Acuity handles live availability, the
+ * 12-pilot cap, the required safety waiver, payment, confirmations,
+ * reminders, and reschedule/cancel links. No custom backend.
  * ============================================================================ */
 (function() {
   'use strict';
 
-  // 1) After creating the Acuity account, paste the scheduling page link here,
-  //    e.g. 'https://ositodrone.as.me/'  (Acuity > Scheduling Page > Link).
+  // Acuity scheduling page (Acuity > Scheduling Page > Link).
   var ACUITY_URL = 'https://ositodrone-studio.as.me/';
 
-  // 2) Each website button maps to an Acuity appointment type ID (one-click jump),
-  //    or to a category name. Current Acuity types (all 2 hours, "Drone Training"):
-  //      101829257  Group Drop-In (Per Pilot)  $54, class, max 12, M–F 3:30–5:30
-  //      101829180  Private Group (Up to 12)   $720
-  //      101828387  Single (1 Pilot)           $45
-  //    Items without their own Acuity type yet open the full Drone Training list.
-  var BOOKING_TARGETS = {
-    dropin:         { label: 'Group Drop-In (Per Pilot)',   category: 'Drone Training', typeId: '101829257', url: '' },
-    cohort_student: { label: '6-Week Cadet Cohort',         category: 'Drone Training', typeId: '101829257', url: '' },
-    flight_club:    { label: 'Monthly Flight Club',         category: 'Drone Training', typeId: '101829257', url: '' },
-    open_fly:       { label: 'Evening Open Fly',            category: 'Drone Training', typeId: '', url: '' },
-    evening_event:  { label: 'Private Team Race Night',     category: 'Drone Training', typeId: '', url: '' },
-    party:          { label: 'Weekend Birthday Party',      category: 'Drone Training', typeId: '', url: '' },
-    lab4:           { label: 'Private Group (Up to 12 Pilots)', category: 'Drone Training', typeId: '101829180', url: '' },
-    school6:        { label: '6-Week School Pod',           category: 'Drone Training', typeId: '', url: '' },
-    single:         { label: 'Single (1 Pilot)',            category: 'Drone Training', typeId: '101828387', url: '' },
-    all:            { label: 'All Sessions',                category: '',               typeId: '', url: '' }
+  // The three sessions offered in Acuity (all 2 hours, category "Drone Training").
+  var SESSIONS = {
+    group_dropin:  { label: 'Group Drop-In',  sub: '$54 per pilot · Mon–Fri 3:30–5:30 PM', typeId: '101829257' },
+    single:        { label: 'Single Pilot',   sub: '$45 · One-on-one with a trainer',        typeId: '101828387' },
+    private_group: { label: 'Private Group',  sub: '$720 · Whole loft, up to 12 pilots',     typeId: '101829180' },
+    all:           { label: 'All Open Times', sub: '2-hour sessions · Pick what works',      typeId: '' }
+  };
+
+  // Older button names still used on other pages map onto the three sessions.
+  var ALIASES = {
+    dropin: 'group_dropin', cohort_student: 'group_dropin', flight_club: 'group_dropin',
+    lab4: 'private_group', school6: 'private_group', party: 'private_group', evening_event: 'private_group',
+    open_fly: 'all'
   };
 
   var CONTACT_EMAIL = 'info@ositodrone.com';
+
+  function resolve(key) {
+    var k = SESSIONS[key] ? key : (ALIASES[key] || 'all');
+    return SESSIONS[k];
+  }
 
   function isConfigured() {
     return /^https:\/\/([a-z0-9-]+\.as\.me|app\.acuityscheduling\.com\/schedule\.php\?owner=\d+)/i.test(ACUITY_URL);
   }
 
   function bookingUrl(key) {
-    var t = BOOKING_TARGETS[key] || BOOKING_TARGETS.all;
-    if (t.url && /^https:\/\//i.test(t.url)) return t.url;
-    var base = ACUITY_URL;
-    var join = base.indexOf('?') >= 0 ? '&' : '?';
-    if (t.typeId) return base + join + 'appointmentType=' + encodeURIComponent(t.typeId);
-    if (t.category) return base + join + 'appointmentType=' + encodeURIComponent('category:' + t.category);
-    return base;
+    var s = resolve(key);
+    if (!s.typeId) return ACUITY_URL;
+    return ACUITY_URL + (ACUITY_URL.indexOf('?') >= 0 ? '&' : '?') + 'appointmentType=' + encodeURIComponent(s.typeId);
   }
 
   var panel = null;
+  var lastFocus = null;
 
   function buildPanel() {
     if (panel) return panel;
+    var style = document.createElement('style');
+    style.textContent =
+      '#ositoBookingPanel{display:none;position:fixed;inset:0;z-index:999998;background:rgba(14,15,22,0.78);align-items:center;justify-content:center;padding:28px 16px;}' +
+      '#ositoBookingPanel .obp-card{width:100%;max-width:720px;height:100%;max-height:900px;background:#FFFFFF;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,0.45);}' +
+      '#ositoBookingPanel .obp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 11px 18px;border-bottom:1px solid #E2E2E2;border-top:4px solid #232A68;}' +
+      '#ositoBookingPanel .obp-title{font-family:"Fjalla One",sans-serif;font-size:18px;letter-spacing:0.03em;text-transform:uppercase;color:#161616;line-height:1.1;}' +
+      '#ositoBookingPanel .obp-sub{font-family:Roboto,sans-serif;font-size:12px;color:#5E5E5E;margin-top:2px;}' +
+      '#ositoBookingPanel .obp-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;}' +
+      '#ositoBookingPanel .obp-newtab{font-family:Roboto,sans-serif;font-size:12px;color:#232A68;text-decoration:underline;}' +
+      '#ositoBookingPanel .obp-close{background:#FFFFFF;border:1px solid #161616;color:#161616;font-family:"Fjalla One",sans-serif;font-size:13px;letter-spacing:0.05em;padding:6px 12px;cursor:pointer;}' +
+      '#ositoBookingPanel .obp-close:hover{background:#161616;color:#FFFFFF;}' +
+      '#ositoBookingPanel .obp-body{flex:1;position:relative;background:#FFFFFF;}' +
+      '#ositoBookingPanel iframe{display:block;width:100%;height:100%;border:0;background:#FFFFFF;}' +
+      '#ositoBookingPanel .obp-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Roboto,sans-serif;font-size:13px;color:#5E5E5E;pointer-events:none;}' +
+      '@media (max-width:720px){#ositoBookingPanel{padding:0;}#ositoBookingPanel .obp-card{max-height:none;}#ositoBookingPanel .obp-newtab{display:none;}}';
+    document.head.appendChild(style);
+
     panel = document.createElement('div');
     panel.id = 'ositoBookingPanel';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'true');
     panel.setAttribute('aria-labelledby', 'ositoBookingTitle');
-    panel.style.cssText = 'display:none; position:fixed; inset:0; z-index:999998; background:rgba(12,14,30,0.82); padding:24px; align-items:center; justify-content:center;';
     panel.innerHTML =
-      '<div style="width:100%; max-width:980px; height:100%; max-height:860px; background:#FFFFFF; display:flex; flex-direction:column; border:1px solid #E2E2E2; box-shadow:0 24px 60px rgba(0,0,0,0.5);">' +
-        '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#161616; color:#FFFFFF; padding:12px 16px; border-bottom:3px solid #7077CF;">' +
-          '<div>' +
-            '<div style="font-family:\'Fjalla One\',sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#8E93DA;">Book Online &middot; 2141 Mission St, Suite 201</div>' +
-            '<div id="ositoBookingTitle" style="font-family:\'Fjalla One\',sans-serif; font-size:19px; letter-spacing:0.04em; text-transform:uppercase;"></div>' +
-          '</div>' +
-          '<div style="display:flex; gap:8px; align-items:center;">' +
-            '<a id="ositoBookingNewTab" href="#" target="_blank" rel="noopener" style="color:#FFFFFF; font-size:12px; text-decoration:underline;">Open in new tab</a>' +
-            '<button type="button" id="ositoBookingClose" aria-label="Close booking" style="background:transparent; border:1px solid rgba(255,255,255,0.5); color:#FFFFFF; font-family:\'Fjalla One\',sans-serif; font-size:13px; padding:6px 12px; cursor:pointer; letter-spacing:0.05em;">CLOSE</button>' +
+      '<div class="obp-card">' +
+        '<div class="obp-head">' +
+          '<div><div id="ositoBookingTitle" class="obp-title"></div><div id="ositoBookingSub" class="obp-sub"></div></div>' +
+          '<div class="obp-actions">' +
+            '<a id="ositoBookingNewTab" class="obp-newtab" href="#" target="_blank" rel="noopener">Open in new tab</a>' +
+            '<button type="button" id="ositoBookingClose" class="obp-close" aria-label="Close booking">CLOSE</button>' +
           '</div>' +
         '</div>' +
-        '<div id="ositoBookingBody" style="flex:1; position:relative; background:#F6F6F6; overflow:auto;"></div>' +
-        '<div style="padding:8px 16px; font-size:11.5px; color:#5E5E5E; border-top:1px solid #E2E2E2; background:#FFFFFF;">Max 12 pilots per session &middot; 4:1 ratio with 3 trainers &middot; Parent waiver agreement required at booking &middot; Questions: <a href="mailto:' + CONTACT_EMAIL + '" style="color:#232A68; font-weight:700;">' + CONTACT_EMAIL + '</a></div>' +
+        '<div id="ositoBookingBody" class="obp-body"></div>' +
       '</div>';
     document.body.appendChild(panel);
     panel.addEventListener('click', function(ev) { if (ev.target === panel) closePanel(); });
     document.getElementById('ositoBookingClose').onclick = closePanel;
     document.addEventListener('keydown', function(ev) {
-      if (ev.key === 'Escape' && panel.style.display !== 'none') closePanel();
+      if (ev.key === 'Escape' && panel.style.display === 'flex') closePanel();
     });
     return panel;
   }
@@ -84,39 +93,47 @@
   function closePanel() {
     if (!panel) return;
     panel.style.display = 'none';
-    var body = document.getElementById('ositoBookingBody');
-    if (body) body.innerHTML = '';
+    document.getElementById('ositoBookingBody').innerHTML = '';
+    document.documentElement.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus(); } catch (e) {}
+    }
   }
 
   function openBooking(key) {
-    var t = BOOKING_TARGETS[key] || BOOKING_TARGETS.all;
+    var s = resolve(key);
+    lastFocus = document.activeElement;
     buildPanel();
-    document.getElementById('ositoBookingTitle').textContent = t.label;
+    document.getElementById('ositoBookingTitle').textContent = s.label;
+    document.getElementById('ositoBookingSub').textContent = s.sub;
     var body = document.getElementById('ositoBookingBody');
     var newTab = document.getElementById('ositoBookingNewTab');
 
     if (!isConfigured()) {
-      newTab.style.display = 'none';
-      var mail = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Booking request: ' + t.label) +
-        '&body=' + encodeURIComponent('Hi Osito team,\n\nI would like to book: ' + t.label + '\nPreferred date/time:\nNumber of pilots:\nPilot ages:\n\nThanks!');
+      newTab.style.visibility = 'hidden';
+      var mail = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Booking request: ' + s.label) +
+        '&body=' + encodeURIComponent('Hi Osito team,\n\nI would like to book: ' + s.label + '\nPreferred date/time:\nNumber of pilots:\n\nThanks!');
       body.innerHTML =
-        '<div style="max-width:520px; margin:60px auto; padding:0 20px; text-align:center; font-family:Roboto,sans-serif; color:#161616;">' +
-          '<div style="font-family:\'Fjalla One\',sans-serif; font-size:24px; text-transform:uppercase; color:#232A68; margin-bottom:8px;">Online booking opens soon</div>' +
-          '<p style="font-size:14px; line-height:1.5; margin:0 0 18px;">Our live calendar is being set up for our Jan 5 opening. Email us your preferred date and we will hold a spot for you.</p>' +
-          '<a href="' + mail + '" style="display:inline-block; background:#232A68; color:#FFFFFF; font-family:\'Fjalla One\',sans-serif; font-size:14px; letter-spacing:0.05em; text-transform:uppercase; padding:11px 22px; text-decoration:none;">Email ' + CONTACT_EMAIL + '</a>' +
+        '<div style="max-width:460px;margin:60px auto;padding:0 20px;text-align:center;font-family:Roboto,sans-serif;color:#161616;">' +
+          '<p style="font-size:14px;line-height:1.5;margin:0 0 16px;">Online booking is being set up. Email us your preferred time and we will hold a spot.</p>' +
+          '<a href="' + mail + '" style="display:inline-block;background:#232A68;color:#FFFFFF;font-family:\'Fjalla One\',sans-serif;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;padding:11px 22px;text-decoration:none;">Email ' + CONTACT_EMAIL + '</a>' +
         '</div>';
     } else {
       var url = bookingUrl(key);
       newTab.href = url;
-      newTab.style.display = 'inline';
-      body.innerHTML = '';
+      newTab.style.visibility = 'visible';
+      body.innerHTML = '<div class="obp-loading">Loading open times&hellip;</div>';
       var frame = document.createElement('iframe');
       frame.src = url;
-      frame.title = 'Book ' + t.label + ' online';
+      frame.title = 'Book ' + s.label;
       frame.setAttribute('allow', 'payment');
-      frame.style.cssText = 'display:block; width:100%; height:100%; min-height:640px; border:0; background:#FFFFFF;';
+      frame.addEventListener('load', function() {
+        var l = body.querySelector('.obp-loading');
+        if (l) l.parentNode.removeChild(l);
+      });
       body.appendChild(frame);
     }
+    document.documentElement.style.overflow = 'hidden';
     panel.style.display = 'flex';
     try { document.getElementById('ositoBookingClose').focus(); } catch (e) {}
   }
@@ -125,7 +142,8 @@
   window.OSITO_BOOKING = {
     isConfigured: isConfigured,
     open: openBooking,
+    close: closePanel,
     url: bookingUrl,
-    targets: BOOKING_TARGETS
+    sessions: SESSIONS
   };
 })();
