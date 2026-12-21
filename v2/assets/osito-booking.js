@@ -1,6 +1,6 @@
 /* ============================================================================
  * Osito Drone Studio — Online Booking (Acuity Scheduling + Stripe)
- * Three 2-hour sessions, each opening its Acuity booking page in a clean
+ * Three sessions (Drone Academy, Zero to Hero, Private Group), each opening its Acuity booking page in a clean
  * panel sized to Acuity's layout. Acuity handles live availability, the
  * 12-pilot cap, the required safety waiver, payment, confirmations,
  * reminders, and reschedule/cancel links. No custom backend.
@@ -11,10 +11,10 @@
   // Acuity scheduling page (Acuity > Scheduling Page > Link).
   var ACUITY_URL = 'https://ositodrone-studio.as.me/';
 
-  // The three sessions offered in Acuity (all 2 hours, category "Drone Training").
+  // The three sessions offered in Acuity (category "Drone Training").
   var SESSIONS = {
-    group_dropin:  { label: 'Group Drop-In',  sub: '$54 per pilot · Mon–Fri 3:30–5:30 PM', typeId: '101829257' },
-    single:        { label: 'Single Pilot',   sub: '$45 · One-on-one with a trainer',        typeId: '101828387' },
+    group_dropin:  { label: 'Drone Academy',  sub: '$54 per pilot · 2 hours · Mon–Fri 3:30–5:30 PM', typeId: '101829257' },
+    single:        { label: 'Zero to Hero',   sub: '$45 · 1-hour one-on-one · 9 AM–12 PM',              typeId: '101828387' },
     private_group: { label: 'Private Group',  sub: '$720 · Whole loft, up to 12 pilots',     typeId: '101829180' },
     all:           { label: 'All Open Times', sub: '2-hour sessions · Pick what works',      typeId: '' }
   };
