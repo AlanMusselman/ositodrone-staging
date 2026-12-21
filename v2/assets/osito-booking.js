@@ -10,22 +10,25 @@
 
   // 1) After creating the Acuity account, paste the scheduling page link here,
   //    e.g. 'https://ositodrone.as.me/'  (Acuity > Scheduling Page > Link).
-  var ACUITY_URL = 'https://ositodrone.as.me/';
+  var ACUITY_URL = 'https://ositodrone-studio.as.me/';
 
-  // 2) Each website button maps to an Acuity category (exact name) — or, once known,
-  //    a specific appointment type ID / catalog link for a one-click jump.
-  //    Cohort (6-session package) and Flight Club (monthly subscription) both redeem
-  //    the same 12-seat After-School class, so all three share one capacity cap.
+  // 2) Each website button maps to an Acuity appointment type ID (one-click jump),
+  //    or to a category name. Current Acuity types (all 2 hours, "Drone Training"):
+  //      101829257  Group Drop-In (Per Pilot)  $54, class, max 12, M–F 3:30–5:30
+  //      101829180  Private Group (Up to 12)   $720
+  //      101828387  Single (1 Pilot)           $45
+  //    Items without their own Acuity type yet open the full Drone Training list.
   var BOOKING_TARGETS = {
-    dropin:         { label: 'After-School Drop-In',        category: 'After-School',     typeId: '', url: '' },
-    cohort_student: { label: '6-Week Cadet Cohort',         category: 'After-School',     typeId: '', url: '' },
-    flight_club:    { label: 'Monthly Flight Club',         category: 'After-School',     typeId: '', url: '' },
-    open_fly:       { label: 'Evening Open Fly',            category: 'Evening Open Fly', typeId: '', url: '' },
-    evening_event:  { label: 'Private Team Race Night',     category: 'Private Events',   typeId: '', url: '' },
-    party:          { label: 'Weekend Birthday Party',      category: 'Private Events',   typeId: '', url: '' },
-    lab4:           { label: '2-Hr Group Lab',              category: 'Schools & Groups', typeId: '', url: '' },
-    school6:        { label: '6-Week School Pod',           category: 'Schools & Groups', typeId: '', url: '' },
-    all:            { label: 'All Sessions',                category: '',                 typeId: '', url: '' }
+    dropin:         { label: 'Group Drop-In (Per Pilot)',   category: 'Drone Training', typeId: '101829257', url: '' },
+    cohort_student: { label: '6-Week Cadet Cohort',         category: 'Drone Training', typeId: '101829257', url: '' },
+    flight_club:    { label: 'Monthly Flight Club',         category: 'Drone Training', typeId: '101829257', url: '' },
+    open_fly:       { label: 'Evening Open Fly',            category: 'Drone Training', typeId: '', url: '' },
+    evening_event:  { label: 'Private Team Race Night',     category: 'Drone Training', typeId: '', url: '' },
+    party:          { label: 'Weekend Birthday Party',      category: 'Drone Training', typeId: '', url: '' },
+    lab4:           { label: 'Private Group (Up to 12 Pilots)', category: 'Drone Training', typeId: '101829180', url: '' },
+    school6:        { label: '6-Week School Pod',           category: 'Drone Training', typeId: '', url: '' },
+    single:         { label: 'Single (1 Pilot)',            category: 'Drone Training', typeId: '101828387', url: '' },
+    all:            { label: 'All Sessions',                category: '',               typeId: '', url: '' }
   };
 
   var CONTACT_EMAIL = 'info@ositodrone.com';
