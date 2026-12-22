@@ -1,6 +1,6 @@
 /* ============================================================================
  * Osito Drone Studio — Online Booking (Acuity Scheduling + Stripe)
- * Three sessions (Drone Academy, Zero to Hero, Private Group), each opening its Acuity booking page in a clean
+ * Four sessions (Drone Academy, Zero to Hero, Birthday Party, Private Group), each opening its Acuity booking page in a clean
  * panel sized to Acuity's layout. Acuity handles live availability, the
  * 12-pilot cap, the required safety waiver, payment, confirmations,
  * reminders, and reschedule/cancel links. No custom backend.
@@ -11,18 +11,19 @@
   // Acuity scheduling page (Acuity > Scheduling Page > Link).
   var ACUITY_URL = 'https://ositodrone-studio.as.me/';
 
-  // The three sessions offered in Acuity (category "Drone Training").
+  // The four sessions offered in Acuity (category "Drone Training").
   var SESSIONS = {
     group_dropin:  { label: 'Drone Academy',  sub: '$54 per pilot · 2 hours · Mon–Fri 3:30–5:30 PM', typeId: '101829257' },
     single:        { label: 'Zero to Hero',   sub: '$45 · 1-hour one-on-one · 9 AM–12 PM',              typeId: '101828387' },
-    private_group: { label: 'Private Group',  sub: '$720 · Whole loft, up to 12 pilots',     typeId: '101829180' },
+    birthday:      { label: 'Birthday Party', sub: '$540 · 2 hours · Up to 12 kids · Weekends & weeknights', typeId: '101847290' },
+    private_group: { label: 'Private Group',  sub: '$720 · 2 hours · Thu & Fri 6–8 PM · Up to 12 pilots',  typeId: '101829180' },
     all:           { label: 'All Open Times', sub: '2-hour sessions · Pick what works',      typeId: '' }
   };
 
   // Older button names still used on other pages map onto the three sessions.
   var ALIASES = {
     dropin: 'group_dropin', cohort_student: 'group_dropin', flight_club: 'group_dropin',
-    lab4: 'private_group', school6: 'private_group', party: 'private_group', evening_event: 'private_group',
+    lab4: 'private_group', school6: 'private_group', party: 'birthday', evening_event: 'private_group',
     open_fly: 'all'
   };
 
