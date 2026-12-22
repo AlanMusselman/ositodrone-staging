@@ -356,7 +356,7 @@
     art.add(frame);
     var canvasMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(aw, ah),
-      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.85, fog: false })
     );
     canvasMesh.position.z = 0.032;
     art.add(canvasMesh);
@@ -374,7 +374,7 @@
     art.add(barGlow);
     var wash = new THREE.Mesh(
       new THREE.PlaneGeometry(aw * 1.25, ah * 0.9),
-      new THREE.MeshBasicMaterial({ map: glowTexArt, color: 0xffe3b3, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+      new THREE.MeshBasicMaterial({ map: glowTexArt, color: 0xffe3b3, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false })
     );
     wash.position.set(0, ah * 0.22, 0.04);
     art.add(wash);
@@ -625,9 +625,9 @@
 
     // Neon glow: soft additive halo around every LED strip + a light pool on the oak floor
     var haloInner = glowMaterial(colorHex, 0.38);
-    var haloOuter = glowMaterial(colorHex, 0.12);
+    var haloOuter = glowMaterial(colorHex, 0.08);
     pulseGlows.push({ mat: haloInner, base: 0.38, phase: gi * 0.78 });
-    pulseGlows.push({ mat: haloOuter, base: 0.12, phase: gi * 0.78 });
+    pulseGlows.push({ mat: haloOuter, base: 0.08, phase: gi * 0.78 });
     if (gi === 0) {
       [-1, 1].forEach(function(side) {
         var hv = new THREE.Mesh(new THREE.BoxGeometry(0.12, archH - 0.18, 0.12), haloInner);
@@ -644,14 +644,14 @@
       var hr1 = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.06, 10, 56), haloInner);
       hr1.position.set(0, ringCenterY, 0);
       gateGroup.add(hr1);
-      var hr2 = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.15, 10, 56), haloOuter);
+      var hr2 = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.11, 10, 56), haloOuter);
       hr2.position.set(0, ringCenterY, 0);
       gateGroup.add(hr2);
     } else {
       var hh1 = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.06, 6, 6), haloInner);
       hh1.position.set(0, hexCenterY, 0);
       gateGroup.add(hh1);
-      var hh2 = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.15, 6, 6), haloOuter);
+      var hh2 = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.11, 6, 6), haloOuter);
       hh2.position.set(0, hexCenterY, 0);
       gateGroup.add(hh2);
     }
