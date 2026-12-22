@@ -232,6 +232,187 @@
   scene.add(fillLight);
 
   // --------------------------------------------------------------------------
+  // 3b. San Francisco Wall Art (original flat-poster paintings, picture-lit)
+  // --------------------------------------------------------------------------
+  function sfArtTexture(kind) {
+    var W = 1024, H = 768;
+    var c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    var g = c.getContext('2d');
+    function sky(stops) {
+      var gr = g.createLinearGradient(0, 0, 0, H);
+      for (var i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], stops[i][1]);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, W, H);
+    }
+    function rect(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+
+    if (kind === 'bridge') {
+      // Golden Gate at sunset with fog rolling under the deck
+      sky([[0, '#2b1f4f'], [0.45, '#e2674a'], [0.7, '#f5b256'], [1, '#f5b256']]);
+      g.fillStyle = '#f9d58b';
+      g.beginPath(); g.arc(760, 400, 70, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#3d5a80'; g.fillRect(0, 470, W, H - 470);
+      g.fillStyle = '#4a3a5c';
+      g.beginPath(); g.moveTo(0, 470); g.lineTo(0, 360); g.quadraticCurveTo(120, 330, 230, 470); g.closePath(); g.fill();
+      var red = '#c0362c';
+      [300, 720].forEach(function(x) {
+        rect(x - 16, 150, 12, 360, red); rect(x + 4, 150, 12, 360, red);
+        rect(x - 18, 190, 36, 10, red); rect(x - 18, 270, 36, 10, red); rect(x - 18, 350, 36, 10, red);
+      });
+      rect(0, 455, W, 16, red);
+      g.strokeStyle = red; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(0, 300); g.quadraticCurveTo(150, 440, 300, 155); g.quadraticCurveTo(510, 470, 720, 155); g.quadraticCurveTo(870, 440, W, 300); g.stroke();
+      g.lineWidth = 2;
+      for (var hx = 20; hx < W; hx += 22) {
+        var t1 = hx / W;
+        g.beginPath(); g.moveTo(hx, 455); g.lineTo(hx, 455 - 120 * Math.sin(Math.PI * ((hx % 420) / 420))); g.stroke();
+      }
+      g.fillStyle = 'rgba(244,239,230,0.75)';
+      for (var f = 0; f < 9; f++) {
+        g.beginPath(); g.ellipse(60 + f * 120, 500 + (f % 2) * 14, 120, 34, 0, 0, Math.PI * 2); g.fill();
+      }
+    } else if (kind === 'ladies') {
+      // Painted Ladies on Steiner St with the downtown skyline behind
+      sky([[0, '#8ecae6'], [1, '#e8f4fa']]);
+      g.fillStyle = '#9aa7b8';
+      [[560, 300, 60, 200], [630, 250, 50, 250], [690, 320, 70, 180], [770, 270, 40, 230], [820, 330, 80, 170]].forEach(function(b) { rect(b[0], b[1], b[2], b[3], '#9aa7b8'); });
+      g.beginPath(); g.moveTo(905, 500); g.lineTo(935, 200); g.lineTo(965, 500); g.closePath(); g.fill();
+      g.fillStyle = '#6a994e'; g.beginPath(); g.moveTo(0, 520); g.quadraticCurveTo(512, 440, W, 520); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+      var colors = ['#f2a7b3', '#a8dadc', '#f6d186', '#b8a1d9', '#9fd8a8', '#f4a261'];
+      for (var i2 = 0; i2 < 6; i2++) {
+        var x0 = 40 + i2 * 160, y0 = 470 + i2 * 18;
+        rect(x0, y0 - 180, 150, 230, colors[i2]);
+        g.fillStyle = colors[i2]; g.beginPath(); g.moveTo(x0 - 6, y0 - 180); g.lineTo(x0 + 75, y0 - 260); g.lineTo(x0 + 156, y0 - 180); g.closePath(); g.fill();
+        g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.stroke();
+        rect(x0 + 18, y0 - 150, 34, 50, '#2b2d42'); rect(x0 + 98, y0 - 150, 34, 50, '#2b2d42');
+        rect(x0 + 18, y0 - 80, 34, 50, '#2b2d42'); rect(x0 + 60, y0 - 30, 30, 80, '#5c3d2e');
+        rect(x0, y0 - 186, 150, 8, '#ffffff');
+      }
+    } else if (kind === 'skyline') {
+      // Downtown at night: tall glass tower, the pyramid, and the Bay Lights
+      sky([[0, '#0b1026'], [0.7, '#232a68'], [1, '#303885']]);
+      g.fillStyle = '#ffffff';
+      for (var st = 0; st < 90; st++) { g.globalAlpha = 0.3 + Math.random() * 0.6; g.fillRect(Math.random() * W, Math.random() * 300, 2, 2); }
+      g.globalAlpha = 1;
+      var blds = [[40, 380, 90], [140, 330, 70], [220, 400, 110], [500, 360, 80], [590, 300, 90], [700, 390, 100], [820, 340, 70], [900, 410, 110]];
+      blds.forEach(function(b) {
+        rect(b[0], b[1], b[2], 600 - b[1], '#161a36');
+        g.fillStyle = 'rgba(245,178,86,0.8)';
+        for (var wy = b[1] + 14; wy < 590; wy += 22) for (var wx = b[0] + 10; wx < b[0] + b[2] - 10; wx += 18) if (Math.random() > 0.45) g.fillRect(wx, wy, 8, 10);
+      });
+      g.fillStyle = '#1d2244';
+      g.beginPath(); g.moveTo(330, 600); g.lineTo(390, 120); g.lineTo(450, 600); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(450, 600); g.quadraticCurveTo(450, 150, 490, 110); g.quadraticCurveTo(530, 150, 530, 600); g.closePath(); g.fill();
+      g.fillStyle = '#8e93da'; g.fillRect(485, 110, 10, 18);
+      rect(0, 600, W, H - 600, '#0b1026');
+      g.strokeStyle = 'rgba(142,147,218,0.9)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, 640); g.lineTo(W, 610); g.stroke();
+      for (var bl = 0; bl < W; bl += 14) {
+        g.strokeStyle = 'rgba(244,239,230,' + (0.25 + 0.5 * Math.abs(Math.sin(bl * 0.05))) + ')';
+        g.beginPath(); g.moveTo(bl, 640 - bl * 0.03); g.lineTo(bl + 40, 560); g.stroke();
+      }
+      g.fillStyle = 'rgba(245,178,86,0.25)';
+      for (var rf = 0; rf < 40; rf++) g.fillRect(Math.random() * W, 660 + Math.random() * 100, 30, 2);
+    } else {
+      // Cable car climbing a steep street toward the bay
+      sky([[0, '#f6c28b'], [1, '#fbe3c4']]);
+      g.fillStyle = '#5fa8d3'; g.fillRect(0, 300, W, 90);
+      g.fillStyle = '#7d8597'; g.beginPath(); g.moveTo(380, 300); g.lineTo(420, 270); g.lineTo(470, 300); g.fill();
+      g.fillStyle = '#b5838d'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 520); g.lineTo(W, 300); g.lineTo(W, H); g.fill();
+      g.fillStyle = '#6d6875'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 600); g.lineTo(W, 380); g.lineTo(W, H); g.fill();
+      g.strokeStyle = '#3a3a3a'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, 640); g.lineTo(W, 420); g.moveTo(0, 690); g.lineTo(W, 470); g.stroke();
+      g.save(); g.translate(470, 540); g.rotate(-0.21);
+      rect(-170, -140, 340, 150, '#a4161a');
+      rect(-176, -160, 352, 26, '#e5c07b');
+      for (var wi = 0; wi < 5; wi++) rect(-150 + wi * 62, -120, 46, 56, '#f8edeb');
+      rect(-170, -40, 340, 14, '#e5c07b');
+      g.fillStyle = '#222'; [-110, 110].forEach(function(wx2) { g.beginPath(); g.arc(wx2, 14, 18, 0, Math.PI * 2); g.fill(); });
+      g.fillStyle = '#e5c07b'; g.font = 'bold 26px Georgia'; g.fillText('POWELL & HYDE', -100, -176 + 34);
+      g.restore();
+    }
+
+    // Poster border + caption strip
+    g.strokeStyle = 'rgba(255,255,255,0.85)';
+    g.lineWidth = 14;
+    g.strokeRect(7, 7, W - 14, H - 14);
+    var tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = maxAniso;
+    return tex;
+  }
+
+  var artFrameMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5, metalness: 0.3 });
+  var fixtureMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.4, metalness: 0.7 });
+  var fixtureGlowMat = new THREE.MeshBasicMaterial({ color: 0xfff1d6, toneMapped: false });
+
+  function addWallArt(kind, x, z, rotY) {
+    var art = new THREE.Group();
+    var aw = 3.0, ah = 2.25;
+    var tex = sfArtTexture(kind);
+    var frame = new THREE.Mesh(new THREE.BoxGeometry(aw + 0.16, ah + 0.16, 0.06), artFrameMat);
+    art.add(frame);
+    var canvasMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(aw, ah),
+      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 0.85 })
+    );
+    canvasMesh.position.z = 0.032;
+    art.add(canvasMesh);
+
+    // Brass picture light: bar fixture above the frame + warm wash glow + real spotlight
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.32), fixtureMat);
+    arm.position.set(0, ah / 2 + 0.2, 0.16);
+    art.add(arm);
+    var bar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.4, 12), fixtureMat);
+    bar.rotation.z = Math.PI / 2;
+    bar.position.set(0, ah / 2 + 0.2, 0.34);
+    art.add(bar);
+    var barGlow = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.012, 0.03), fixtureGlowMat);
+    barGlow.position.set(0, ah / 2 + 0.155, 0.36);
+    art.add(barGlow);
+    var wash = new THREE.Mesh(
+      new THREE.PlaneGeometry(aw * 1.25, ah * 0.9),
+      new THREE.MeshBasicMaterial({ map: glowTexArt, color: 0xffe3b3, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+    );
+    wash.position.set(0, ah * 0.22, 0.04);
+    art.add(wash);
+    var spot = new THREE.SpotLight(0xfff1d6, 2.4, 5.5, 0.62, 0.55, 1.4);
+    spot.position.set(0, ah / 2 + 0.25, 0.75);
+    var target = new THREE.Object3D();
+    target.position.set(0, -0.1, 0);
+    art.add(target);
+    spot.target = target;
+    art.add(spot);
+
+    art.position.set(x, 2.55, z);
+    art.rotation.y = rotY;
+    scene.add(art);
+  }
+
+  // Wash gradient: brightest at the top edge under the picture light
+  var glowTexArt = (function() {
+    var wc = document.createElement('canvas');
+    wc.width = 64;
+    wc.height = 128;
+    var wg = wc.getContext('2d');
+    var gr2 = wg.createRadialGradient(32, 0, 0, 32, 0, 128);
+    gr2.addColorStop(0, 'rgba(255,255,255,1)');
+    gr2.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+    gr2.addColorStop(1, 'rgba(255,255,255,0)');
+    wg.fillStyle = gr2;
+    wg.fillRect(0, 0, 64, 128);
+    return new THREE.CanvasTexture(wc);
+  })();
+
+  // West wall (seen from the Stations / Programs shots) and east wall (Birthdays shot)
+  addWallArt('bridge', -14.85, -9.0, Math.PI / 2);
+  addWallArt('ladies', -14.85, -3.0, Math.PI / 2);
+  addWallArt('skyline', 14.85, 5.5, -Math.PI / 2);
+  addWallArt('cablecar', 14.85, 11.0, -Math.PI / 2);
+
+  // --------------------------------------------------------------------------
   // 4. Micro-Drone Race Track Spline + Painted Floor Line + Anodized Gates
   // --------------------------------------------------------------------------
   var trackWaypoints = [
@@ -293,8 +474,37 @@
   }
   createCheckeredStrip();
 
+  // Soft radial glow texture shared by gate floor pools and drone halos (fake bloom, no post-processing)
+  function makeGlowTexture() {
+    var gc = document.createElement('canvas');
+    gc.width = 128;
+    gc.height = 128;
+    var gx = gc.getContext('2d');
+    var grad = gx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0.0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.25, 'rgba(255,255,255,0.55)');
+    grad.addColorStop(0.6, 'rgba(255,255,255,0.12)');
+    grad.addColorStop(1.0, 'rgba(255,255,255,0)');
+    gx.fillStyle = grad;
+    gx.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(gc);
+  }
+  var glowTex = makeGlowTexture();
+  var pulseGlows = [];
+
+  function glowMaterial(colorHex, opacity) {
+    return new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false
+    });
+  }
+
   // Anodized Charcoal Aluminum Gates — strictly plumb vertical (0 deg pitch/roll) and flush on oak floor (y = 0)
-  var gateAccentColors = [0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf, 0xf6f4ee, 0x7077cf, 0x10b981, 0x7077cf];
+  var gateAccentColors = [0xf6f4ee, 0x7077cf, 0x10b981, 0x22d3ee, 0xf6f4ee, 0x7077cf, 0x10b981, 0x22d3ee];
   var metalMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.42, metalness: 0.65 });
   var shadowMat = new THREE.MeshBasicMaterial({ color: 0x0a0b0f, transparent: true, opacity: 0.34, depthWrite: false });
 
@@ -310,7 +520,7 @@
     gateGroup.position.set(pos.x, 0, pos.z);
     gateGroup.rotation.set(0, yaw, 0);
 
-    var ledMat = new THREE.MeshBasicMaterial({ color: colorHex });
+    var ledMat = new THREE.MeshBasicMaterial({ color: colorHex, toneMapped: false });
 
     if (gi === 0) {
       // Architectural Start/Finish Arch anchored cleanly onto the oak planks (y = 0)
@@ -413,6 +623,45 @@
       gateGroup.add(hShadow);
     }
 
+    // Neon glow: soft additive halo around every LED strip + a light pool on the oak floor
+    var haloInner = glowMaterial(colorHex, 0.38);
+    var haloOuter = glowMaterial(colorHex, 0.12);
+    pulseGlows.push({ mat: haloInner, base: 0.38, phase: gi * 0.78 });
+    pulseGlows.push({ mat: haloOuter, base: 0.12, phase: gi * 0.78 });
+    if (gi === 0) {
+      [-1, 1].forEach(function(side) {
+        var hv = new THREE.Mesh(new THREE.BoxGeometry(0.12, archH - 0.18, 0.12), haloInner);
+        hv.position.set(side * (archW / 2 - 0.06), archH / 2, 0);
+        gateGroup.add(hv);
+        var hv2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, archH - 0.1, 0.28), haloOuter);
+        hv2.position.set(side * (archW / 2 - 0.06), archH / 2, 0);
+        gateGroup.add(hv2);
+      });
+      var ht = new THREE.Mesh(new THREE.BoxGeometry(archW - 0.12, 0.12, 0.12), glowMaterial(0x10b981, 0.4));
+      ht.position.set(0, archH - 0.065, 0);
+      gateGroup.add(ht);
+    } else if (gi % 2 === 1) {
+      var hr1 = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.06, 10, 56), haloInner);
+      hr1.position.set(0, ringCenterY, 0);
+      gateGroup.add(hr1);
+      var hr2 = new THREE.Mesh(new THREE.TorusGeometry(ringR - 0.042, 0.15, 10, 56), haloOuter);
+      hr2.position.set(0, ringCenterY, 0);
+      gateGroup.add(hr2);
+    } else {
+      var hh1 = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.06, 6, 6), haloInner);
+      hh1.position.set(0, hexCenterY, 0);
+      gateGroup.add(hh1);
+      var hh2 = new THREE.Mesh(new THREE.TorusGeometry(hexR - 0.044, 0.15, 6, 6), haloOuter);
+      hh2.position.set(0, hexCenterY, 0);
+      gateGroup.add(hh2);
+    }
+    var poolMat = new THREE.MeshBasicMaterial({ map: glowTex, color: colorHex, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    pulseGlows.push({ mat: poolMat, base: 0.32, phase: gi * 0.78 });
+    var pool = new THREE.Mesh(new THREE.PlaneGeometry(gi === 0 ? 3.8 : 2.8, 1.6), poolMat);
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(0, 0.006, 0);
+    gateGroup.add(pool);
+
     if (gi % 2 === 0 || gi === 1) {
       var gateLight = new THREE.PointLight(colorHex, 0.85, 6.5, 1.8);
       gateLight.position.set(0, pos.y * 0.65, 0);
@@ -428,7 +677,7 @@
   function buildMicroWhoop(accentHex) {
     var drone = new THREE.Group();
     var frameMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.42, metalness: 0.55 });
-    var accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.32, metalness: 0.2 });
+    var accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.32, metalness: 0.2, emissive: accentHex, emissiveIntensity: 0.9 });
     var propMat = new THREE.MeshBasicMaterial({ color: 0xf4efe6, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
 
     var canopy = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.065, 0.19), accentMat);
@@ -478,6 +727,26 @@
       propDiscs.push(disc);
     }
 
+    // Glowing drone: bright LED dots on each duct, a soft halo, an under-glow, and a small moving light
+    var dotMat = new THREE.MeshBasicMaterial({ color: accentHex, toneMapped: false });
+    for (var d = 0; d < offsets.length; d++) {
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), dotMat);
+      dot.position.set(offsets[d][0] * 1.55, 0.0, offsets[d][2] * 1.55);
+      drone.add(dot);
+    }
+    var haloMat = new THREE.SpriteMaterial({ map: glowTex, color: accentHex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    var halo = new THREE.Sprite(haloMat);
+    halo.scale.set(0.95, 0.95, 0.95);
+    drone.add(halo);
+    pulseGlows.push({ mat: haloMat, base: 0.85, phase: accentHex % 7, speed: 6 });
+    var underMat = new THREE.MeshBasicMaterial({ map: glowTex, color: accentHex, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    var under = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), underMat);
+    under.rotation.x = -Math.PI / 2;
+    under.position.set(0, -0.03, 0);
+    drone.add(under);
+    var droneLight = new THREE.PointLight(accentHex, 1.1, 3.5, 2);
+    drone.add(droneLight);
+
     drone.scale.setScalar(1.38);
     scene.add(drone);
     return { group: drone, props: propDiscs };
@@ -486,18 +755,54 @@
   var heroDrone = buildMicroWhoop(0x10b981);
   var wingDrone = buildMicroWhoop(0x7077cf);
 
+  // Glow trail: a camera-facing ribbon that fades out behind the drone (additive, so it reads as light)
   function createTrail(colorHex, segments) {
-    var positions = new Float32Array(segments * 3);
-    var geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    var mat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.45 });
-    var line = new THREE.Line(geo, mat);
-    line.frustumCulled = false;
-    scene.add(line);
-    return { line: line, positions: positions, segments: segments };
+    var ribbonPos = new Float32Array(segments * 2 * 3);
+    var ribbonCol = new Float32Array(segments * 2 * 3);
+    var base = new THREE.Color(colorHex);
+    var index = [];
+    for (var s = 0; s < segments; s++) {
+      var fade = Math.pow(1 - s / (segments - 1), 1.7);
+      for (var k = 0; k < 2; k++) {
+        var o = (s * 2 + k) * 3;
+        ribbonCol[o] = base.r * fade;
+        ribbonCol[o + 1] = base.g * fade;
+        ribbonCol[o + 2] = base.b * fade;
+      }
+      if (s < segments - 1) {
+        var a = s * 2;
+        index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      }
+    }
+    var rgeo = new THREE.BufferGeometry();
+    rgeo.setAttribute('position', new THREE.BufferAttribute(ribbonPos, 3));
+    rgeo.setAttribute('color', new THREE.BufferAttribute(ribbonCol, 3));
+    rgeo.setIndex(index);
+    var rmat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    var ribbon = new THREE.Mesh(rgeo, rmat);
+    ribbon.frustumCulled = false;
+    scene.add(ribbon);
+
+    var corePos = new Float32Array(segments * 3);
+    var coreCol = new Float32Array(segments * 3);
+    var white = new THREE.Color(0xffffff).lerp(base, 0.35);
+    for (var c2 = 0; c2 < segments; c2++) {
+      var f2 = Math.pow(1 - c2 / (segments - 1), 2.2);
+      coreCol[c2 * 3] = white.r * f2;
+      coreCol[c2 * 3 + 1] = white.g * f2;
+      coreCol[c2 * 3 + 2] = white.b * f2;
+    }
+    var cgeo = new THREE.BufferGeometry();
+    cgeo.setAttribute('position', new THREE.BufferAttribute(corePos, 3));
+    cgeo.setAttribute('color', new THREE.BufferAttribute(coreCol, 3));
+    var core = new THREE.Line(cgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    core.frustumCulled = false;
+    scene.add(core);
+
+    return { ribbon: ribbon, ribbonPos: ribbonPos, core: core, corePos: corePos, segments: segments };
   }
-  var heroTrail = createTrail(0x10b981, 22);
-  var wingTrail = createTrail(0x7077cf, 20);
+  var heroTrail = createTrail(0x10b981, 48);
+  var wingTrail = createTrail(0x7077cf, 44);
 
   function updateDroneOnTrack(droneObj, trailObj, progress, speedBoost, timeSec, lateralOffset) {
     var u = ((progress % 1) + 1) % 1;
@@ -522,20 +827,34 @@
       droneObj.props[p].rotation.z += 0.55;
     }
 
-    var arr = trailObj.positions;
+    var rp = trailObj.ribbonPos;
+    var cp = trailObj.corePos;
     var segs = trailObj.segments;
+    var toCam = new THREE.Vector3();
+    var sideVec = new THREE.Vector3();
     for (var s = 0; s < segs; s++) {
-      var tu = ((u - (s / segs) * 0.045) % 1 + 1) % 1;
+      var tu = ((u - (s / segs) * 0.075) % 1 + 1) % 1;
       var tp = trackCurve.getPointAt(tu);
       var tt = trackCurve.getTangentAt(tu).normalize();
       var tr = new THREE.Vector3().crossVectors(tt, new THREE.Vector3(0, 1, 0)).normalize();
       tp.addScaledVector(tr, lateralOffset);
       tp.y += Math.sin(timeSec * 3.8 - s * 0.25 + lateralOffset * 5) * 0.03;
-      arr[s * 3] = tp.x;
-      arr[s * 3 + 1] = tp.y;
-      arr[s * 3 + 2] = tp.z;
+      cp[s * 3] = tp.x;
+      cp[s * 3 + 1] = tp.y;
+      cp[s * 3 + 2] = tp.z;
+      toCam.subVectors(camera.position, tp);
+      sideVec.crossVectors(tt, toCam).normalize();
+      var halfW = 0.11 * (1 - s / segs) + 0.012;
+      var o = s * 6;
+      rp[o] = tp.x + sideVec.x * halfW;
+      rp[o + 1] = tp.y + sideVec.y * halfW;
+      rp[o + 2] = tp.z + sideVec.z * halfW;
+      rp[o + 3] = tp.x - sideVec.x * halfW;
+      rp[o + 4] = tp.y - sideVec.y * halfW;
+      rp[o + 5] = tp.z - sideVec.z * halfW;
     }
-    trailObj.line.geometry.attributes.position.needsUpdate = true;
+    trailObj.ribbon.geometry.attributes.position.needsUpdate = true;
+    trailObj.core.geometry.attributes.position.needsUpdate = true;
   }
 
   // --------------------------------------------------------------------------
@@ -623,6 +942,13 @@
 
     camera.position.copy(currentCamPos);
     camera.lookAt(currentLookAt);
+
+    // Gentle neon breathing on gate halos, floor pools, and drone glows
+    for (var gp = 0; gp < pulseGlows.length; gp++) {
+      var pg = pulseGlows[gp];
+      var sp = pg.speed || 2.4;
+      pg.mat.opacity = pg.base * (0.78 + 0.22 * Math.sin(elapsedSec * sp * motionScale + pg.phase));
+    }
 
     renderer.render(scene, camera);
   }
