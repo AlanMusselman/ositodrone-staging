@@ -28,6 +28,8 @@
   };
 
   var CONTACT_EMAIL = 'info@ositodrone.com';
+  var CONTACT_PHONE = '(650) 398-9304';
+  var CONTACT_TEL = 'tel:+16503989304';
 
   function resolve(key) {
     var k = SESSIONS[key] ? key : (ALIASES[key] || 'all');
@@ -58,6 +60,7 @@
       '#ositoBookingPanel .obp-sub{font-family:Roboto,sans-serif;font-size:12px;color:#5E5E5E;margin-top:2px;}' +
       '#ositoBookingPanel .obp-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;}' +
       '#ositoBookingPanel .obp-newtab{font-family:Roboto,sans-serif;font-size:12px;color:#232A68;text-decoration:underline;}' +
+      '#ositoBookingPanel .obp-phone{font-family:Roboto,sans-serif;font-size:12.5px;font-weight:700;color:#232A68;text-decoration:none;white-space:nowrap;}' +
       '#ositoBookingPanel .obp-close{background:#FFFFFF;border:1px solid #161616;color:#161616;font-family:"Fjalla One",sans-serif;font-size:13px;letter-spacing:0.05em;padding:6px 12px;cursor:pointer;}' +
       '#ositoBookingPanel .obp-close:hover{background:#161616;color:#FFFFFF;}' +
       '#ositoBookingPanel .obp-body{flex:1;position:relative;background:#FFFFFF;}' +
@@ -77,6 +80,7 @@
           '<div><div id="ositoBookingTitle" class="obp-title"></div><div id="ositoBookingSub" class="obp-sub"></div></div>' +
           '<div class="obp-actions">' +
             '<a id="ositoBookingNewTab" class="obp-newtab" href="#" target="_blank" rel="noopener">Open in new tab</a>' +
+            '<a class="obp-phone" href="' + CONTACT_TEL + '">' + CONTACT_PHONE + '</a>' +
             '<button type="button" id="ositoBookingClose" class="obp-close" aria-label="Close booking">CLOSE</button>' +
           '</div>' +
         '</div>' +
