@@ -627,36 +627,64 @@
       font-size: 12.5px;
     }
 
-    /* Section 05: How Booking Works */
-    .step-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .step-list li {
-      display: grid;
-      grid-template-columns: 34px 1fr;
+    /* Section 05: Sign Up Your Kid (big tap tiles) */
+    .pick-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--muted);
+      margin: 0 0 14px;
     }
 
-    .step-list li span {
+    .pick-tile {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 14px;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--royal);
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      color: var(--charcoal);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .pick-tile:hover, .pick-tile:focus-visible {
+      border-color: var(--royal);
+      background: var(--lav);
+      outline: none;
+    }
+
+    .pick-tile .pick-name {
       font-family: 'Fjalla One', sans-serif;
       font-size: 20px;
-      color: var(--peri);
-      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--royal);
+      line-height: 1.1;
     }
 
-    .step-list li strong {
-      display: block;
-      font-size: 14px;
+    .pick-tile .pick-info {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+      grid-column: 1;
+    }
+
+    .pick-tile .pick-go {
+      grid-row: span 2;
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 22px;
       color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .pick-tile .pick-go::after {
+      content: ' \2192';
+      color: var(--royal);
     }
 
     .sheet-footer {
@@ -755,7 +783,7 @@
           </div>
         </div>
         <a class="nav-link" href="../admin.html">Staff</a>
-        <button type="button" class="btn" data-go-slide="2" style="padding:7px 16px; font-size:12.5px;">Book</button>
+        <button type="button" class="btn" data-go-slide="4" style="padding:7px 16px; font-size:12.5px;">Sign Up</button>
       </nav>
     </div>
   </header>
@@ -766,7 +794,7 @@
     <button type="button" class="hud-step" data-go-slide="1" aria-label="Section 2 Stations">02</button>
     <button type="button" class="hud-step" data-go-slide="2" aria-label="Section 3 Sessions">03</button>
     <button type="button" class="hud-step" data-go-slide="3" aria-label="Section 4 Birthdays">04</button>
-    <button type="button" class="hud-step" data-go-slide="4" aria-label="Section 5 Book">05</button>
+    <button type="button" class="hud-step" data-go-slide="4" aria-label="Section 5 Sign Up">05</button>
   </aside>
 
   <button type="button" id="v2ScrollCue" class="scroll-hint" data-go-slide="1">Scroll</button>
@@ -789,7 +817,7 @@
           <span>All Gear Included</span>
         </div>
         <div class="cta-row">
-          <button type="button" class="btn btn-white" data-go-slide="2">Book a Session</button>
+          <button type="button" class="btn btn-white" data-go-slide="4">Sign Up Your Kid</button>
           <a href="../flight-sim.html" class="btn btn-ghost-light">Try 3D Flight Sim &rarr;</a>
         </div>
       </div>
@@ -918,22 +946,33 @@
       </div>
     </section>
 
-    <!-- SECTION 05: HOW BOOKING WORKS -->
+    <!-- SECTION 05: SIGN UP YOUR KID (one tap per option) -->
     <section id="book-now" class="scene-slide" data-slide="4">
       <div class="studio-sheet">
-        <div class="sheet-kicker">05 / 2141 Mission St, Suite 201</div>
-        <h2 class="osito-editable">How Booking Works</h2>
-        <p class="sheet-sub">Booking takes about two minutes.</p>
+        <div class="sheet-kicker">05 / Book in about 2 minutes</div>
+        <h2 class="osito-editable">Sign Up Your Kid</h2>
+        <p class="sheet-sub osito-editable">Tap one. Then pick a day, add your kid's name, sign the waiver, and pay.</p>
 
-        <ol class="step-list">
-          <li><span>1</span><div><strong>Choose a session</strong>Drone Academy, Zero to Hero, or Private Group.</div></li>
-          <li><span>2</span><div><strong>Pick an open time</strong>The calendar only shows times that still have room.</div></li>
-          <li><span>3</span><div><strong>Sign the waiver &amp; pay</strong>Read and accept the safety waiver, then pay by card.</div></li>
-        </ol>
+        <div class="pick-list">
+          <button type="button" class="pick-tile" onclick="ositoBook('group_dropin')">
+            <span class="pick-name">Drone Academy</span>
+            <span class="pick-go">$54</span>
+            <span class="pick-info">After-school group class &middot; Mon&ndash;Fri 3:30&ndash;5:30 PM</span>
+          </button>
+          <button type="button" class="pick-tile" onclick="ositoBook('single')">
+            <span class="pick-name">Zero to Hero</span>
+            <span class="pick-go">$45</span>
+            <span class="pick-info">1-hour private lesson &middot; Weekdays 9 AM&ndash;12 PM</span>
+          </button>
+          <button type="button" class="pick-tile" onclick="ositoBook('private_group')">
+            <span class="pick-name">Birthday or Private Group</span>
+            <span class="pick-go">$720</span>
+            <span class="pick-info">The whole loft for up to 12 kids &middot; 2 hours</span>
+          </button>
+        </div>
 
-        <button type="button" class="btn" onclick="ositoBook('all')" style="width:100%; margin-bottom:10px;">See All Open Times &rarr;</button>
         <p class="fine-print">
-          Questions or a school purchase order? <a href="mailto:info@ositodrone.com?subject=Question%20for%20Osito%20Drone%20Studio" style="color:var(--royal); font-weight:700;">Email info@ositodrone.com</a>
+          Signing up more than one kid? Book one seat for each. Questions? <a href="mailto:info@ositodrone.com?subject=Question%20for%20Osito%20Drone%20Studio" style="color:var(--royal); font-weight:700;">Email info@ositodrone.com</a>
         </p>
 
         <div class="sheet-footer">
