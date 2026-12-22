@@ -232,14 +232,12 @@
   scene.add(fillLight);
 
   // --------------------------------------------------------------------------
-  // 3b. San Francisco Wall Art (original flat-poster paintings, picture-lit)
+  // 3b. San Francisco Wall Art (12 original flat-poster paintings, picture-lit)
   // --------------------------------------------------------------------------
-  function sfArtTexture(kind) {
-    var W = 1024, H = 768;
-    var c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
-    var g = c.getContext('2d');
+  var ART_W = 1024, ART_H = 768;
+
+  function drawSfArt(g, kind) {
+    var W = ART_W, H = ART_H;
     function sky(stops) {
       var gr = g.createLinearGradient(0, 0, 0, H);
       for (var i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], stops[i][1]);
@@ -247,15 +245,27 @@
       g.fillRect(0, 0, W, H);
     }
     function rect(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+    function poly(pts, col) {
+      g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(pts[0], pts[1]);
+      for (var i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]);
+      g.closePath();
+      g.fill();
+    }
+    function circle(x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+    function fogBank(y, alpha) {
+      g.fillStyle = 'rgba(244,239,230,' + alpha + ')';
+      for (var f = 0; f < 10; f++) { g.beginPath(); g.ellipse(f * 115, y + (f % 2) * 14, 125, 36, 0, 0, Math.PI * 2); g.fill(); }
+    }
+    var seed = kind.length * 977;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 
     if (kind === 'bridge') {
-      // Golden Gate at sunset with fog rolling under the deck
       sky([[0, '#2b1f4f'], [0.45, '#e2674a'], [0.7, '#f5b256'], [1, '#f5b256']]);
-      g.fillStyle = '#f9d58b';
-      g.beginPath(); g.arc(760, 400, 70, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#3d5a80'; g.fillRect(0, 470, W, H - 470);
-      g.fillStyle = '#4a3a5c';
-      g.beginPath(); g.moveTo(0, 470); g.lineTo(0, 360); g.quadraticCurveTo(120, 330, 230, 470); g.closePath(); g.fill();
+      circle(760, 400, 70, '#f9d58b');
+      rect(0, 470, W, H - 470, '#3d5a80');
+      poly([0, 470, 0, 360, 120, 345, 230, 470], '#4a3a5c');
       var red = '#c0362c';
       [300, 720].forEach(function(x) {
         rect(x - 16, 150, 12, 360, red); rect(x + 4, 150, 12, 360, red);
@@ -264,132 +274,194 @@
       rect(0, 455, W, 16, red);
       g.strokeStyle = red; g.lineWidth = 6;
       g.beginPath(); g.moveTo(0, 300); g.quadraticCurveTo(150, 440, 300, 155); g.quadraticCurveTo(510, 470, 720, 155); g.quadraticCurveTo(870, 440, W, 300); g.stroke();
-      g.lineWidth = 2;
-      for (var hx = 20; hx < W; hx += 22) {
-        var t1 = hx / W;
-        g.beginPath(); g.moveTo(hx, 455); g.lineTo(hx, 455 - 120 * Math.sin(Math.PI * ((hx % 420) / 420))); g.stroke();
-      }
-      g.fillStyle = 'rgba(244,239,230,0.75)';
-      for (var f = 0; f < 9; f++) {
-        g.beginPath(); g.ellipse(60 + f * 120, 500 + (f % 2) * 14, 120, 34, 0, 0, Math.PI * 2); g.fill();
-      }
+      fogBank(500, 0.75);
     } else if (kind === 'ladies') {
-      // Painted Ladies on Steiner St with the downtown skyline behind
       sky([[0, '#8ecae6'], [1, '#e8f4fa']]);
-      g.fillStyle = '#9aa7b8';
-      [[560, 300, 60, 200], [630, 250, 50, 250], [690, 320, 70, 180], [770, 270, 40, 230], [820, 330, 80, 170]].forEach(function(b) { rect(b[0], b[1], b[2], b[3], '#9aa7b8'); });
-      g.beginPath(); g.moveTo(905, 500); g.lineTo(935, 200); g.lineTo(965, 500); g.closePath(); g.fill();
+      [[560, 300, 60], [630, 250, 50], [690, 320, 70], [770, 270, 40], [820, 330, 80]].forEach(function(b) { rect(b[0], b[1], b[2], 500 - b[1], '#9aa7b8'); });
+      poly([905, 500, 935, 200, 965, 500], '#9aa7b8');
       g.fillStyle = '#6a994e'; g.beginPath(); g.moveTo(0, 520); g.quadraticCurveTo(512, 440, W, 520); g.lineTo(W, H); g.lineTo(0, H); g.fill();
       var colors = ['#f2a7b3', '#a8dadc', '#f6d186', '#b8a1d9', '#9fd8a8', '#f4a261'];
       for (var i2 = 0; i2 < 6; i2++) {
         var x0 = 40 + i2 * 160, y0 = 470 + i2 * 18;
         rect(x0, y0 - 180, 150, 230, colors[i2]);
-        g.fillStyle = colors[i2]; g.beginPath(); g.moveTo(x0 - 6, y0 - 180); g.lineTo(x0 + 75, y0 - 260); g.lineTo(x0 + 156, y0 - 180); g.closePath(); g.fill();
-        g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.stroke();
+        poly([x0 - 6, y0 - 180, x0 + 75, y0 - 260, x0 + 156, y0 - 180], colors[i2]);
         rect(x0 + 18, y0 - 150, 34, 50, '#2b2d42'); rect(x0 + 98, y0 - 150, 34, 50, '#2b2d42');
         rect(x0 + 18, y0 - 80, 34, 50, '#2b2d42'); rect(x0 + 60, y0 - 30, 30, 80, '#5c3d2e');
         rect(x0, y0 - 186, 150, 8, '#ffffff');
       }
     } else if (kind === 'skyline') {
-      // Downtown at night: tall glass tower, the pyramid, and the Bay Lights
       sky([[0, '#0b1026'], [0.7, '#232a68'], [1, '#303885']]);
       g.fillStyle = '#ffffff';
-      for (var st = 0; st < 90; st++) { g.globalAlpha = 0.3 + Math.random() * 0.6; g.fillRect(Math.random() * W, Math.random() * 300, 2, 2); }
+      for (var st = 0; st < 90; st++) { g.globalAlpha = 0.3 + rnd() * 0.6; g.fillRect(rnd() * W, rnd() * 300, 2, 2); }
       g.globalAlpha = 1;
-      var blds = [[40, 380, 90], [140, 330, 70], [220, 400, 110], [500, 360, 80], [590, 300, 90], [700, 390, 100], [820, 340, 70], [900, 410, 110]];
-      blds.forEach(function(b) {
+      [[40, 380, 90], [140, 330, 70], [220, 400, 110], [560, 360, 80], [650, 300, 90], [760, 390, 100], [880, 340, 70]].forEach(function(b) {
         rect(b[0], b[1], b[2], 600 - b[1], '#161a36');
         g.fillStyle = 'rgba(245,178,86,0.8)';
-        for (var wy = b[1] + 14; wy < 590; wy += 22) for (var wx = b[0] + 10; wx < b[0] + b[2] - 10; wx += 18) if (Math.random() > 0.45) g.fillRect(wx, wy, 8, 10);
+        for (var wy = b[1] + 14; wy < 590; wy += 22) for (var wx = b[0] + 10; wx < b[0] + b[2] - 10; wx += 18) if (rnd() > 0.45) g.fillRect(wx, wy, 8, 10);
       });
-      g.fillStyle = '#1d2244';
-      g.beginPath(); g.moveTo(330, 600); g.lineTo(390, 120); g.lineTo(450, 600); g.closePath(); g.fill();
-      g.beginPath(); g.moveTo(450, 600); g.quadraticCurveTo(450, 150, 490, 110); g.quadraticCurveTo(530, 150, 530, 600); g.closePath(); g.fill();
-      g.fillStyle = '#8e93da'; g.fillRect(485, 110, 10, 18);
+      poly([330, 600, 390, 120, 450, 600], '#1d2244');
+      g.fillStyle = '#1d2244'; g.beginPath(); g.moveTo(460, 600); g.quadraticCurveTo(460, 150, 500, 110); g.quadraticCurveTo(540, 150, 540, 600); g.closePath(); g.fill();
       rect(0, 600, W, H - 600, '#0b1026');
-      g.strokeStyle = 'rgba(142,147,218,0.9)'; g.lineWidth = 3;
-      g.beginPath(); g.moveTo(0, 640); g.lineTo(W, 610); g.stroke();
       for (var bl = 0; bl < W; bl += 14) {
-        g.strokeStyle = 'rgba(244,239,230,' + (0.25 + 0.5 * Math.abs(Math.sin(bl * 0.05))) + ')';
+        g.strokeStyle = 'rgba(244,239,230,' + (0.25 + 0.5 * Math.abs(Math.sin(bl * 0.05))) + ')'; g.lineWidth = 3;
         g.beginPath(); g.moveTo(bl, 640 - bl * 0.03); g.lineTo(bl + 40, 560); g.stroke();
       }
-      g.fillStyle = 'rgba(245,178,86,0.25)';
-      for (var rf = 0; rf < 40; rf++) g.fillRect(Math.random() * W, 660 + Math.random() * 100, 30, 2);
-    } else {
-      // Cable car climbing a steep street toward the bay
+    } else if (kind === 'cablecar') {
       sky([[0, '#f6c28b'], [1, '#fbe3c4']]);
-      g.fillStyle = '#5fa8d3'; g.fillRect(0, 300, W, 90);
-      g.fillStyle = '#7d8597'; g.beginPath(); g.moveTo(380, 300); g.lineTo(420, 270); g.lineTo(470, 300); g.fill();
-      g.fillStyle = '#b5838d'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 520); g.lineTo(W, 300); g.lineTo(W, H); g.fill();
-      g.fillStyle = '#6d6875'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 600); g.lineTo(W, 380); g.lineTo(W, H); g.fill();
+      rect(0, 300, W, 90, '#5fa8d3');
+      poly([0, H, 0, 520, W, 300, W, H], '#b5838d');
+      poly([0, H, 0, 600, W, 380, W, H], '#6d6875');
       g.strokeStyle = '#3a3a3a'; g.lineWidth = 3;
       g.beginPath(); g.moveTo(0, 640); g.lineTo(W, 420); g.moveTo(0, 690); g.lineTo(W, 470); g.stroke();
       g.save(); g.translate(470, 540); g.rotate(-0.21);
-      rect(-170, -140, 340, 150, '#a4161a');
-      rect(-176, -160, 352, 26, '#e5c07b');
+      rect(-170, -140, 340, 150, '#a4161a'); rect(-176, -160, 352, 26, '#e5c07b');
       for (var wi = 0; wi < 5; wi++) rect(-150 + wi * 62, -120, 46, 56, '#f8edeb');
       rect(-170, -40, 340, 14, '#e5c07b');
-      g.fillStyle = '#222'; [-110, 110].forEach(function(wx2) { g.beginPath(); g.arc(wx2, 14, 18, 0, Math.PI * 2); g.fill(); });
-      g.fillStyle = '#e5c07b'; g.font = 'bold 26px Georgia'; g.fillText('POWELL & HYDE', -100, -176 + 34);
+      circle(-110, 14, 18, '#222'); circle(110, 14, 18, '#222');
+      g.fillStyle = '#e5c07b'; g.font = 'bold 26px Georgia'; g.fillText('POWELL & HYDE', -100, -142);
       g.restore();
+    } else if (kind === 'palace') {
+      // Palace of Fine Arts rotunda reflected in the lagoon
+      sky([[0, '#ffd6a5'], [0.55, '#fdffb6'], [1, '#caffbf']]);
+      rect(0, 470, W, H - 470, '#7fb7be');
+      [[120, 300], [880, 300]].forEach(function(p) { rect(p[0] - 50, p[1], 100, 170, '#c9a27e'); });
+      for (var col = 0; col < 8; col++) rect(330 + col * 48, 300, 18, 170, '#d9b48f');
+      rect(320, 280, 390, 26, '#c9a27e');
+      g.fillStyle = '#b5835a'; g.beginPath(); g.arc(515, 280, 150, Math.PI, 0); g.fill();
+      rect(495, 110, 40, 30, '#b5835a');
+      g.globalAlpha = 0.35; g.save(); g.translate(0, 940); g.scale(1, -1);
+      g.fillStyle = '#b5835a'; g.beginPath(); g.arc(515, 280, 150, Math.PI, 0); g.fill();
+      for (var col2 = 0; col2 < 8; col2++) rect(330 + col2 * 48, 300, 18, 170, '#d9b48f');
+      g.restore(); g.globalAlpha = 1;
+      circle(200, 560, 26, '#ffffff'); circle(230, 548, 12, '#ffffff');
+      rect(0, 450, 260, 30, '#52796f'); rect(780, 450, 244, 30, '#52796f');
+    } else if (kind === 'coit') {
+      // Coit Tower on Telegraph Hill with the wild parrots
+      sky([[0, '#90e0ef'], [1, '#caf0f8']]);
+      g.fillStyle = '#2d6a4f'; g.beginPath(); g.moveTo(0, H); g.quadraticCurveTo(480, 280, W, H); g.fill();
+      g.fillStyle = '#40916c'; g.beginPath(); g.moveTo(0, H); g.quadraticCurveTo(300, 520, 700, H); g.fill();
+      rect(470, 170, 90, 260, '#f1e3d3');
+      for (var fl = 0; fl < 6; fl++) rect(478 + fl * 14, 180, 6, 240, '#e0cbb3');
+      rect(460, 150, 110, 24, '#e0cbb3'); rect(462, 420, 106, 22, '#d4bfa5');
+      [[250, 180, 0.4], [700, 240, -0.3], [820, 150, 0.2], [180, 300, -0.2]].forEach(function(p) {
+        g.save(); g.translate(p[0], p[1]); g.rotate(p[2]);
+        g.fillStyle = '#38b000'; g.beginPath(); g.ellipse(0, 0, 34, 14, 0, 0, Math.PI * 2); g.fill();
+        poly([-30, 0, -70, -18, -66, 6], '#38b000');
+        circle(30, -4, 10, '#d00000'); poly([0, -6, -14, -36, -24, -4], '#70e000');
+        g.restore();
+      });
+    } else if (kind === 'lombard') {
+      // Lombard Street switchbacks lined with hydrangeas
+      sky([[0, '#bde0fe'], [1, '#e7f1ff']]);
+      poly([0, 260, W, 120, W, H, 0, H], '#95d5b2');
+      g.strokeStyle = '#b56576'; g.lineWidth = 46; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(560, 150);
+      for (var zz = 0; zz < 6; zz++) g.lineTo(zz % 2 === 0 ? 300 : 720, 210 + zz * 95);
+      g.lineTo(480, H); g.stroke();
+      for (var fp = 0; fp < 70; fp++) {
+        var fx = 220 + rnd() * 580, fy = 180 + rnd() * 560;
+        circle(fx, fy, 10 + rnd() * 8, ['#ff70a6', '#ff9770', '#c77dff', '#ffd670'][fp % 4]);
+      }
+      [[60, 300], [860, 200]].forEach(function(h) { rect(h[0], h[1], 120, 160, '#ffe5ec'); poly([h[0] - 8, h[1], h[0] + 60, h[1] - 50, h[0] + 128, h[1]], '#9d4edd'); });
+    } else if (kind === 'alcatraz') {
+      // Alcatraz Island at dusk with the lighthouse beam
+      sky([[0, '#1b263b'], [0.6, '#778da9'], [1, '#e0b1cb']]);
+      rect(0, 470, W, H - 470, '#415a77');
+      poly([200, 470, 290, 380, 720, 360, 830, 470], '#2b2d42');
+      rect(380, 300, 260, 70, '#8d99ae');
+      for (var cw = 0; cw < 9; cw++) rect(392 + cw * 28, 316, 12, 20, '#2b2d42');
+      rect(660, 230, 22, 140, '#edf2f4');
+      circle(671, 228, 14, '#ffe066');
+      g.fillStyle = 'rgba(255,224,102,0.22)'; g.beginPath(); g.moveTo(671, 228); g.lineTo(W, 150); g.lineTo(W, 300); g.closePath(); g.fill();
+      for (var rp = 0; rp < 30; rp++) rect(rnd() * W, 500 + rnd() * 250, 40, 2, 'rgba(224,177,203,0.45)');
+    } else if (kind === 'ferry') {
+      // Ferry Building clock tower on the Embarcadero
+      sky([[0, '#ffafcc'], [1, '#ffc8dd']]);
+      rect(0, 520, W, H - 520, '#5390d9');
+      rect(120, 400, 780, 130, '#f1dca7');
+      for (var ar = 0; ar < 12; ar++) { g.fillStyle = '#cfb77d'; g.beginPath(); g.arc(160 + ar * 62, 470, 22, Math.PI, 0); g.fill(); rect(138 + ar * 62, 470, 44, 50, '#cfb77d'); }
+      rect(450, 150, 120, 260, '#f1dca7');
+      poly([440, 150, 510, 70, 580, 150], '#cfb77d');
+      circle(510, 220, 34, '#ffffff'); g.strokeStyle = '#333'; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(510, 220); g.lineTo(510, 196); g.moveTo(510, 220); g.lineTo(528, 226); g.stroke();
+      rect(470, 280, 80, 10, '#cfb77d'); rect(470, 330, 80, 10, '#cfb77d');
+      g.fillStyle = '#ffffff'; poly([700, 600, 900, 600, 870, 640, 730, 640], '#ffffff'); rect(760, 570, 80, 30, '#ffffff');
+    } else if (kind === 'twinpeaks') {
+      // Fog pouring over Twin Peaks at golden hour
+      sky([[0, '#ffb703'], [0.5, '#fb8500'], [1, '#8338ec']]);
+      g.fillStyle = '#3a0ca3'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 520); g.quadraticCurveTo(300, 260, 430, 420); g.quadraticCurveTo(560, 250, 760, 430); g.quadraticCurveTo(900, 520, W, 480); g.lineTo(W, H); g.fill();
+      g.fillStyle = '#240046'; poly([0, H, 0, 640, W, 600, W, H], '#240046');
+      fogBank(470, 0.55); fogBank(540, 0.4);
+      g.fillStyle = 'rgba(255,214,10,0.9)';
+      for (var cl = 0; cl < 120; cl++) g.fillRect(rnd() * W, 640 + rnd() * 120, 3, 3);
+    } else if (kind === 'sealions') {
+      // Sea lions lounging on the Pier 39 docks
+      sky([[0, '#a9def9'], [1, '#e4c1f9']]);
+      rect(0, 330, W, H - 330, '#4ea8de');
+      [[60, 470, 380], [520, 520, 440]].forEach(function(d) { rect(d[0], d[1], d[2], 36, '#9c6644'); rect(d[0], d[1] + 36, d[2], 10, '#7f5539'); });
+      [[120, 455], [210, 448], [310, 458], [590, 505], [700, 498], [820, 508]].forEach(function(s, i) {
+        g.fillStyle = i % 2 ? '#6c584c' : '#a98467';
+        g.beginPath(); g.ellipse(s[0], s[1], 52, 20, -0.15, 0, Math.PI * 2); g.fill();
+        circle(s[0] + 44, s[1] - 18, 15, g.fillStyle);
+        circle(s[0] + 50, s[1] - 22, 2.5, '#111');
+      });
+      for (var gl = 0; gl < 5; gl++) { g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.beginPath(); var gx2 = 150 + gl * 170, gy2 = 120 + (gl % 2) * 50; g.moveTo(gx2 - 20, gy2); g.quadraticCurveTo(gx2 - 10, gy2 - 12, gx2, gy2); g.quadraticCurveTo(gx2 + 10, gy2 - 12, gx2 + 20, gy2); g.stroke(); }
+    } else {
+      // 'mural': Mission District street-mural style sun, hills, and flowers
+      sky([[0, '#ffbe0b'], [1, '#fb5607']]);
+      circle(512, 330, 170, '#ff006e');
+      for (var ray = 0; ray < 16; ray++) {
+        var a = ray * Math.PI / 8;
+        poly([512 + Math.cos(a) * 190, 330 + Math.sin(a) * 190, 512 + Math.cos(a + 0.12) * 300, 330 + Math.sin(a + 0.12) * 300, 512 + Math.cos(a - 0.12) * 300, 330 + Math.sin(a - 0.12) * 300], ray % 2 ? '#8338ec' : '#3a86ff');
+      }
+      g.fillStyle = '#06d6a0'; g.beginPath(); g.moveTo(0, H); g.quadraticCurveTo(260, 470, 520, H); g.fill();
+      g.fillStyle = '#118ab2'; g.beginPath(); g.moveTo(400, H); g.quadraticCurveTo(760, 440, W, H); g.fill();
+      for (var fl2 = 0; fl2 < 7; fl2++) {
+        var cx = 90 + fl2 * 140, cy = 650 - (fl2 % 2) * 40;
+        for (var pt = 0; pt < 6; pt++) circle(cx + Math.cos(pt) * 22, cy + Math.sin(pt) * 22, 16, '#ffffff');
+        circle(cx, cy, 14, '#ffbe0b');
+      }
     }
 
-    // Poster border + caption strip
     g.strokeStyle = 'rgba(255,255,255,0.85)';
     g.lineWidth = 14;
     g.strokeRect(7, 7, W - 14, H - 14);
+  }
+
+  // One texture per artwork (rendered at 768x576 to keep GPU memory modest), cached for reuse
+  var artTexCache = {};
+  function sfArtTexture(kind) {
+    if (artTexCache[kind]) return artTexCache[kind];
+    var c = document.createElement('canvas');
+    c.width = 768;
+    c.height = 576;
+    var g = c.getContext('2d');
+    g.scale(768 / ART_W, 576 / ART_H);
+    drawSfArt(g, kind);
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = maxAniso;
+    artTexCache[kind] = tex;
+    return tex;
+  }
+
+  // Portrait crop of a landscape artwork for the narrow spaces between windows
+  function portraitTexture(kind, aspect) {
+    var key = kind + '_p';
+    if (artTexCache[key]) return artTexCache[key];
+    var base = sfArtTexture(kind);
+    var tex = base.clone();
+    tex.needsUpdate = true;
+    var frac = Math.min(1, aspect / (ART_W / ART_H));
+    tex.repeat.set(frac, 1);
+    tex.offset.set((1 - frac) / 2, 0);
+    artTexCache[key] = tex;
     return tex;
   }
 
   var artFrameMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5, metalness: 0.3 });
   var fixtureMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.4, metalness: 0.7 });
   var fixtureGlowMat = new THREE.MeshBasicMaterial({ color: 0xfff1d6, toneMapped: false });
-
-  function addWallArt(kind, x, z, rotY) {
-    var art = new THREE.Group();
-    var aw = 3.0, ah = 2.25;
-    var tex = sfArtTexture(kind);
-    var frame = new THREE.Mesh(new THREE.BoxGeometry(aw + 0.16, ah + 0.16, 0.06), artFrameMat);
-    art.add(frame);
-    var canvasMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(aw, ah),
-      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.85, fog: false })
-    );
-    canvasMesh.position.z = 0.032;
-    art.add(canvasMesh);
-
-    // Brass picture light: bar fixture above the frame + warm wash glow + real spotlight
-    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.32), fixtureMat);
-    arm.position.set(0, ah / 2 + 0.2, 0.16);
-    art.add(arm);
-    var bar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.4, 12), fixtureMat);
-    bar.rotation.z = Math.PI / 2;
-    bar.position.set(0, ah / 2 + 0.2, 0.34);
-    art.add(bar);
-    var barGlow = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.012, 0.03), fixtureGlowMat);
-    barGlow.position.set(0, ah / 2 + 0.155, 0.36);
-    art.add(barGlow);
-    var wash = new THREE.Mesh(
-      new THREE.PlaneGeometry(aw * 1.25, ah * 0.9),
-      new THREE.MeshBasicMaterial({ map: glowTexArt, color: 0xffe3b3, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false })
-    );
-    wash.position.set(0, ah * 0.22, 0.04);
-    art.add(wash);
-    var spot = new THREE.SpotLight(0xfff1d6, 2.4, 5.5, 0.62, 0.55, 1.4);
-    spot.position.set(0, ah / 2 + 0.25, 0.75);
-    var target = new THREE.Object3D();
-    target.position.set(0, -0.1, 0);
-    art.add(target);
-    spot.target = target;
-    art.add(spot);
-
-    art.position.set(x, 2.55, z);
-    art.rotation.y = rotY;
-    scene.add(art);
-  }
 
   // Wash gradient: brightest at the top edge under the picture light
   var glowTexArt = (function() {
@@ -405,12 +477,72 @@
     wg.fillRect(0, 0, 64, 128);
     return new THREE.CanvasTexture(wc);
   })();
+  var washMat = new THREE.MeshBasicMaterial({ map: glowTexArt, color: 0xffe3b3, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false });
 
-  // West wall (seen from the Stations / Programs shots) and east wall (Birthdays shot)
-  addWallArt('bridge', -14.85, -9.0, Math.PI / 2);
-  addWallArt('ladies', -14.85, -3.0, Math.PI / 2);
-  addWallArt('skyline', 14.85, 5.5, -Math.PI / 2);
-  addWallArt('cablecar', 14.85, 11.0, -Math.PI / 2);
+  // Lighting budget: only a handful of real spotlights; every piece gets a glowing picture-light bar + warm wash
+  var artSpotBudget = 6;
+
+  function addWallArt(kind, x, z, rotY, aw, ah, portrait) {
+    var art = new THREE.Group();
+    var tex = portrait ? portraitTexture(kind, aw / ah) : sfArtTexture(kind);
+    var frame = new THREE.Mesh(new THREE.BoxGeometry(aw + 0.14, ah + 0.14, 0.06), artFrameMat);
+    art.add(frame);
+    var canvasMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(aw, ah),
+      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.85, fog: false })
+    );
+    canvasMesh.position.z = 0.032;
+    art.add(canvasMesh);
+
+    var barLen = Math.min(1.4, aw * 0.6);
+    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.3), fixtureMat);
+    arm.position.set(0, ah / 2 + 0.18, 0.15);
+    art.add(arm);
+    var bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, barLen, 10), fixtureMat);
+    bar.rotation.z = Math.PI / 2;
+    bar.position.set(0, ah / 2 + 0.18, 0.32);
+    art.add(bar);
+    var barGlow = new THREE.Mesh(new THREE.BoxGeometry(barLen - 0.1, 0.012, 0.03), fixtureGlowMat);
+    barGlow.position.set(0, ah / 2 + 0.14, 0.34);
+    art.add(barGlow);
+    var wash = new THREE.Mesh(new THREE.PlaneGeometry(aw * 1.2, ah * 0.85), washMat);
+    wash.position.set(0, ah * 0.2, 0.04);
+    art.add(wash);
+
+    if (artSpotBudget > 0) {
+      artSpotBudget -= 1;
+      var spot = new THREE.SpotLight(0xfff1d6, 2.2, 5.5, 0.62, 0.55, 1.4);
+      spot.position.set(0, ah / 2 + 0.25, 0.75);
+      var target = new THREE.Object3D();
+      target.position.set(0, -0.1, 0);
+      art.add(target);
+      spot.target = target;
+      art.add(spot);
+    }
+
+    art.position.set(x, 2.55, z);
+    art.rotation.y = rotY;
+    scene.add(art);
+  }
+
+  // Fill every wall. Most-visible pieces are listed first so they get the real spotlights.
+  var LAND_W = 2.7, LAND_H = 2.0;
+  // East wall (faces west) — seen in the Birthdays shot
+  [['skyline', 5.5], ['cablecar', 10.5], ['ferry', 0.5], ['alcatraz', -4.5], ['sealions', -9.5], ['palace', -13.0]].forEach(function(a) {
+    addWallArt(a[0], 14.85, a[1], -Math.PI / 2, LAND_W, LAND_H, false);
+  });
+  // West wall (faces east) — seen in the Stations and Sessions shots
+  [['bridge', -9.0], ['ladies', -3.5], ['coit', 1.5], ['lombard', 6.5], ['twinpeaks', -13.0], ['mural', 11.0]].forEach(function(a) {
+    addWallArt(a[0], -14.85, a[1], Math.PI / 2, LAND_W, LAND_H, false);
+  });
+  // South wall (faces north)
+  [['mural', -11.0], ['palace', -5.5], ['bridge', 0.0], ['coit', 5.5], ['lombard', 11.0]].forEach(function(a) {
+    addWallArt(a[0], a[1], 14.25, Math.PI, LAND_W, LAND_H, false);
+  });
+  // North wall — tall posters in the gaps between the daylight windows and in both corners
+  [['ferry', -12.6], ['twinpeaks', -7.5], ['cablecar', -2.5], ['alcatraz', 2.5], ['sealions', 7.5], ['skyline', 12.6]].forEach(function(a) {
+    addWallArt(a[0], a[1], -14.7, 0, 1.1, 1.6, true);
+  });
 
   // --------------------------------------------------------------------------
   // 4. Micro-Drone Race Track Spline + Painted Floor Line + Anodized Gates
