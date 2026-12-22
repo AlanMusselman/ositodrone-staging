@@ -489,7 +489,7 @@
     art.add(frame);
     var canvasMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(aw, ah),
-      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.85, fog: false })
+      new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.38, roughness: 0.85, fog: false, toneMapped: false })
     );
     canvasMesh.position.z = 0.032;
     art.add(canvasMesh);
@@ -520,13 +520,13 @@
       art.add(spot);
     }
 
-    art.position.set(x, 2.55, z);
+    art.position.set(x, 2.7, z);
     art.rotation.y = rotY;
     scene.add(art);
   }
 
   // Fill every wall. Most-visible pieces are listed first so they get the real spotlights.
-  var LAND_W = 2.7, LAND_H = 2.0;
+  var LAND_W = 3.3, LAND_H = 2.45;
   // East wall (faces west) — seen in the Birthdays shot
   [['skyline', 5.5], ['cablecar', 10.5], ['ferry', 0.5], ['alcatraz', -4.5], ['sealions', -9.5], ['palace', -13.0]].forEach(function(a) {
     addWallArt(a[0], 14.85, a[1], -Math.PI / 2, LAND_W, LAND_H, false);
@@ -541,7 +541,7 @@
   });
   // North wall — tall posters in the gaps between the daylight windows and in both corners
   [['ferry', -12.6], ['twinpeaks', -7.5], ['cablecar', -2.5], ['alcatraz', 2.5], ['sealions', 7.5], ['skyline', 12.6]].forEach(function(a) {
-    addWallArt(a[0], a[1], -14.7, 0, 1.1, 1.6, true);
+    addWallArt(a[0], a[1], -14.7, 0, 1.3, 1.9, true);
   });
 
   // --------------------------------------------------------------------------
