@@ -36,11 +36,11 @@
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.22;
 
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x17181d);
-  scene.fog = new THREE.FogExp2(0x17181d, 0.013);
+  scene.background = new THREE.Color(0xb9b3a8);
+  scene.fog = new THREE.FogExp2(0xc4beb3, 0.009);
 
   var camera = new THREE.PerspectiveCamera(42, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 120);
   camera.position.set(-4.2, 1.85, 11.2);
@@ -177,18 +177,209 @@
     loftGroup.add(beam);
   }
 
-  // Tall Mission St daylight window panes along far north/west walls
-  var winMat = new THREE.MeshBasicMaterial({ color: 0xf4efe6, transparent: true, opacity: 0.14 });
-  var mullionMat = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.5, metalness: 0.4 });
-  for (var wx = -10; wx <= 10; wx += 5) {
-    var pane = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.8), winMat);
-    pane.position.set(wx, 3.1, -14.8);
-    loftGroup.add(pane);
+  // Studio shell: warm plaster walls + ceiling so the room reads bright and daylit
+  var wallMat = new THREE.MeshStandardMaterial({ color: 0xc9c2b6, roughness: 0.95, metalness: 0.0 });
+  var ceilMat = new THREE.MeshStandardMaterial({ color: 0xd9d4cb, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide });
+  var WALL_H = 6.4;
 
-    var frame = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.08, 0.08), mullionMat);
-    frame.position.set(wx, 5.0, -14.78);
-    loftGroup.add(frame);
+  var westWall = new THREE.Mesh(new THREE.PlaneGeometry(29.8, WALL_H), wallMat);
+  westWall.position.set(-15.05, WALL_H / 2, 0);
+  westWall.rotation.y = Math.PI / 2;
+  loftGroup.add(westWall);
+
+  var eastWall = new THREE.Mesh(new THREE.PlaneGeometry(29.8, WALL_H), wallMat);
+  eastWall.position.set(15.05, WALL_H / 2, 0);
+  eastWall.rotation.y = -Math.PI / 2;
+  loftGroup.add(eastWall);
+
+  var southWall = new THREE.Mesh(new THREE.PlaneGeometry(30.2, WALL_H), wallMat);
+  southWall.position.set(0, WALL_H / 2, 14.5);
+  southWall.rotation.y = Math.PI;
+  loftGroup.add(southWall);
+
+  var ceiling = new THREE.Mesh(new THREE.PlaneGeometry(30.2, 29.8), ceilMat);
+  ceiling.position.set(0, WALL_H, 0);
+  ceiling.rotation.x = Math.PI / 2;
+  loftGroup.add(ceiling);
+
+  // North (Mission St) wall with three big daylight windows
+  var WIN_W = 4.4, WIN_H = 3.6, WIN_Y0 = 1.0;
+  var WIN_X = [-8, 0, 8];
+  var northShape = new THREE.Shape();
+  northShape.moveTo(-15.1, 0);
+  northShape.lineTo(15.1, 0);
+  northShape.lineTo(15.1, WALL_H);
+  northShape.lineTo(-15.1, WALL_H);
+  northShape.lineTo(-15.1, 0);
+  WIN_X.forEach(function(cx) {
+    var hole = new THREE.Path();
+    hole.moveTo(cx - WIN_W / 2, WIN_Y0);
+    hole.lineTo(cx - WIN_W / 2, WIN_Y0 + WIN_H);
+    hole.lineTo(cx + WIN_W / 2, WIN_Y0 + WIN_H);
+    hole.lineTo(cx + WIN_W / 2, WIN_Y0);
+    hole.lineTo(cx - WIN_W / 2, WIN_Y0);
+    northShape.holes.push(hole);
+  });
+  var northWall = new THREE.Mesh(new THREE.ShapeGeometry(northShape), wallMat);
+  northWall.position.set(0, 0, -14.9);
+  loftGroup.add(northWall);
+
+  // Street view outside: a big leafy street tree and colorful buildings across Mission St
+  function streetViewTexture() {
+    var SW = 2048, SH = 560;
+    var c = document.createElement('canvas');
+    c.width = SW;
+    c.height = SH;
+    var g = c.getContext('2d');
+    var seed = 2141;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var sky = g.createLinearGradient(0, 0, 0, SH);
+    sky.addColorStop(0, '#9fd3f5');
+    sky.addColorStop(0.6, '#dcefff');
+    sky.addColorStop(1, '#f4f7fb');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, SW, SH);
+    g.fillStyle = 'rgba(255,255,255,0.8)';
+    [[260, 70], [900, 50], [1500, 90], [1850, 60]].forEach(function(cl) {
+      for (var k = 0; k < 4; k++) { g.beginPath(); g.ellipse(cl[0] + k * 46, cl[1] + (k % 2) * 8, 60, 22, 0, 0, Math.PI * 2); g.fill(); }
+    });
+    // Buildings across the street
+    var palette = ['#e9c46a', '#f4a261', '#e76f51', '#a8dadc', '#cdb4db', '#ffcad4', '#b7e4c7', '#ddbea9', '#f1faee'];
+    var x = -20;
+    while (x < SW) {
+      var bw = 170 + Math.floor(rnd() * 140);
+      var bh = 260 + Math.floor(rnd() * 200);
+      var top = SH - 90 - bh;
+      g.fillStyle = palette[Math.floor(rnd() * palette.length)];
+      g.fillRect(x, top, bw, bh);
+      g.fillStyle = 'rgba(0,0,0,0.18)';
+      g.fillRect(x, top, bw, 14);
+      g.fillStyle = 'rgba(255,255,255,0.7)';
+      g.fillRect(x - 4, top - 6, bw + 8, 8);
+      for (var wy = top + 34; wy < SH - 170; wy += 70) {
+        for (var wx2 = x + 18; wx2 < x + bw - 40; wx2 += 52) {
+          g.fillStyle = '#4a6b8a';
+          g.fillRect(wx2, wy, 30, 44);
+          g.fillStyle = 'rgba(255,255,255,0.45)';
+          g.fillRect(wx2 + 3, wy + 3, 10, 38);
+          g.fillStyle = '#ffffff';
+          g.fillRect(wx2 - 3, wy + 44, 36, 4);
+        }
+      }
+      g.fillStyle = '#3d405b';
+      g.fillRect(x + 12, SH - 160, bw - 24, 70);
+      g.fillStyle = ['#ef476f', '#118ab2', '#06d6a0', '#ffd166'][Math.floor(rnd() * 4)];
+      g.fillRect(x + 8, SH - 178, bw - 16, 20);
+      x += bw + 6;
+    }
+    // Sidewalk, street, parked cars
+    g.fillStyle = '#b8b2a7';
+    g.fillRect(0, SH - 90, SW, 30);
+    g.fillStyle = '#6c6f75';
+    g.fillRect(0, SH - 60, SW, 60);
+    g.fillStyle = '#f2e8cf';
+    for (var dsh = 0; dsh < SW; dsh += 120) g.fillRect(dsh, SH - 32, 60, 5);
+    [[300, '#c1121f'], [1180, '#264653'], [1720, '#e9c46a']].forEach(function(car) {
+      g.fillStyle = car[1];
+      g.fillRect(car[0], SH - 78, 170, 34);
+      g.fillRect(car[0] + 30, SH - 102, 100, 26);
+      g.fillStyle = '#222';
+      g.beginPath(); g.arc(car[0] + 36, SH - 42, 14, 0, Math.PI * 2); g.arc(car[0] + 134, SH - 42, 14, 0, Math.PI * 2); g.fill();
+    });
+    // Big street tree right outside (centered behind the left/middle windows) + a smaller one
+    function treeAt(tx, scale) {
+      g.fillStyle = '#6b5a45';
+      g.beginPath();
+      g.moveTo(tx - 22 * scale, SH);
+      g.lineTo(tx - 14 * scale, SH - 260 * scale);
+      g.lineTo(tx + 14 * scale, SH - 260 * scale);
+      g.lineTo(tx + 22 * scale, SH);
+      g.fill();
+      g.strokeStyle = '#6b5a45';
+      g.lineWidth = 14 * scale;
+      g.beginPath();
+      g.moveTo(tx, SH - 240 * scale); g.lineTo(tx - 140 * scale, SH - 380 * scale);
+      g.moveTo(tx, SH - 250 * scale); g.lineTo(tx + 150 * scale, SH - 400 * scale);
+      g.stroke();
+      var greens = ['#2d6a4f', '#40916c', '#52b788', '#74c69d', '#1b4332'];
+      for (var lf = 0; lf < 260; lf++) {
+        var ang = rnd() * Math.PI * 2;
+        var rad = Math.sqrt(rnd()) * 330 * scale;
+        var lx = tx + Math.cos(ang) * rad * 1.25;
+        var ly = SH - 420 * scale + Math.sin(ang) * rad * 0.62;
+        g.fillStyle = greens[Math.floor(rnd() * greens.length)];
+        g.globalAlpha = 0.85;
+        g.beginPath();
+        g.arc(lx, ly, (26 + rnd() * 34) * scale, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    treeAt(720, 1.15);
+    treeAt(1700, 0.6);
+    var tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = maxAniso;
+    return tex;
   }
+  var streetTex = streetViewTexture();
+  var mullionMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.5, metalness: 0.4 });
+  var sillMat = new THREE.MeshStandardMaterial({ color: 0xece7de, roughness: 0.8 });
+  var shaftTex = (function() {
+    var sc = document.createElement('canvas');
+    sc.width = 16;
+    sc.height = 256;
+    var sg = sc.getContext('2d');
+    var gr = sg.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, 'rgba(255,255,255,0.9)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    sg.fillStyle = gr;
+    sg.fillRect(0, 0, 16, 256);
+    return new THREE.CanvasTexture(sc);
+  })();
+
+  WIN_X.forEach(function(cx, wi) {
+    // One continuous street panorama across the three windows
+    var viewTex = streetTex.clone();
+    viewTex.needsUpdate = true;
+    viewTex.repeat.set(1 / 3, 1);
+    viewTex.offset.set(wi / 3, 0);
+    var view = new THREE.Mesh(new THREE.PlaneGeometry(WIN_W, WIN_H), new THREE.MeshBasicMaterial({ map: viewTex, toneMapped: false, fog: false }));
+    view.position.set(cx, WIN_Y0 + WIN_H / 2, -15.3);
+    loftGroup.add(view);
+
+    // Black steel window grid
+    var fy = WIN_Y0 + WIN_H / 2;
+    [[-WIN_W / 2, WIN_H + 0.12, 0.1], [WIN_W / 2, WIN_H + 0.12, 0.1], [0, WIN_H, 0.05], [-WIN_W / 4, WIN_H, 0.04], [WIN_W / 4, WIN_H, 0.04]].forEach(function(m) {
+      var mv = new THREE.Mesh(new THREE.BoxGeometry(m[2], m[1], 0.08), mullionMat);
+      mv.position.set(cx + m[0], fy, -14.95);
+      loftGroup.add(mv);
+    });
+    [WIN_Y0, WIN_Y0 + WIN_H, WIN_Y0 + WIN_H * 0.5, WIN_Y0 + WIN_H * 0.78].forEach(function(hy, hi) {
+      var mh = new THREE.Mesh(new THREE.BoxGeometry(WIN_W + 0.1, hi < 2 ? 0.1 : 0.04, 0.08), mullionMat);
+      mh.position.set(cx, hy, -14.95);
+      loftGroup.add(mh);
+    });
+    var sill = new THREE.Mesh(new THREE.BoxGeometry(WIN_W + 0.4, 0.06, 0.32), sillMat);
+    sill.position.set(cx, WIN_Y0 - 0.03, -14.78);
+    loftGroup.add(sill);
+
+    // Soft daylight shaft and a bright patch of sun on the floor
+    var shaft = new THREE.Mesh(
+      new THREE.PlaneGeometry(WIN_W * 0.95, 7.5),
+      new THREE.MeshBasicMaterial({ map: shaftTex, color: 0xfff4dc, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })
+    );
+    shaft.position.set(cx, 2.4, -11.9);
+    shaft.rotation.x = -1.05;
+    loftGroup.add(shaft);
+    var patch = new THREE.Mesh(
+      new THREE.PlaneGeometry(WIN_W * 1.05, 4.6),
+      new THREE.MeshBasicMaterial({ map: shaftTex, color: 0xfff1d0, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+    );
+    patch.rotation.x = -Math.PI / 2;
+    patch.position.set(cx, 0.007, -12.5);
+    loftGroup.add(patch);
+  });
 
   // Restrained architectural netting grid
   var netGridMat = new THREE.LineBasicMaterial({ color: 0x8e93da, transparent: true, opacity: 0.10 });
@@ -220,12 +411,17 @@
   // --------------------------------------------------------------------------
   // 3. Sunlit Studio Lighting (Warm Daylight Key + Cool Sky Fill)
   // --------------------------------------------------------------------------
-  var hemiLight = new THREE.HemisphereLight(0xeef0fa, 0x4a321c, 1.05);
+  var hemiLight = new THREE.HemisphereLight(0xf2f4fb, 0x8a6a48, 1.45);
   scene.add(hemiLight);
 
   var dirLight = new THREE.DirectionalLight(0xfff2dc, 1.55);
   dirLight.position.set(7, 12, 9);
   scene.add(dirLight);
+
+  // Daylight pouring in from the three Mission St windows
+  var windowLight = new THREE.DirectionalLight(0xfff6e6, 0.9);
+  windowLight.position.set(0, 7, -24);
+  scene.add(windowLight);
 
   var fillLight = new THREE.DirectionalLight(0x9ea5e8, 0.55);
   fillLight.position.set(-10, 7, -8);
@@ -539,9 +735,9 @@
   [['mural', -11.0], ['palace', -5.5], ['bridge', 0.0], ['coit', 5.5], ['lombard', 11.0]].forEach(function(a) {
     addWallArt(a[0], a[1], 14.25, Math.PI, LAND_W, LAND_H, false);
   });
-  // North wall — tall posters in the gaps between the daylight windows and in both corners
-  [['ferry', -12.6], ['twinpeaks', -7.5], ['cablecar', -2.5], ['alcatraz', 2.5], ['sealions', 7.5], ['skyline', 12.6]].forEach(function(a) {
-    addWallArt(a[0], a[1], -14.7, 0, 1.3, 1.9, true);
+  // North wall — between and beside the three windows
+  [['cablecar', -4.0, 2.8, 2.1], ['alcatraz', 4.0, 2.8, 2.1], ['ferry', -12.6, 3.3, 2.45], ['skyline', 12.6, 3.3, 2.45]].forEach(function(a) {
+    addWallArt(a[0], a[1], -14.75, 0, a[2], a[3], false);
   });
 
   // --------------------------------------------------------------------------
