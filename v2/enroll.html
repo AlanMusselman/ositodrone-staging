@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' https://*.as.me https://app.acuityscheduling.com https://*.acuityscheduling.com; form-action 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Sign Up | Osito Drone Studio — 2141 Mission St, San Francisco</title>
+  <meta name="description" content="Sign up for Drone Academy, Zero to Hero one-on-one lessons, birthday parties, and private group nights at Osito Drone Studio, 2141 Mission St, Suite 201, San Francisco." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --peri: #7077CF;
+      --peri-dk: #6068C4;
+      --royal: #232A68;
+      --royal-2: #303885;
+      --lav: #EEF0FA;
+      --lav-bdr: #8E93DA;
+      --emerald: #10B981;
+      --charcoal: #161616;
+      --surface: #F6F6F6;
+      --border: #E2E2E2;
+      --muted: #5E5E5E;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+
+    html, body {
+      margin: 0;
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: 'Roboto', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .display {
+      font-family: 'Fjalla One', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+    }
+
+    .micro {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Ambient cursor glow (desktop only) */
+    #glow {
+      position: fixed;
+      width: 640px;
+      height: 640px;
+      left: -320px;
+      top: -320px;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(112, 119, 207, 0.12) 0%, rgba(112, 119, 207, 0.04) 40%, transparent 70%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 22, 22, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
+    .brand img { height: 30px; display: block; }
+    .brand span { font-size: 12px; color: rgba(255, 255, 255, 0.6); border-left: 1px solid rgba(255, 255, 255, 0.2); padding-left: 14px; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: rgba(255, 255, 255, 0.82); text-decoration: none; font-size: 13px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links .phone { color: #fff; font-weight: 700; }
+
+    /* Page */
+    main { position: relative; z-index: 1; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    .hero {
+      padding: 46px 0 8px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .step { display: flex; align-items: center; gap: 8px; color: #9a9a9a; }
+    .step .num {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid currentColor;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .step.active { color: var(--royal); }
+    .step.active .num { background: var(--royal); border-color: var(--royal); color: #fff; }
+    .step.done { color: var(--emerald); }
+    .step.done .num { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .step-line { width: 34px; height: 1px; background: var(--border); }
+
+    h1.display {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1;
+      margin: 0 0 10px;
+      color: var(--charcoal);
+    }
+
+    .lede { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0 0 26px; max-width: 640px; }
+
+    /* Session cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      background: var(--white);
+      border: 1px solid var(--border);
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover, .card:focus-visible {
+      border-color: var(--royal);
+      box-shadow: 0 14px 34px rgba(35, 42, 104, 0.12);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .card img { width: 150px; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+
+    .card-body { padding: 18px 20px 18px; display: flex; flex-direction: column; }
+    .card .when { color: var(--peri); margin-bottom: 6px; }
+    .card h2 { font-size: 26px; line-height: 1.05; margin: 0 0 8px; }
+    .price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+    .price strong { font-family: 'Fjalla One', sans-serif; font-weight: 400; font-size: 30px; }
+    .price span { font-size: 13px; color: var(--muted); }
+
+    .card ul { list-style: none; margin: 0 0 14px; padding: 0; font-size: 13.5px; line-height: 1.55; color: #333; }
+    .card li::before { content: '\2192\00a0'; color: var(--peri); font-weight: 700; }
+
+    .card .go {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--royal);
+      color: #fff;
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+    }
+    .card:hover .go { background: var(--peri-dk); }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--emerald);
+      color: #fff;
+      padding: 4px 8px;
+    }
+
+    /* Trust strip */
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      margin: 26px 0 10px;
+      background: var(--surface);
+    }
+    .trust div { padding: 16px 18px; border-right: 1px solid var(--border); }
+    .trust div:last-child { border-right: 0; }
+    .trust strong { display: block; font-family: 'Fjalla One', sans-serif; font-weight: 400; font-size: 20px; color: var(--royal); text-transform: uppercase; }
+    .trust span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Step 2: inline calendar */
+    #pick { display: none; padding: 40px 0 10px; }
+    #pick.show { display: block; }
+    .pick-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pick-head h1 { margin: 0; }
+    .pick-sub { font-size: 15px; color: var(--muted); margin: 6px 0 0; }
+    .pick-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border: 1.5px solid var(--charcoal);
+      background: #fff;
+      color: var(--charcoal);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--charcoal); color: #fff; }
+    .btn.solid { background: var(--royal); border-color: var(--royal); color: #fff; }
+    .btn.solid:hover { background: var(--peri-dk); border-color: var(--peri-dk); }
+
+    .frame-wrap { position: relative; border: 1px solid var(--border); border-top: 4px solid var(--royal); background: #fff; }
+    .frame-wrap iframe { display: block; width: 100%; height: 1050px; border: 0; }
+    .frame-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; pointer-events: none; }
+    .pick-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+
+    /* FAQ */
+    .faq { padding: 40px 0 10px; }
+    .faq h2 { font-size: 30px; margin: 0 0 12px; }
+    .faq details { border-top: 1px solid var(--border); padding: 14px 0; }
+    .faq details:last-of-type { border-bottom: 1px solid var(--border); }
+    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-family: 'Fjalla One', sans-serif; font-size: 20px; color: var(--peri); line-height: 1; }
+    .faq details[open] summary::after { content: '\2212'; }
+    .faq p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #333; max-width: 760px; }
+
+    footer { margin-top: 50px; background: var(--charcoal); color: rgba(255, 255, 255, 0.72); font-size: 13px; }
+    .foot { max-width: 1080px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .foot a { color: #fff; text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+      .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust div:nth-child(2) { border-right: 0; }
+      .trust div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .brand span, .nav-links .hide-sm { display: none; }
+      #glow { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .card { grid-template-columns: 1fr; }
+      .card img { width: 100%; height: 150px; min-height: 0; }
+      .frame-wrap iframe { height: 1150px; }
+      .hero { padding-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="glow" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/ositologo-white.png" alt="Osito Drone Studio" />
+        <span>2141 Mission St, Suite 201 &middot; San Francisco</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="./index.html#stations">Stations</a>
+        <a class="hide-sm" href="./index.html#birthdays">Birthdays</a>
+        <a class="phone" href="tel:+16503989304">(650) 398-9304</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- STEP 1: CHOOSE -->
+    <section id="choose" class="wrap hero">
+      <div class="stepper" aria-label="Sign-up steps">
+        <div class="step active" data-step="1"><span class="num">1</span><span class="micro">Choose a session</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span class="num">2</span><span class="micro">Pick a time</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span class="num">3</span><span class="micro">Waiver &amp; pay</span></div>
+      </div>
+
+      <h1 class="display">Choose Your Session</h1>
+      <p class="lede">Every session is led by Osito trainers with all drones, controllers, and batteries included. Tap one to see open times. Booking takes about two minutes.</p>
+
+      <div class="cards">
+        <button type="button" class="card" data-session="group_dropin" data-slug="drone-academy">
+          <img src="./assets/station-hover.jpg" alt="Kids flying micro-drones in the hover cage" />
+          <span class="badge micro">Most popular</span>
+          <span class="card-body">
+            <span class="micro when">Mon&ndash;Fri &middot; 3:30&ndash;5:30 PM</span>
+            <h2 class="display">Drone Academy</h2>
+            <span class="price"><strong>$54</strong><span>per pilot &middot; 2 hours</span></span>
+            <ul>
+              <li>After-school group class</li>
+              <li>4 stations: hover cage, sim pod, pit bench, LED track</li>
+              <li>Up to 12 pilots with 3 trainers</li>
+            </ul>
+            <span class="go">See open days <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="card" data-session="single" data-slug="zero-to-hero">
+          <img src="./assets/station-sim-bench.jpg" alt="Flight simulator bench" />
+          <span class="card-body">
+            <span class="micro when">Weekdays &middot; 9, 10 or 11 AM</span>
+            <h2 class="display">Zero to Hero</h2>
+            <span class="price"><strong>$45</strong><span>1-hour private lesson</span></span>
+            <ul>
+              <li>One pilot, one trainer</li>
+              <li>First takeoff to confident flying</li>
+              <li>Goes at your pilot's pace</li>
+            </ul>
+            <span class="go">See open times <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="card" data-session="birthday" data-slug="birthday">
+          <img src="./assets/birthday-arena.jpg" alt="Birthday party guests flying drones" />
+          <span class="card-body">
+            <span class="micro when">Sat &amp; Sun 10 AM, 1 PM, 4 PM &middot; Weeknights 6 PM</span>
+            <h2 class="display">Birthday Party</h2>
+            <span class="price"><strong>$540</strong><span>2 hours &middot; up to 12 kids</span></span>
+            <ul>
+              <li>Private studio, including a small kitchen</li>
+              <li>Safety briefing, sim warmup, LED gate races</li>
+              <li>Tables for pizza and cake</li>
+            </ul>
+            <span class="go">See open dates <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </button>
+
+        <button type="button" class="card" data-session="private_group" data-slug="private-group">
+          <img src="./assets/station-fpv-freestyle.jpg" alt="FPV LED gate track" />
+          <span class="card-body">
+            <span class="micro when">Thu &amp; Fri &middot; 6&ndash;8 PM</span>
+            <h2 class="display">Private Group</h2>
+            <span class="price"><strong>$720</strong><span>2 hours &middot; up to 12 pilots</span></span>
+            <ul>
+              <li>Teams, clubs, and school groups</li>
+              <li>Private studio, including a small kitchen</li>
+              <li>3 trainers for the whole group</li>
+            </ul>
+            <span class="go">See open nights <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="trust" role="list">
+        <div role="listitem"><strong>Max 12 pilots</strong><span>3 trainers in every group session (4:1)</span></div>
+        <div role="listitem"><strong>Kid-safe drones</strong><span>Lightweight micro-drones with full propeller guards</span></div>
+        <div role="listitem"><strong>All gear included</strong><span>Drones, controllers, and batteries supplied</span></div>
+        <div role="listitem"><strong>Instant confirmation</strong><span>Email confirmation, calendar invite, and reminder</span></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: PICK A TIME (inline booking calendar) -->
+    <section id="pick" class="wrap" aria-live="polite">
+      <div class="stepper" aria-label="Sign-up steps">
+        <div class="step done"><span class="num">&#10003;</span><span class="micro" id="pickChosen">Session chosen</span></div>
+        <div class="step-line"></div>
+        <div class="step active"><span class="num">2</span><span class="micro">Pick a time</span></div>
+        <div class="step-line"></div>
+        <div class="step"><span class="num">3</span><span class="micro">Waiver &amp; pay</span></div>
+      </div>
+      <div class="pick-head">
+        <div>
+          <h1 class="display" id="pickTitle">Pick a Time</h1>
+          <p class="pick-sub" id="pickSub"></p>
+        </div>
+        <div class="pick-actions">
+          <button type="button" class="btn" id="backBtn">&larr; Change session</button>
+          <a class="btn solid" id="newTabBtn" href="#" target="_blank" rel="noopener">Open full screen</a>
+        </div>
+      </div>
+      <div class="frame-wrap" id="frameWrap">
+        <div class="frame-loading" id="frameLoading">Loading open times&hellip;</div>
+      </div>
+      <p class="pick-note">After you pick a time you'll add the pilot's name, sign the safety waiver, and pay by card. Signing up more than one kid? Book one seat for each. Questions? Call or text <a href="tel:+16503989304"><strong>(650) 398-9304</strong></a>.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="wrap faq" id="faq">
+      <h2 class="display">Parent Questions</h2>
+      <details>
+        <summary>Does my kid need a drone or any experience?</summary>
+        <p>No. We supply every drone, controller, and battery, and trainers start beginners with guided takeoffs in the netted hover cage.</p>
+      </details>
+      <details>
+        <summary>How many kids are in a session?</summary>
+        <p>Group sessions are capped at 12 pilots with 3 trainers, so every pilot gets hands-on time at each station.</p>
+      </details>
+      <details>
+        <summary>What about the waiver?</summary>
+        <p>A parent or guardian reads and signs the safety waiver online while booking, so there's no paperwork at the door.</p>
+      </details>
+      <details>
+        <summary>Can I sign up more than one kid?</summary>
+        <p>Yes. For Drone Academy and Zero to Hero, book one seat per pilot. Birthday Party and Private Group already cover up to 12 kids.</p>
+      </details>
+      <details>
+        <summary>How do I reschedule?</summary>
+        <p>Your confirmation email has a link to change or cancel your booking. You can also call or text us at (650) 398-9304.</p>
+      </details>
+      <details>
+        <summary>Where are you?</summary>
+        <p>2141 Mission St, Suite 201, San Francisco. We open January 5.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span>&copy; 2026 Osito Drone Services &middot; 2141 Mission St, Suite 201, San Francisco</span>
+      <span><a href="tel:+16503989304">(650) 398-9304</a> &middot; <a href="mailto:info@ositodrone.com">info@ositodrone.com</a> &middot; <a href="../privacy-policy.html">Privacy</a></span>
+    </div>
+  </footer>
+
+  <script src="./assets/osito-booking.js?v=20261223_enroll1"></script>
+  <script>
+  (function() {
+    'use strict';
+    var choose = document.getElementById('choose');
+    var pick = document.getElementById('pick');
+    var frameWrap = document.getElementById('frameWrap');
+    var loading = document.getElementById('frameLoading');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-session]'));
+    var slugToKey = {};
+    cards.forEach(function(c) { slugToKey[c.getAttribute('data-slug')] = c.getAttribute('data-session'); });
+
+    function showPick(key, slug, push) {
+      var B = window.OSITO_BOOKING;
+      if (!B) return;
+      var s = B.sessions[key];
+      document.getElementById('pickTitle').textContent = s.label;
+      document.getElementById('pickSub').textContent = s.sub;
+      document.getElementById('pickChosen').textContent = s.label;
+      var url = B.url(key);
+      document.getElementById('newTabBtn').href = url;
+      var old = frameWrap.querySelector('iframe');
+      if (old) old.parentNode.removeChild(old);
+      loading.style.display = 'flex';
+      var f = document.createElement('iframe');
+      f.src = url;
+      f.title = 'Book ' + s.label;
+      f.setAttribute('allow', 'payment');
+      f.addEventListener('load', function() { loading.style.display = 'none'; });
+      frameWrap.appendChild(f);
+      choose.style.display = 'none';
+      pick.classList.add('show');
+      if (push && history.pushState) history.pushState({ slug: slug }, '', '#' + slug);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showChoose(push) {
+      pick.classList.remove('show');
+      choose.style.display = '';
+      var old = frameWrap.querySelector('iframe');
+      if (old) old.parentNode.removeChild(old);
+      if (push && history.pushState) history.pushState({}, '', location.pathname);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    cards.forEach(function(c) {
+      c.addEventListener('click', function() {
+        showPick(c.getAttribute('data-session'), c.getAttribute('data-slug'), true);
+      });
+    });
+    document.getElementById('backBtn').addEventListener('click', function() { showChoose(true); });
+
+    function fromHash() {
+      var slug = (location.hash || '').replace('#', '');
+      if (slugToKey[slug]) showPick(slugToKey[slug], slug, false);
+      else showChoose(false);
+    }
+    window.addEventListener('popstate', fromHash);
+    if (location.hash) fromHash();
+
+    // Ambient cursor glow
+    var glow = document.getElementById('glow');
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', function(e) {
+        glow.style.opacity = '1';
+        glow.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+      }, { passive: true });
+    }
+  })();
+  </script>
+</body>
+</html>
