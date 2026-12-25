@@ -13,11 +13,11 @@
 
   // The four sessions offered in Acuity (category "Drone Training").
   var SESSIONS = {
-    group_dropin:  { label: 'Drone Academy',  sub: '$54 per pilot · 2 hours · Mon–Fri 3:30–5:30 PM', typeId: '101829257' },
-    single:        { label: 'Zero to Hero',   sub: '$45 · 1-hour one-on-one · 9 AM–12 PM',              typeId: '101828387' },
-    birthday:      { label: 'Birthday Party', sub: '$540 · 2 hours · Up to 12 kids · Weekends & weeknights', typeId: '101847290' },
-    private_group: { label: 'Private Group',  sub: '$720 · 2 hours · Thu & Fri 6–8 PM · Up to 12 pilots',  typeId: '101829180' },
-    all:           { label: 'All Open Times', sub: '2-hour sessions · Pick what works',      typeId: '' }
+    group_dropin:  { label: 'Drone Academy',  sub: '$54 per pilot · 2 hours · Wednesdays Jan 6, 13, 20 & 27 · 3:30–5:30 PM', typeId: '101829257' },
+    single:        { label: 'Zero to Hero',   sub: '$45 · 1-hour one-on-one · Wednesdays Jan 6, 13, 20 & 27 · 9 AM–12 PM', typeId: '101828387' },
+    birthday:      { label: 'Birthday Party', sub: '$540 · 2 hours · Up to 12 kids · Wednesdays Jan 6, 13, 20 & 27 · 6–8 PM', typeId: '101847290' },
+    private_group: { label: 'Private Group',  sub: '$720 · 2 hours · Up to 12 pilots · Wednesdays Jan 6, 13, 20 & 27 · 6–8 PM', typeId: '101829180' },
+    all:           { label: 'All Open Times', sub: 'January pilot · Wednesdays Jan 6, 13, 20 & 27', typeId: '' }
   };
 
   // Older button names still used on other pages map onto the three sessions.
