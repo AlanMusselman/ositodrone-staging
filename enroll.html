@@ -282,21 +282,37 @@
       .stepper { gap: 14px; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/osito-v2-subpage.css?v=20261225_v2theme1" />
 </head>
 <body>
   <div id="glow" aria-hidden="true"></div>
 
-  <header>
-    <div class="nav">
-      <a class="brand" href="./index.html">
+    <header id="osito-v2-header">
+    <div class="v2-nav-inner">
+      <a class="v2-nav-brand" href="./index.html">
         <img src="./assets/ositologo-white.png" alt="Osito Drone Studio" />
-        <span>2141 Mission St, Suite 201 &middot; San Francisco</span>
+        <span class="v2-nav-address">2141 Mission St, Suite 201 &middot; San Francisco</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="hide-sm" href="./index.html#stations">Stations</a>
-        <a class="hide-sm" href="./index.html#birthdays">Birthdays</a>
-        <a class="hide-sm" href="./careers.html">Careers</a>
-        <a class="phone" href="tel:+16503989304">(650) 398-9304</a>
+      <button type="button" id="ositoV2MobBtn" class="v2-mob-btn" aria-expanded="false" aria-controls="ositoV2NavMenu">MENU</button>
+      <nav class="v2-nav-menu" id="ositoV2NavMenu" aria-label="Primary Navigation">
+        <a class="v2-nav-link" href="./index.html#stations">Stations</a>
+        <a class="v2-nav-link" href="./index.html#programs">Sessions</a>
+        <a class="v2-nav-link" href="./index.html#birthdays">Birthdays</a>
+        <a class="v2-nav-link" href="./careers.html">Careers</a>
+        <div class="v2-nav-dropdown">
+          <a class="v2-nav-link" href="./toolbox.html">Toolbox &#9662;</a>
+          <div class="v2-nav-dropdown-menu">
+            <a href="./flight-sim.html">3D San Francisco Flight Simulator</a>
+            <a href="./part-107-training.html">FAA Part 107 Training &amp; Exams</a>
+            <a href="./stl-editor.html">In-House 3D STL Editor</a>
+            <a href="./osito-design-tool.html">Osito Design &amp; Flowchart Studio</a>
+            <a href="./toolbox.html#osito-coloring-books-downloads">Free STEM Coloring Books (PDF)</a>
+            <a href="./toolbox.html">All Toolbox Apps &rarr;</a>
+          </div>
+        </div>
+        <a class="v2-nav-link" href="./admin.html">Staff</a>
+        <a class="v2-nav-link v2-nav-phone" href="tel:+16503989304">(650) 398-9304</a>
+        <a class="v2-nav-cta active" href="./enroll.html">Sign Up</a>
       </nav>
     </div>
   </header>
@@ -445,10 +461,16 @@
     </section>
   </main>
 
-  <footer>
-    <div class="foot">
+    <footer class="osito-v2-footer">
+    <div class="v2-foot-inner">
       <span>&copy; 2026 Osito Drone Services &middot; 2141 Mission St, Suite 201, San Francisco</span>
-      <span><a href="tel:+16503989304">(650) 398-9304</a> &middot; <a href="mailto:info@ositodrone.com">info@ositodrone.com</a> &middot; <a href="./careers.html">Careers</a> &middot; <a href="./privacy-policy.html">Privacy</a></span>
+      <span class="v2-foot-links">
+        <a href="tel:+16503989304">(650) 398-9304</a>
+        <a href="mailto:info@ositodrone.com">info@ositodrone.com</a>
+        <a href="./about.html">About</a>
+        <a href="./careers.html">Careers</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </span>
     </div>
   </footer>
 
@@ -522,5 +544,6 @@
     }
   })();
   </script>
+  <script src="./assets/osito-v2-nav.js?v=20261225_v2theme1"></script>
 </body>
 </html>

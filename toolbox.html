@@ -3,1870 +3,475 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://formsubmit.co https://ntfy.sh https://generativelanguage.googleapis.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self';" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
-  <title>Osito Toolbox | Free 3D STL Editor, Flight Sim & STEM Tools</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>Toolbox | Osito Drone Studio — 3D Flight Sim, CAD, Part 107 &amp; Coloring Books</title>
+  <meta name="description" content="Free browser-based tools built by Osito Drone Studio: 3D San Francisco Flight Simulator, FAA Part 107 exams, 3D STL Editor, Design Studio, and 10 STEM Coloring Books." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/osito-v2-subpage.css?v=20261225_v2theme1" />
   <style>
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background-color: #1A2258; background-image: linear-gradient(180deg, rgba(20, 28, 76, 0.76) 0%, rgba(35, 42, 104, 0.84) 100%), url('./assets/dji-sf-mission-twilight-grid.jpg'); background-attachment: fixed; background-size: cover; background-position: center; color: #FFFFFF; font-family: 'Roboto', sans-serif; }
-    * { border-radius: 0px !important; box-sizing: border-box; }
-    #osito-site-nav { position: sticky; top: 0; z-index: 10000; background-color: #161E54; background-image: linear-gradient(90deg, rgba(22, 30, 84, 0.92) 0%, rgba(35, 42, 104, 0.90) 50%, rgba(22, 30, 84, 0.92) 100%), url('./assets/d-sf-night-corridor-bay-bridge.jpg'); background-size: cover; background-position: center 42%; border-bottom: 2px solid #7077CF; padding: 8px 20px; flex-shrink: 0; font-family: 'Roboto', sans-serif; }
-    #osito-site-nav * { border-radius: 0px !important; box-sizing: border-box; }
-    .osito-nav-inner { max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .osito-nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; }
-    .osito-nav-brand img { height: 36px; width: auto; display: block; }
-    .osito-nav-menu { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .osito-nav-item { font-family: 'Fjalla One', sans-serif; font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: #EEF0FA; padding: 6px 11px; border: 1px solid transparent; transition: background 0.15s ease, border-color 0.15s ease; display: inline-flex; align-items: center; }
-    .osito-nav-item:hover, .osito-nav-item.active { background: #232A68; border-color: #7077CF; color: #FFFFFF; }
-    .osito-nav-item.sim-link { background: #232A68; border: 1px solid #7077CF; color: #FFFFFF; }
-    .osito-nav-item.sim-link:hover { background: #444FB6; border-color: #FFFFFF; }
-    .osito-nav-caret { display: inline-block !important; vertical-align: middle; margin-left: 5px; }
-    .osito-dropdown { position: relative; display: inline-block; }
-    .osito-dropdown-menu { display: none; position: absolute; top: 100%; left: 0; min-width: 240px; background: linear-gradient(180deg, rgba(24, 34, 86, 0.97) 0%, rgba(35, 42, 104, 0.98) 100%); border: 1px solid #7077CF; z-index: 20000; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
-    .osito-dropdown:hover .osito-dropdown-menu { display: block; }
-    .osito-dropdown-menu a { display: block; padding: 10px 14px; font-family: 'Fjalla One', sans-serif; font-size: 13px; letter-spacing: 0.04em; color: #EEF0FA; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid #232A68; }
-    .osito-dropdown-menu a:hover { background: #232A68; color: #FFFFFF; }
-    .osito-action-btn { display: inline-block; text-align: center; background: #7077CF; color: #FFFFFF !important; text-decoration: none; font-family: 'Fjalla One', sans-serif; font-size: 14px; padding: 11px 18px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #8E93DA; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
-    .osito-action-btn:hover { background: #444FB6 !important; border-color: #FFFFFF !important; }
-    .osito-action-btn.dark { background: #232A68; border: 1px solid #303885; }
-    .osito-action-btn.emerald { background: #059669; border: 1px solid #10B981; }
-    .osito-action-btn.emerald:hover { background: #047857 !important; border-color: #FFFFFF !important; }
-
-    /* Coloring Book Cards */
-    .cb-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
-    .cb-filter-btn { background: #FFFFFF; color: #232A68; border: 2px solid #232A68; padding: 9px 16px; font-family: 'Fjalla One', sans-serif; font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: all 0.15s ease; }
-    .cb-filter-btn:hover, .cb-filter-btn.active { background: #232A68; color: #FFFFFF; border-color: #7077CF; }
-    .cb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px; }
-    .cb-card { background: #FFFFFF; border: 2px solid #232A68; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-    .cb-card:hover { border-color: #7077CF; box-shadow: 0 8px 24px rgba(35, 42, 104, 0.14); }
-    .cb-card-top { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 18px; border-bottom: 1px solid #E2E2E2; align-items: start; }
-    .cb-cover-wrap { position: relative; border: 2px solid #232A68; background: #1E2660; overflow: hidden; }
-    .cb-cover-wrap img { width: 100%; height: 168px; object-fit: cover; display: block; }
-    .cb-rank-tag { position: absolute; top: 0; left: 0; background: #232A68; color: #FFFFFF; font-family: 'Fjalla One', sans-serif; font-size: 11px; padding: 3px 8px; letter-spacing: 0.05em; border-right: 1px solid #7077CF; border-bottom: 1px solid #7077CF; }
-    .cb-meta-cat { display: inline-block; background: #EEF0FA; color: #232A68; border: 1px solid #8E93DA; font-family: 'Fjalla One', sans-serif; font-size: 11px; padding: 3px 8px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
-    .cb-title { font-family: 'Fjalla One', sans-serif; font-size: 19px; color: #161616; margin: 0 0 6px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.02em; }
-    .cb-desc { font-size: 13px; color: #5E5E5E; line-height: 1.5; margin: 0 0 10px; }
-    .cb-spec-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cb-spec-pill { background: #F6F6F6; border: 1px solid #D5D8EC; color: #232A68; font-size: 11.5px; font-weight: 700; padding: 3px 7px; }
-    .cb-card-actions { padding: 12px 18px; background: #F6F6F6; display: flex; gap: 8px; flex-wrap: wrap; }
-    .cb-btn-dl { flex: 1.3; text-align: center; background: #7077CF; color: #FFFFFF !important; text-decoration: none; font-family: 'Fjalla One', sans-serif; font-size: 13.5px; padding: 10px 12px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #444FB6; cursor: pointer; }
-    .cb-btn-dl:hover { background: #232A68 !important; }
-    .cb-btn-docx { flex: 1; text-align: center; background: #FFFFFF; color: #232A68 !important; text-decoration: none; font-family: 'Fjalla One', sans-serif; font-size: 12.5px; padding: 10px 10px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #232A68; cursor: pointer; }
-    .cb-btn-docx:hover { background: #EEF0FA !important; }
-    .cb-btn-preview { flex: 0.9; text-align: center; background: #232A68; color: #FFFFFF !important; font-family: 'Fjalla One', sans-serif; font-size: 13px; padding: 10px 10px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #232A68; cursor: pointer; }
-    .cb-btn-preview:hover { background: #444FB6 !important; }
-  </style>
-  <style id="osito-mobile-ux-styles">
-  /* ==========================================================================
-     OSITO DRONE SERVICES — AEROSPACE HORIZON INDIGO & DAYLIGHT GLASS UX PALETTE
-     + MULTI-PHOTO PARALLAX SCROLLING ENGINE + UNIFIED MOBILE & TABLET UX
-     Strict ositodrone.com Design System: Fjalla One + Roboto, 0px Sharp Corners
-     ========================================================================== */
-  :root {
-    --osito-indigo: #7077CF;
-    --osito-indigo-hover: #6068C4;
-    --osito-indigo-active: #444FB6;
-    --osito-royal: #232A68;
-    --osito-royal-mid: #303885;
-    --osito-horizon-navy: #1E2660;
-    --osito-lavender: #EEF2FF;
-    --osito-lavender-border: #8E93DA;
-    --osito-sky-alabaster: #F4F7FC;
-    --osito-text-primary: #1E293B;
-    --osito-text-muted: #475569;
-    --osito-emerald: #10B981;
-    --osito-emerald-dark: #059669;
-    --osito-gold-warm: #F59E0B;
-  }
-
-  /* Multi-Photo Parallax Scrolling Sections (Real Osito Aerial & Event Photography) */
-  .osito-parallax-nav,
-  #osito-site-nav,
-  header.topbar,
-  header.admin-topbar {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(90deg, rgba(22, 30, 78, 0.84) 0%, rgba(35, 42, 104, 0.80) 50%, rgba(22, 30, 78, 0.86) 100%), url('./assets/dji-sf-mission-twilight-grid.jpg') !important;
-    background-size: cover !important;
-    background-position: center 42% !important;
-    border-bottom: 2px solid #7077CF !important;
-    box-shadow: 0 6px 24px rgba(18, 26, 70, 0.38) !important;
-  }
-
-  .osito-parallax-dark {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(18, 28, 74, 0.54) 0%, rgba(35, 42, 104, 0.62) 52%, rgba(22, 32, 82, 0.66) 100%), url('./assets/d-sf-night-corridor-bay-bridge.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-dark-alt {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(24, 34, 88, 0.52) 0%, rgba(35, 42, 104, 0.60) 52%, rgba(20, 30, 78, 0.64) 100%), url('./assets/d-sf-ferry-building-night.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-dark-sunset {
-      background-color: #1A2258;
-      background-image: linear-gradient(180deg, rgba(26, 30, 82, 0.68) 0%, rgba(35, 42, 104, 0.78) 100%), url('./assets/d-sf-sutro-crimson-sunset.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-twilight {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(20, 30, 80, 0.50) 0%, rgba(35, 42, 104, 0.58) 52%, rgba(22, 32, 84, 0.64) 100%), url('./assets/dji-sf-mission-twilight-grid.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-baybridge {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(20, 32, 84, 0.48) 0%, rgba(35, 42, 104, 0.58) 52%, rgba(22, 32, 82, 0.62) 100%), url('./assets/d-treasure-island-bay-bridge.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-sutromoon {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(25, 34, 90, 0.48) 0%, rgba(35, 42, 104, 0.58) 52%, rgba(22, 30, 80, 0.62) 100%), url('./assets/dji-sf-sutro-moon-flight.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-maker {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(20, 30, 80, 0.54) 0%, rgba(35, 42, 104, 0.62) 52%, rgba(22, 32, 82, 0.66) 100%), url('./assets/maker-faire-youth-pilots-arena.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-sierra {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(20, 34, 82, 0.48) 0%, rgba(35, 42, 104, 0.56) 52%, rgba(22, 32, 80, 0.62) 100%), url('./assets/d-sierra-expedition-aerial.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-mural {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(22, 32, 84, 0.54) 0%, rgba(35, 42, 104, 0.62) 52%, rgba(20, 30, 78, 0.66) 100%), url('./assets/d-boxshop-mural-compound-pano.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-footer,
-  footer {
-    background-color: #1E2660 !important;
-    background-image: linear-gradient(135deg, rgba(20, 28, 74, 0.72) 0%, rgba(35, 42, 104, 0.76) 50%, rgba(18, 26, 70, 0.80) 100%), url('./assets/d-sf-freeway-skyline-twilight.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-    border-top: 3px solid #7077CF !important;
-  }
-
-  /* Daylight Aerial Mist Parallax Surfaces (Light Sections) */
-  .osito-parallax-daylight {
-    background-color: #F4F7FC !important;
-    background-image: linear-gradient(180deg, rgba(244, 247, 252, 0.88) 0%, rgba(238, 242, 255, 0.84) 50%, rgba(244, 247, 252, 0.90) 100%), url('./assets/d-sf-skatepark-nadir-ortho.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-daylight-bay {
-    background-color: #EEF2FF !important;
-    background-image: linear-gradient(180deg, rgba(238, 242, 255, 0.86) 0%, rgba(244, 247, 252, 0.82) 50%, rgba(238, 242, 255, 0.88) 100%), url('./assets/d-treasure-island-bay-bridge.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  .osito-parallax-daylight-sierra {
-    background-color: #F4F7FC !important;
-    background-image: linear-gradient(180deg, rgba(244, 247, 252, 0.86) 0%, rgba(238, 242, 255, 0.82) 50%, rgba(244, 247, 252, 0.88) 100%), url('./assets/d-sierra-expedition-aerial.jpg') !important;
-    background-attachment: fixed !important;
-    background-position: center center;
-    background-repeat: repeat-y !important;
-    background-size: cover !important;
-  }
-
-  /* Aerospace Horizon Indigo & Parallax Stage Overrides for 3D Flight Sim & Design Studio */
-  body.osito-flight-sim-body {
-    --color-zinc-950: #161E54 !important;
-    --color-zinc-900: #1E2660 !important;
-    --color-zinc-800: #283178 !important;
-    --color-black: #121842 !important;
-  }
-  body.osito-flight-sim-body #root > div {
-    background-color: rgba(18, 25, 68, 0.72) !important;
-    background-image: linear-gradient(180deg, rgba(18, 25, 68, 0.66) 0%, rgba(30, 38, 96, 0.76) 100%), url('./assets/d-sf-ferry-building-night.jpg') !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-  body.osito-design-studio-body #root > div {
-    background-color: rgba(18, 25, 68, 0.82) !important;
-    background-image: linear-gradient(180deg, rgba(18, 25, 68, 0.74) 0%, rgba(30, 38, 96, 0.82) 100%), url('./assets/dji-sf-mission-twilight-grid.jpg') !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-  body.osito-design-studio-body #root > div > div.relative.z-10 > div.flex-1 {
-    background-color: rgba(16, 22, 62, 0.76) !important;
-    background-image: linear-gradient(180deg, rgba(16, 22, 62, 0.72) 0%, rgba(28, 36, 94, 0.78) 100%), url('./assets/d-sf-ferry-building-night.jpg') !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .osito-parallax-dark,
-    .osito-parallax-dark-alt,
-    .osito-parallax-dark-sunset,
-    .osito-parallax-twilight,
-    .osito-parallax-baybridge,
-    .osito-parallax-sutromoon,
-    .osito-parallax-maker,
-    .osito-parallax-sierra,
-    .osito-parallax-mural,
-    .osito-parallax-footer,
-    .osito-parallax-daylight,
-    .osito-parallax-daylight-bay,
-    .osito-parallax-daylight-sierra,
-    footer {
-      background-attachment: scroll !important;
-      background-position: center center !important;
+    .tool-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E2E2;
+      border-top: 4px solid #232A68;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tool-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7077CF;
+    }
+    .tool-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #5E5E5E;
+      line-height: 1.55;
+    }
+    .tool-card .v2-list {
+      font-size: 13.5px;
+      margin: 4px 0 10px;
+    }
+    .cb-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+    .cb-filter-btn {
+      background: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      color: #161616;
+      font-family: 'Fjalla One', Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .cb-filter-btn.active,
+    .cb-filter-btn:hover {
+      background: #232A68;
+      border-color: #232A68;
+      color: #FFFFFF;
+    }
+    .cb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cb-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E2E2;
+      display: flex;
+      flex-direction: column;
     }
-  }
-
-  /* Translucent Aerospace Glassmorphic Cards Inside Parallax Sections */
-  .osito-glass-card {
-    background: linear-gradient(145deg, rgba(24, 34, 86, 0.80) 0%, rgba(35, 42, 104, 0.86) 100%) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    border: 1px solid rgba(142, 147, 218, 0.55) !important;
-    box-shadow: 0 12px 32px rgba(15, 23, 62, 0.35) !important;
-  }
-
-  .osito-glass-card-sub {
-    background: rgba(20, 30, 78, 0.74) !important;
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-  }
-
-  .osito-mobile-header-actions {
-    display: none;
-  }
-  #osito-mobile-bottom-bar {
-    display: none;
-  }
-  .stl-mobile-tabs,
-  .design-mobile-tabs {
-    display: none;
-  }
-  .osito-mobile-table-hint {
-    display: none;
-  }
-
-  /* Smooth Anchor Offset for Sticky Navigation Header */
-  #osito-bookable-job-packages,
-  #osito-live-sim-estimator-hub,
-  #osito-contact-section,
-  #drone-academy,
-  #flight-academy,
-  #stem-academy,
-  #osito-coloring-books-downloads,
-  #osito-academy-newsletter-inquiry,
-  #osito-commercial-newsletter-inquiry,
-  #osito-academy-live-photo-showcase,
-  #teen-exam,
-  #interactive-calc,
-  #chapter-1 {
-    scroll-margin-top: 72px;
-  }
-
-  /* Touch & Keyboard Dropdown Support on Tablet/Desktop (> 900px) */
-  .osito-dropdown.osito-dd-open .osito-dropdown-menu,
-  .osito-nav-dropdown.osito-dd-open .osito-nav-dropdown-menu,
-  .osito-dropdown:focus-within .osito-dropdown-menu,
-  .osito-nav-dropdown:focus-within .osito-nav-dropdown-menu {
-    display: block !important;
-  }
-
-  /* Tablet & Mobile Navigation Drawer + Parallax Fix (<= 900px) */
-  @media (max-width: 900px) {
-    #osito-site-nav,
-    header.topbar,
-    header.admin-topbar {
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 10000 !important;
-      padding: 8px 12px !important;
-      height: auto !important;
-      min-height: 50px !important;
-      background-color: #1E2660 !important;
-      background-image: linear-gradient(90deg, rgba(22, 30, 78, 0.90) 0%, rgba(35, 42, 104, 0.88) 100%), url('./assets/dji-sf-mission-twilight-grid.jpg') !important;
-      background-size: cover !important;
-      background-position: center 42% !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      overflow: visible !important;
-    }
-    #osito-site-nav .osito-nav-inner,
-    header.topbar .osito-nav-inner,
-    header.admin-topbar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      width: 100% !important;
-      gap: 8px !important;
-      position: relative !important;
-    }
-    .osito-nav-brand img,
-    header.topbar .brand-logo,
-    header.admin-topbar .brand img {
-      height: 28px !important;
-      width: auto !important;
-    }
-    header.topbar .brand-title,
-    header.admin-topbar .brand-title {
-      font-size: 13px !important;
-    }
-    header.topbar .brand-sub,
-    header.admin-topbar .brand-sub {
-      display: none !important;
-    }
-    .osito-mobile-header-actions {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      margin-left: auto !important;
-    }
-    .osito-mobile-quote-chip {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: #059669 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #10B981 !important;
-      font-family: 'Fjalla One', sans-serif !important;
-      font-size: 11.5px !important;
-      letter-spacing: 0.04em !important;
-      text-transform: uppercase !important;
-      text-decoration: none !important;
-      padding: 6px 10px !important;
-      min-height: 36px !important;
-      border-radius: 0px !important;
-      white-space: nowrap !important;
-    }
-    .osito-mobile-menu-btn {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      background: #232A68 !important;
-      color: #FFFFFF !important;
-      border: 1px solid #7077CF !important;
-      font-family: 'Fjalla One', sans-serif !important;
-      font-size: 12.5px !important;
-      letter-spacing: 0.05em !important;
-      text-transform: uppercase !important;
-      padding: 6px 12px !important;
-      min-height: 36px !important;
-      cursor: pointer !important;
-      border-radius: 0px !important;
-      white-space: nowrap !important;
-    }
-    .osito-mobile-menu-btn[aria-expanded="true"] {
-      background: #7077CF !important;
-      border-color: #FFFFFF !important;
-      color: #FFFFFF !important;
-    }
-    #osito-site-nav .osito-nav-menu,
-    header.topbar .osito-nav-menu,
-    header.admin-topbar .osito-nav-menu {
-      display: none !important;
-      position: absolute !important;
-      top: 100% !important;
-      left: 0 !important;
-      right: 0 !important;
-      z-index: 10005 !important;
-      width: 100% !important;
-      flex-direction: column !important;
-      flex-wrap: nowrap !important;
-      align-items: stretch !important;
-      gap: 0 !important;
-      background-color: #1E2660 !important;
-      background-image: linear-gradient(180deg, rgba(24, 34, 86, 0.94) 0%, rgba(35, 42, 104, 0.96) 100%), url('./assets/d-sf-night-corridor-bay-bridge.jpg') !important;
-      background-size: cover !important;
-      border-top: 2px solid #303885 !important;
-      border-bottom: 2px solid #7077CF !important;
-      box-shadow: 0 18px 40px rgba(15, 23, 62, 0.85) !important;
-      margin-top: 0 !important;
-      padding: 6px 0 12px !important;
-      max-height: calc(100vh - 54px) !important;
-      max-height: calc(100dvh - 54px) !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-y !important;
-      pointer-events: auto !important;
-      box-sizing: border-box !important;
-    }
-    #osito-site-nav.osito-nav-open .osito-nav-menu,
-    header.topbar.osito-nav-open .osito-nav-menu,
-    header.admin-topbar.osito-nav-open .osito-nav-menu {
-      display: flex !important;
-      flex-direction: column !important;
-      flex-wrap: nowrap !important;
-    }
-    .osito-nav-menu > a.osito-nav-item,
-    .osito-nav-menu > .osito-dropdown > a.osito-nav-item,
-    .osito-nav-menu > .osito-nav-dropdown > a.osito-nav-item {
-      width: 100% !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      padding: 11px 14px !important;
-      min-height: 44px !important;
-      height: auto !important;
-      font-size: 13.5px !important;
-      border: none !important;
-      border-bottom: 1px solid rgba(112, 119, 207, 0.25) !important;
-      text-align: left !important;
-      pointer-events: auto !important;
-      touch-action: manipulation !important;
-      cursor: pointer !important;
-    }
-    .osito-dropdown,
-    .osito-nav-dropdown {
-      width: 100% !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      height: auto !important;
-    }
-    .osito-dropdown-menu,
-    .osito-nav-dropdown-menu {
-      display: block !important;
-      position: static !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      background: rgba(20, 28, 74, 0.92) !important;
-      border: none !important;
-      border-left: 3px solid #7077CF !important;
-      border-bottom: 1px solid rgba(112, 119, 207, 0.25) !important;
-      box-shadow: none !important;
-      padding: 2px 0 !important;
-    }
-    .osito-dropdown-menu a,
-    .osito-nav-dropdown-menu a {
-      padding: 10px 14px 10px 22px !important;
-      min-height: 42px !important;
-      font-size: 12.5px !important;
-      color: #EEF0FA !important;
-      border-bottom: 1px solid rgba(112, 119, 207, 0.16) !important;
-      display: flex !important;
-      align-items: center !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      white-space: normal !important;
-      pointer-events: auto !important;
-      touch-action: manipulation !important;
-      cursor: pointer !important;
-    }
-    .osito-nav-menu a:active,
-    .osito-dropdown-menu a:active,
-    .osito-nav-dropdown-menu a:active {
-      background: #232A68 !important;
-      color: #FFFFFF !important;
-    }
-    .osito-dropdown-menu a:last-child,
-    .osito-nav-dropdown-menu a:last-child {
-      border-bottom: none !important;
-    }
-    .osito-nav-menu .osito-action-btn {
-      width: calc(100% - 24px) !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      margin: 10px 12px 4px !important;
-      padding: 11px 14px !important;
-      font-size: 14px !important;
-      text-align: center !important;
-      display: block !important;
-    }
-
-    /* Flight Sim internal horizontal nav touch scrolling */
-    body.osito-flight-sim-body #root header nav.overflow-x-auto {
-      touch-action: pan-x !important;
-      -webkit-overflow-scrolling: touch !important;
-    }
-
-    /* Disable fixed background attachment on mobile/tablet to prevent iOS Safari zoom/jitter (JS parallax handles smooth offset) */
-    .osito-parallax-dark,
-    .osito-parallax-dark-alt,
-    .osito-parallax-dark-sunset,
-    .osito-parallax-twilight,
-    .osito-parallax-baybridge,
-    .osito-parallax-sutromoon,
-    .osito-parallax-maker,
-    .osito-parallax-sierra,
-    .osito-parallax-mural,
-    .osito-parallax-footer,
-    .osito-parallax-daylight,
-    .osito-parallax-daylight-bay,
-    .osito-parallax-daylight-sierra,
-    footer,
-    [style*="background-attachment: fixed"],
-    [style*="background-attachment:fixed"] {
-      background-attachment: scroll !important;
-      background-size: cover !important;
-    }
-  }
-
-  /* 3D STL Editor & Design Studio Responsive Mobile/Tablet Layout (<= 960px) */
-  @media (max-width: 960px) {
-    html:has(body.osito-stl-editor-body) {
-      height: auto !important;
-      overflow-y: auto !important;
-      overflow-x: clip !important;
-    }
-    body.osito-stl-editor-body {
-      display: block !important;
-      height: auto !important;
-      min-height: 100vh !important;
-      overflow-y: visible !important;
-      overflow-x: clip !important;
-    }
-    body.osito-stl-editor-body .topbar {
-      padding: 8px 12px !important;
-      gap: 6px !important;
-    }
-    body.osito-stl-editor-body .topbar .brand-badge {
-      display: none !important;
-    }
-    body.osito-stl-editor-body .topbar .brand h1 {
-      font-size: 13.5px !important;
-    }
-    body.osito-stl-editor-body .topbar > div:last-child {
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      overflow-x: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-x !important;
-      width: 100% !important;
-      gap: 6px !important;
-      padding-bottom: 2px !important;
-    }
-    body.osito-stl-editor-body .topbar > div:last-child .btn {
-      flex-shrink: 0 !important;
-      white-space: nowrap !important;
-      padding: 5px 8px !important;
-      font-size: 11px !important;
-    }
-    .stl-mobile-tabs,
-    .design-mobile-tabs {
-      display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important;
-      background: #1E2660 !important;
-      border-bottom: 2px solid #7077CF !important;
-      position: sticky !important;
-      top: 52px !important;
-      z-index: 9000 !important;
-      flex-shrink: 0 !important;
-    }
-    .stl-mob-tab,
-    .design-mob-tab {
-      background: rgba(24, 34, 86, 0.92) !important;
-      color: #CBD5E1 !important;
-      border: none !important;
-      border-right: 1px solid #303885 !important;
-      padding: 9px 4px !important;
-      font-family: 'Fjalla One', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 0.04em !important;
-      text-transform: uppercase !important;
-      cursor: pointer !important;
-      text-align: center !important;
-      border-radius: 0px !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-    }
-    .stl-mob-tab:last-child,
-    .design-mob-tab:last-child {
-      border-right: none !important;
-    }
-    .stl-mob-tab.active,
-    .design-mob-tab.active {
-      background: #232A68 !important;
-      color: #FFFFFF !important;
-      border-bottom: 3px solid #10B981 !important;
-    }
-    .workspace {
-      display: flex !important;
-      flex-direction: column !important;
-      height: auto !important;
-      min-height: 0 !important;
-      overflow: visible !important;
-    }
-    .viewport-wrap {
-      order: 1 !important;
-      width: 100% !important;
-      height: 50vh !important;
-      min-height: 310px !important;
-      flex: none !important;
-    }
-    .workspace[data-mob-panel="viewport"] .viewport-wrap {
-      height: 70vh !important;
-    }
-    .workspace[data-mob-panel="viewport"] .sidebar,
-    .workspace[data-mob-panel="viewport"] .sidebar-right {
-      display: none !important;
-    }
-    .workspace[data-mob-panel="cad"] .viewport-wrap {
-      height: 34vh !important;
-      min-height: 220px !important;
-    }
-    .workspace[data-mob-panel="cad"] .sidebar-right {
-      display: none !important;
-    }
-    .workspace[data-mob-panel="slicer"] .viewport-wrap {
-      height: 34vh !important;
-      min-height: 220px !important;
-    }
-    .workspace[data-mob-panel="slicer"] .sidebar {
-      display: none !important;
-    }
-    .sidebar {
-      order: 2 !important;
-      width: 100% !important;
-      border-right: none !important;
-      border-top: 2px solid #7077CF !important;
-      overflow-y: visible !important;
-    }
-    .sidebar-right {
-      order: 3 !important;
-      width: 100% !important;
-      border-left: none !important;
-      border-top: 2px solid #7077CF !important;
-      overflow-y: visible !important;
-    }
-    .hud-overlay {
-      top: 8px !important;
-      left: 8px !important;
-      right: 8px !important;
-      padding: 6px 8px !important;
-      font-size: 10.5px !important;
-    }
-    .hud-bottom {
-      bottom: 6px !important;
-      left: 6px !important;
-      right: 6px !important;
-      gap: 4px !important;
-    }
-    .hud-bottom > div {
-      padding: 4px 6px !important;
-      font-size: 10.5px !important;
-    }
-
-    /* Osito Design & Flowchart Studio (osito-design-tool.html) Mobile Workspace */
-    body.osito-design-studio-body #root > div {
-      width: 100% !important;
-      max-width: 100vw !important;
-      height: 100% !important;
-      min-height: 0 !important;
-    }
-    body.osito-design-studio-body #root > div > header {
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-x !important;
-      justify-content: flex-start !important;
-      gap: 8px !important;
-      scrollbar-width: none !important;
-    }
-    body.osito-design-studio-body #root > div > header::-webkit-scrollbar {
-      display: none !important;
-    }
-    body.osito-design-studio-body #root > div > header > * {
-      flex-shrink: 0 !important;
-    }
-    /* Mode 1: Canvas + Left Tool Strip (default "canvas") */
-    body.osito-design-studio-body #root:not([data-mob-panel]) > div > div.relative.z-10 > aside:first-of-type,
-    body.osito-design-studio-body #root[data-mob-panel="canvas"] > div > div.relative.z-10 > aside:first-of-type {
-      width: 58px !important;
-      min-width: 58px !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-    }
-    body.osito-design-studio-body #root:not([data-mob-panel]) > div > div.relative.z-10 > div.flex-1,
-    body.osito-design-studio-body #root[data-mob-panel="canvas"] > div > div.relative.z-10 > div.flex-1 {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      width: calc(100% - 58px) !important;
-    }
-    body.osito-design-studio-body #root:not([data-mob-panel]) > div > div.relative.z-10 > .cursor-col-resize,
-    body.osito-design-studio-body #root[data-mob-panel="canvas"] > div > div.relative.z-10 > .cursor-col-resize,
-    body.osito-design-studio-body #root:not([data-mob-panel]) > div > div.relative.z-10 > aside:last-of-type,
-    body.osito-design-studio-body #root[data-mob-panel="canvas"] > div > div.relative.z-10 > aside:last-of-type {
-      display: none !important;
-    }
-    body.osito-design-studio-body #root:not([data-mob-panel]) > div > footer,
-    body.osito-design-studio-body #root[data-mob-panel="canvas"] > div > footer {
-      min-height: 64px !important;
-      max-height: 78px !important;
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-x !important;
-    }
-    /* Mode 2: Full-Screen Canvas ("full") */
-    body.osito-design-studio-body #root[data-mob-panel="full"] > div > div.relative.z-10 > aside:first-of-type,
-    body.osito-design-studio-body #root[data-mob-panel="full"] > div > div.relative.z-10 > .cursor-col-resize,
-    body.osito-design-studio-body #root[data-mob-panel="full"] > div > div.relative.z-10 > aside:last-of-type,
-    body.osito-design-studio-body #root[data-mob-panel="full"] > div > footer {
-      display: none !important;
-    }
-    body.osito-design-studio-body #root[data-mob-panel="full"] > div > div.relative.z-10 > div.flex-1 {
-      flex: 1 1 100% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-    }
-    /* Mode 3: Osito Dock, Layers & AI ("dock") */
-    body.osito-design-studio-body #root[data-mob-panel="dock"] > div > div.relative.z-10 > aside:first-of-type,
-    body.osito-design-studio-body #root[data-mob-panel="dock"] > div > div.relative.z-10 > div.flex-1,
-    body.osito-design-studio-body #root[data-mob-panel="dock"] > div > div.relative.z-10 > .cursor-col-resize,
-    body.osito-design-studio-body #root[data-mob-panel="dock"] > div > footer {
-      display: none !important;
-    }
-    body.osito-design-studio-body #root[data-mob-panel="dock"] > div > div.relative.z-10 > aside:last-of-type {
-      display: flex !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      flex: 1 1 100% !important;
-      border-left: none !important;
-    }
-    /* Mode 4: Bottom Inspector & Properties ("inspector") */
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > div.relative.z-10 > aside:first-of-type,
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > div.relative.z-10 > .cursor-col-resize,
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > div.relative.z-10 > aside:last-of-type {
-      display: none !important;
-    }
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > div.relative.z-10 {
-      flex: 0 0 34% !important;
-      height: 34% !important;
-      min-height: 130px !important;
-    }
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > div.relative.z-10 > div.flex-1 {
-      width: 100% !important;
-      min-width: 0 !important;
-    }
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > footer {
-      display: flex !important;
-      flex: 1 1 66% !important;
-      height: auto !important;
-      max-height: none !important;
-      min-height: 0 !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      overflow-y: auto !important;
-      overflow-x: hidden !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-y !important;
-    }
-    body.osito-design-studio-body #root[data-mob-panel="inspector"] > div > footer > div {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: auto !important;
-      border-right: none !important;
-      border-bottom: 1px solid #303885 !important;
-    }
-  }
-
-  /* Phone & Small Tablet Layout (<= 768px) */
-  @media (max-width: 768px) {
-    html,
-    body:not(.osito-design-studio-body):not(.osito-flight-sim-body) {
-      overflow-x: clip !important;
-      max-width: 100vw !important;
-    }
-    body.has-osito-mobile-bar {
-      padding-bottom: 64px !important;
-    }
-    .osito-section {
-      padding: 28px 14px !important;
-    }
-    .osito-inner {
-      max-width: 100% !important;
-    }
-    h1 {
-      font-size: clamp(22px, 6.2vw, 28px) !important;
-      line-height: 1.16 !important;
-      word-break: break-word !important;
-    }
-    h2 {
-      font-size: clamp(19px, 5.2vw, 24px) !important;
-      line-height: 1.2 !important;
-      word-break: break-word !important;
-    }
-    h3 {
-      font-size: clamp(16px, 4.5vw, 19px) !important;
-      line-height: 1.25 !important;
-    }
-
-    /* Collapse multi-column content grids to single column on mobile to guarantee zero horizontal overflow */
-    .osito-inner [style*="grid-template-columns"],
-    main [style*="grid-template-columns"],
-    section [style*="grid-template-columns"],
-    #admin-dashboard-view [style*="grid-template-columns"],
-    .dash-panel [style*="grid-template-columns"],
-    .osito-modal-box [style*="grid-template-columns"],
-    .cb-grid,
-    .packs-grid,
-    .calc-grid,
-    .grid-2,
-    .grid-3,
-    .kpi-grid {
-      grid-template-columns: 1fr !important;
-    }
-    /* Keep interactive Book KPI strip as clean 2x2 grid on mobile */
-    .kpi-strip {
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 8px !important;
-    }
-    /* Keep 8x8 ToF Laser matrix as 8 columns on mobile */
-    .tof-grid {
-      grid-template-columns: repeat(8, 1fr) !important;
-    }
-
-    /* Reset rigid inline min-widths on flex children so narrow 320px-375px screens never overflow */
-    .osito-inner div[style*="min-width"],
-    section div[style*="min-width"],
-    main div[style*="min-width"],
-    #admin-dashboard-view div[style*="min-width"],
-    .dash-panel div[style*="min-width"],
-    .osito-modal-box div[style*="min-width"],
-    .container div[style*="min-width"],
-    footer div[style*="min-width"],
-    form[style*="min-width"] {
-      min-width: 0 !important;
-      max-width: 100% !important;
-    }
-
-    /* Staff Admin Portal (#admin-dashboard-view) Mobile Layout & Table Overflow Fixes */
-    .dash-tabs-inner {
-      flex-wrap: nowrap !important;
-      overflow-x: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      scrollbar-width: none !important;
-    }
-    .dash-tabs-inner::-webkit-scrollbar {
-      display: none !important;
-    }
-    .dash-tab-btn {
-      flex-shrink: 0 !important;
-      white-space: nowrap !important;
-      padding: 11px 14px !important;
-      font-size: 12.5px !important;
-    }
-    .dash-panel {
-      padding: 18px 12px 48px !important;
-      max-width: 100vw !important;
-      overflow-x: clip !important;
-    }
-    .filter-toolbar {
-      padding: 12px !important;
-      gap: 8px !important;
-    }
-    .filter-toolbar select,
-    .filter-toolbar input {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-    }
-    .pack-card,
-    .kpi-card,
-    .calc-box {
-      min-width: 0 !important;
-      max-width: 100% !important;
-      padding: 16px 12px !important;
-      overflow-x: auto !important;
-    }
-    .pack-card table.crm-table {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      overflow-x: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-    }
-
-    /* Footer Links Responsive Wrapping on 320px-375px Viewports */
-    footer div[style*="display:flex"],
-    footer div[style*="display: flex"] {
-      flex-wrap: wrap !important;
-      justify-content: center !important;
-      gap: 10px 14px !important;
-    }
-
-    .osito-card {
-      padding: 18px 14px !important;
-    }
-
-    /* Prevent iOS Safari auto-zoom on form field focus by enforcing 16px font-size */
-    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-    select,
-    textarea {
-      font-size: 16px !important;
-      max-width: 100% !important;
-    }
-
-    /* Full-width thumb-friendly action buttons in heroes and cards */
-    .hero-quick-actions {
-      display: grid !important;
-      grid-template-columns: 1fr !important;
-      gap: 8px !important;
-    }
-    .hero-quick-link,
-    .btn-group .btn-primary {
-      width: 100% !important;
-      text-align: center !important;
-      justify-content: center !important;
-    }
-
-    /* Maker Faire Photo Carousel Mobile Polish (index.html) */
-    #osito-photo-carousel-frame {
-      height: 220px !important;
-    }
-    .osito-carousel-caption {
-      padding: 8px 10px !important;
-    }
-    .osito-carousel-caption h4 {
-      font-size: 13px !important;
-    }
-    .osito-carousel-caption p {
-      font-size: 11px !important;
-      line-height: 1.3 !important;
-    }
-    .osito-thumb-strip {
-      grid-template-columns: repeat(6, 1fr) !important;
-      gap: 4px !important;
-    }
-    .osito-thumb-btn {
-      height: 42px !important;
-    }
-
-    /* Instant Quote Estimator Mobile Polish (index.html) */
-    #ositoEstimatorForm {
-      padding: 16px 12px !important;
-    }
-
-    /* Coloring Book Cards Mobile Layout (osito-drone-academy.html & toolbox.html) */
     .cb-card-top {
-      grid-template-columns: 92px 1fr !important;
-      gap: 12px !important;
-      padding: 12px !important;
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 16px;
+      padding: 18px;
+      flex: 1;
     }
-    .cb-thumb {
-      min-height: 116px !important;
+    .cb-cover {
+      position: relative;
+      border: 1px solid #E2E2E2;
+      background: #F6F6F6;
+      align-self: start;
     }
-    .cb-card-actions {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-      padding: 10px 12px !important;
+    .cb-cover img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
     }
-    .cb-card-actions .cb-btn-pdf,
-    .cb-card-actions .cb-btn-dl,
-    .cb-card-actions .cb-btn-docx {
-      width: 100% !important;
-      padding: 10px !important;
-      font-size: 13px !important;
+    .cb-rank {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #161616;
+      color: #FFFFFF;
+      font-family: 'Fjalla One', Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 3px 6px;
     }
-    .cb-btn-preview,
-    .cb-card-actions .cb-btn-preview,
-    button[onclick*='openOsitoPdfPreview'],
-    button[onclick*='previewColoringBook'],
+    .cb-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7077CF;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .cb-title {
+      font-family: 'Fjalla One', Arial, sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      color: #161616;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .cb-desc {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #5E5E5E;
+      line-height: 1.48;
+    }
+    .cb-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cb-tag {
+      background: #F6F6F6;
+      border: 1px solid #E2E2E2;
+      font-size: 11px;
+      font-weight: 700;
+      color: #232A68;
+      padding: 3px 7px;
+    }
+    .cb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      background: #F6F6F6;
+      border-top: 1px solid #E2E2E2;
+    }
+    .cb-actions a,
+    .cb-actions button {
+      font-size: 12.5px;
+      padding: 8px 12px;
+    }
     #osito-pdf-preview-drawer {
-      display: none !important;
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid #232A68;
+      border-top: 4px solid #232A68;
+      margin-bottom: 24px;
     }
-
-    /* Toolbox 3-Step Visual Diagrams Vertical Mobile Stack (toolbox.html) */
-    .osito-tool-diagram-wrap {
-      height: auto !important;
-      min-height: 0 !important;
-      padding: 14px 10px !important;
+    .pdf-bar {
+      background: #161616;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .osito-tool-diagram-row {
-      flex-direction: column !important;
-      gap: 6px !important;
+    @media (max-width: 860px) {
+      .cb-grid { grid-template-columns: 1fr; }
     }
-    .osito-tool-diagram-row > div {
-      width: 100% !important;
-      max-width: 100% !important;
+    @media (max-width: 520px) {
+      .cb-card-top { grid-template-columns: 92px 1fr; gap: 12px; padding: 14px; }
+      .cb-cover img { height: 120px; }
     }
-    .osito-tool-diagram-arrow {
-      transform: rotate(90deg) !important;
-      margin: 2px 0 !important;
-    }
-
-    /* Interactive Book Sticky Chapter Bar Mobile Single-Row Touch Strip */
-    .nav-bar {
-      top: 52px !important;
-      flex-wrap: nowrap !important;
-      overflow-x: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      scrollbar-width: none !important;
-      padding: 7px 10px !important;
-      gap: 6px !important;
-    }
-    .nav-bar::-webkit-scrollbar {
-      display: none !important;
-    }
-    .nav-pill {
-      flex-shrink: 0 !important;
-      white-space: nowrap !important;
-      padding: 6px 10px !important;
-      font-size: 12px !important;
-    }
-    .quiz-opt {
-      padding: 6px 4px !important;
-      min-height: 38px !important;
-    }
-
-    /* Scrollable Comparison Tables on Mobile */
-    [style*="overflow-x:auto"],
-    [style*="overflow-x: auto"],
-    .table-wrap,
-    .osito-table-scroll {
-      -webkit-overflow-scrolling: touch !important;
-      max-width: 100% !important;
-    }
-    .osito-mobile-table-hint {
-      display: block !important;
-      font-family: 'Fjalla One', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 0.05em !important;
-      color: #232A68 !important;
-      background: #EEF2FF !important;
-      border: 1px solid #8E93DA !important;
-      border-bottom: none !important;
-      padding: 5px 10px !important;
-      text-transform: uppercase !important;
-    }
-    table th,
-    table td {
-      padding: 8px 9px !important;
-      font-size: 12px !important;
-    }
-
-    /* Sticky Mobile Bottom Quick-Action Bar (Parallax Horizon Navy) */
-    #osito-mobile-bottom-bar {
-      display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important;
-      position: fixed !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      z-index: 9998 !important;
-      background-color: #1E2660 !important;
-      background-image: linear-gradient(90deg, rgba(22, 30, 78, 0.92) 0%, rgba(35, 42, 104, 0.90) 100%), url('./assets/dji-sf-mission-twilight-grid.jpg') !important;
-      background-size: cover !important;
-      border-top: 2px solid #7077CF !important;
-      box-shadow: 0 -4px 16px rgba(15, 23, 62, 0.55) !important;
-    }
-    #osito-mobile-bottom-bar a {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 2px !important;
-      padding: 6px 4px !important;
-      min-height: 54px !important;
-      text-decoration: none !important;
-      color: #EEF0FA !important;
-      font-family: 'Fjalla One', sans-serif !important;
-      font-size: 10.5px !important;
-      letter-spacing: 0.04em !important;
-      text-transform: uppercase !important;
-      border-right: 1px solid rgba(112, 119, 207, 0.35) !important;
-      border-radius: 0px !important;
-      text-align: center !important;
-      line-height: 1.15 !important;
-    }
-    #osito-mobile-bottom-bar a:last-child {
-      border-right: none !important;
-    }
-    #osito-mobile-bottom-bar a.mob-cta-emerald {
-      background: #065F46 !important;
-      color: #FFFFFF !important;
-      border-top: 2px solid #10B981 !important;
-      margin-top: -2px !important;
-    }
-    #osito-mobile-bottom-bar a:active,
-    #osito-mobile-bottom-bar a:hover {
-      background: #232A68 !important;
-      color: #FFFFFF !important;
-    }
-    #osito-mobile-bottom-bar .mob-icon {
-      font-size: 14px !important;
-      line-height: 1 !important;
-    }
-
-    /* Reposition floating No-Code Editor button above the mobile bottom bar */
-    #ositoEditToggleBtn {
-      bottom: 62px !important;
-      right: 8px !important;
-      padding: 6px 10px !important;
-      font-size: 10.5px !important;
-    }
-    #ositoVisualEditorBar {
-      bottom: 54px !important;
-      padding: 8px 10px !important;
-      font-size: 11px !important;
-    }
-  }
-
-  /* Landscape Phone Viewport Optimization (<= 900px width and <= 500px height) */
-  @media (max-width: 900px) and (max-height: 500px) {
-    #osito-mobile-bottom-bar {
-      display: none !important;
-    }
-    body.has-osito-mobile-bar {
-      padding-bottom: 0 !important;
-    }
-    #ositoEditToggleBtn {
-      bottom: 8px !important;
-    }
-    .viewport-wrap {
-      height: 62vh !important;
-      min-height: 185px !important;
-    }
-  }
-
-  /* Extra-narrow phone refinements (<= 400px, e.g., iPhone SE / 320px-375px) */
-  @media (max-width: 400px) {
-    .osito-mobile-quote-chip {
-      display: none !important;
-    }
-    .cb-card-top {
-      grid-template-columns: 1fr !important;
-    }
-    .cb-thumb {
-      max-width: 170px !important;
-      margin: 0 auto !important;
-    }
-  }
-
-  @media print {
-    .osito-mobile-header-actions,
-    #osito-mobile-bottom-bar,
-    .stl-mobile-tabs,
-    .design-mobile-tabs,
-    .osito-mobile-table-hint {
-      display: none !important;
-    }
-  }
-</style>
-
-  <!-- OSITO-SEO-START -->
-  <meta name="description" content="Free browser-based STEM drone tools: FAA Part 107 Training & Practice Exams, 3D STL Editor, Design & Flowchart Studio, and 3D SF Flight Simulator.">
-  <link rel="canonical" href="https://ositodrone.com/toolbox.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Osito Drone">
-  <meta property="og:title" content="Osito Toolbox | FAA Part 107 Exams, 3D STL Editor & Flight Sim">
-  <meta property="og:description" content="Free browser-based STEM drone tools: FAA Part 107 Training & Practice Exams, 3D STL Editor, Design & Flowchart Studio, and 3D SF Flight Simulator.">
-  <meta property="og:url" content="https://ositodrone.com/toolbox.html">
-  <meta property="og:image" content="https://ositodrone.com/assets/ositologo-white.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Osito Toolbox | FAA Part 107 Exams, 3D STL Editor & Flight Sim">
-  <meta name="twitter:description" content="Free browser-based STEM drone tools: FAA Part 107 Training & Practice Exams, 3D STL Editor, Design & Flowchart Studio, and 3D SF Flight Simulator.">
-  <meta name="twitter:image" content="https://ositodrone.com/assets/ositologo-white.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Osito Drone STEM Toolbox","url":"https://ositodrone.com/toolbox.html","description":"Suite of free interactive browser tools for youth drone education, 3D CAD, and flight simulation."}</script>
-  <!-- OSITO-SEO-END -->
+  </style>
 </head>
-<body>
-  <header id="osito-site-nav">
-    <div class="osito-nav-inner">
-      <a href="./index.html" class="osito-nav-brand"><img src="./assets/ositologo-white.png" alt="Osito Drone" style="height:36px; width:auto; display:block;" /></a>
-      <div class="osito-mobile-header-actions"><a href="./index.html#osito-live-sim-estimator-hub" class="osito-mobile-quote-chip">25% OFF QUOTE</a><button type="button" class="osito-mobile-menu-btn" id="ositoMobileMenuBtn" onclick="if(window.toggleOsitoMobileNav){window.toggleOsitoMobileNav(event);}" aria-expanded="false" aria-label="Toggle Navigation Menu">&#9776; MENU</button></div>
-      <nav class="osito-nav-menu" aria-label="Main Navigation">
-        <a href="./index.html" class="osito-nav-item">Home</a>
-        <div class="osito-dropdown">
-          <a href="./index.html#osito-bookable-job-packages" class="osito-nav-item">Services <svg class="osito-nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left:5px; vertical-align:middle; display:inline-block;"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-          <div class="osito-dropdown-menu">
-            <a href="./osito-drone-academy.html#drone-academy">Drone Academy</a>
-            <a href="./osito-drone-academy.html#flight-academy">Flight Academy</a>
-            <a href="./osito-drone-academy.html#stem-academy">STEM Academy</a>
-            <a href="./custom-aerial-solutions.html">Aerial Solutions</a>
-            <a href="./index.html#osito-bookable-job-packages">Packages &amp; Pricing</a>
-          </div>
-        </div>
-        <div class="osito-dropdown">
-          <a href="./osito-drone-academy.html" class="osito-nav-item">Academy <svg class="osito-nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left:5px; vertical-align:middle; display:inline-block;"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-          <div class="osito-dropdown-menu">
-            <a href="./osito-drone-academy.html#drone-academy">Drone Academy (Drones &amp; FPV)</a>
-            <a href="./osito-drone-academy.html#flight-academy">Flight Academy (Aeronautics &amp; Planes)</a>
-            <a href="./osito-drone-academy.html#stem-academy">STEM Academy (STEM + Art &amp; 3D Print)</a>
+<body class="v2-body">
+  <header id="osito-v2-header">
+    <div class="v2-nav-inner">
+      <a class="v2-nav-brand" href="./index.html">
+        <img src="./assets/ositologo-white.png" alt="Osito Drone Studio" />
+        <span class="v2-nav-address">2141 Mission St, Suite 201 &middot; San Francisco</span>
+      </a>
+      <button type="button" id="ositoV2MobBtn" class="v2-mob-btn" aria-expanded="false" aria-controls="ositoV2NavMenu">MENU</button>
+      <nav class="v2-nav-menu" id="ositoV2NavMenu" aria-label="Primary Navigation">
+        <a class="v2-nav-link" href="./index.html#stations">Stations</a>
+        <a class="v2-nav-link" href="./index.html#programs">Sessions</a>
+        <a class="v2-nav-link" href="./index.html#birthdays">Birthdays</a>
+        <a class="v2-nav-link" href="./careers.html">Careers</a>
+        <div class="v2-nav-dropdown">
+          <a class="v2-nav-link active" href="./toolbox.html">Toolbox &#9662;</a>
+          <div class="v2-nav-dropdown-menu">
+            <a href="./flight-sim.html">3D San Francisco Flight Simulator</a>
             <a href="./part-107-training.html">FAA Part 107 Training &amp; Exams</a>
-            <a href="./osito-drone-academy.html#osito-coloring-books-downloads">Free STEM Coloring Books</a>
+            <a href="./stl-editor.html">In-House 3D STL Editor</a>
+            <a href="./osito-design-tool.html">Osito Design &amp; Flowchart Studio</a>
+            <a href="./toolbox.html#osito-coloring-books-downloads">Free STEM Coloring Books (PDF)</a>
+            <a href="./toolbox.html">All Toolbox Apps &rarr;</a>
           </div>
         </div>
-        <a href="./custom-aerial-solutions.html" class="osito-nav-item">Aerial Solutions</a>
-        <a href="./flight-sim.html" class="osito-nav-item sim-link">Flight Sim</a>
-        <div class="osito-dropdown">
-          <a href="./toolbox.html" class="osito-nav-item active">Toolbox <svg class="osito-nav-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left:5px; vertical-align:middle; display:inline-block;"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-          <div class="osito-dropdown-menu">
-            <a href="./toolbox.html">Toolbox Hub</a>
-            <a href="./part-107-training.html">Part 107 Training &amp; Exams</a>
-            <a href="./stl-editor.html">3D STL Editor</a>
-            <a href="./osito-design-tool.html">Design &amp; Flowchart</a>
-            <a href="./flight-sim.html">Flight Simulator</a>
-            <a href="./toolbox.html#osito-coloring-books-downloads">Coloring Books</a>
-            <a href="./admin.html">Staff Portal</a>
-          </div>
-        </div>
-        <a href="./about.html" class="osito-nav-item">About</a>
-        <a href="./careers.html" class="osito-nav-item">Careers</a>
-        <a href="./index.html#osito-contact-section" class="osito-action-btn" style="padding:8px 16px; font-size:13.5px;">Contact</a>
+        <a class="v2-nav-link" href="./admin.html">Staff</a>
+        <a class="v2-nav-link v2-nav-phone" href="tel:+16503989304">(650) 398-9304</a>
+        <a class="v2-nav-cta" href="./enroll.html">Sign Up</a>
       </nav>
     </div>
   </header>
 
-  <section class="osito-parallax-twilight" style="color:#FFFFFF; padding:56px 24px; border-bottom:4px solid #7077CF;">
-    <div style="max-width:1180px; margin:0 auto;">
-      <span style="background:#7077CF; color:#FFFFFF; font-family:'Fjalla One',sans-serif; padding:5px 12px; letter-spacing:0.06em; font-size:12px; text-transform:uppercase;">OSITO IN-HOUSE ENGINEERING, FAA PART 107 TRAINING, 3D SIMULATOR &amp; PROTOTYPING SUITE</span>
-      <h1 style="font-family:'Fjalla One',sans-serif; font-size:42px; margin:14px 0 12px; letter-spacing:0.04em; text-transform:uppercase;">OSITO TOOLBOX: FAA PART 107 TRAINING &amp; TEST EXAMS, 3D STL CAD, DESIGN STUDIO &amp; 3D FLIGHT SIMULATOR</h1>
-      <p style="font-size:16.5px; color:#EEF0FA; max-width:920px; line-height:1.6; margin:0 0 22px;">
-        Launch the in-house engineering and certification tools built at Osito Drone Services: prepare for your commercial FAA Remote Pilot Certificate with our <strong>6-Module Part 107 Training Program &amp; 75-Question Practice Exam Simulator</strong>, sculpt parametric 3D CAD parts for our <strong>2x Bambu Lab P2S Combo</strong> print farm, design UI prototypes, magnetic flowcharts, and avionics PCB layouts in <strong>Osito Studio 4.0</strong>, fly our <strong>3D San Francisco Flight Simulator (v0.5)</strong>, or download our 10-volume STEM Coloring Books library.
-      </p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a href="./part-107-training.html" class="osito-action-btn emerald">FAA PART 107 TRAINING &amp; EXAMS</a>
-        <a href="./stl-editor.html" class="osito-action-btn">OPEN STL EDITOR</a>
-        <a href="./osito-design-tool.html" class="osito-action-btn dark" style="border-color:#7077CF;">OPEN DESIGN TOOL</a>
-        <a href="./flight-sim.html" class="osito-action-btn dark" style="border-color:#34D399; color:#34D399;">OPEN 3D FLIGHT SIMULATOR</a>
-        <a href="#osito-coloring-books-downloads" class="osito-action-btn dark" style="border-color:#7077CF;">COLORING BOOKS</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="osito-parallax-daylight" style="color:#1E293B; padding:56px 24px; border-bottom:4px solid #7077CF;">
-    <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:32px;">
-
-      <!-- Tool Card 1: Osito In-House 3D STL Editor -->
-      <article style="background:#F6F6F6; border:3px solid #232A68; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <div style="background:#232A68; color:#FFFFFF; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #7077CF;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:13px; letter-spacing:0.06em; color:#8E93DA; text-transform:uppercase;">TOOLBOX #01 | IN-HOUSE 3D CAD &amp; BAMBU P2S SLICER</span>
-            <span style="background:#7077CF; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 9px;">PARAMETRIC 3D CAD</span>
-          </div>
-          <div style="padding:26px;">
-            <div class="osito-tool-diagram-wrap" style="width:100%; height:230px; background:linear-gradient(145deg, rgba(22, 30, 84, 0.90) 0%, rgba(35, 42, 104, 0.94) 100%); border:2px solid #232A68; margin-bottom:18px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="background:#232A68; border:1px solid #7077CF; color:#EEF0FA; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 8px;">OSITO IN-HOUSE 3D STL CAD | 256X256X256 MM</span>
-                <span style="color:#34D399; font-family:monospace; font-size:11px;">Z_min = 0.000mm | Manifold</span>
-              </div>
-              <div class="osito-tool-diagram-row" style="display:flex; align-items:center; justify-content:space-around; gap:10px;">
-                <div style="background:#232A68; border:2px solid #7077CF; padding:10px 14px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center;">
-                  1. IMPORT / GENERATE<br><span style="font-size:10px; color:#8E93DA; font-family:Roboto;">Custom .STL or 8 Primitives</span>
-                </div>
-                <div class="osito-tool-diagram-arrow" style="color:#7077CF; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                <div style="background:#232A68; border:2px solid #38BDF8; padding:10px 14px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center;">
-                  2. SCULPT &amp; ORIENT<br><span style="font-size:10px; color:#EEF0FA; font-family:Roboto;">Mirror | Rotate 90 | Array</span>
-                </div>
-                <div class="osito-tool-diagram-arrow" style="color:#34D399; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                <div style="background:#064E3B; border:2px solid #10B981; padding:10px 14px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center;">
-                  3. SLICER &amp; EXPORT<br><span style="font-size:10px; color:#A7F3D0; font-family:Roboto;">Binary .STL + P2S Cost</span>
-                </div>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; color:#94A3B8; font-family:monospace;">
-                <span>8 High-Res ($fn=64) Generators | Dual X/Y Shelf Auto-Pack | Overhang DFM</span>
-                <span style="color:#8E93DA;">Zero Proprietary Leak</span>
-              </div>
-            </div>
-            <h2 style="font-family:'Fjalla One',sans-serif; font-size:28px; color:#161616; margin:0 0 10px; text-transform:uppercase;">OSITO IN-HOUSE 3D STL EDITOR</h2>
-            <p style="font-size:15px; color:#333333; line-height:1.6; margin:0 0 16px;">
-              Our standalone in-house 3D CAD &amp; Bambu Lab P2S Combo (<code>256x256x256 mm</code>) build-plate studio. Import and inspect your own binary or ASCII <code>.STL</code> files, generate high-resolution (<code>$fn=64</code>) parametric 3D CAD primitives, run Dual-Orientation X/Y Shelf Auto-Packing with <code>8.0mm</code> support clearance, verify overhangs, and export binary <code>.STL</code> plates.
-            </p>
-            <ul style="font-size:13.5px; color:#232A68; font-weight:700; line-height:1.75; margin:0 0 20px; padding-left:18px;">
-              <li>Custom Binary &amp; ASCII <code>.STL</code> Drag-and-Drop Inspector &amp; Auto-Bed Orientation (<code>Z=0.00mm</code>)</li>
-              <li>Dual-Orientation X/Y Shelf Auto-Packer with Support-Safe <code>8.0mm</code> Part Clearance &amp; Dynamic Bed Grid</li>
-              <li>8 High-Resolution Parametric 3D CAD Generators (Venturi Ducts, NACA 2412 Wings, Involute Gears, Canopies)</li>
-              <li>Real-Time Bambu Lab P2S Print Time, Spool Gram Weight, Cost Telemetry &amp; Binary <code>.STL</code> Export</li>
-            </ul>
-          </div>
-        </div>
-        <div style="padding:18px 26px; background:#EEF0FA; border-top:2px solid #D5D8EC; display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="./stl-editor.html" class="osito-action-btn" style="flex:1.4;">OPEN STL EDITOR</a>
-          <a href="./toolbox/Osito_Design_STL_Editor.html" target="_blank" class="osito-action-btn dark" style="flex:1;">FULLSCREEN</a>
-        </div>
-      </article>
-
-      <!-- Tool Card 2: The Osito Design & Flowchart Tool (Osito Studio 4.0) -->
-      <article style="background:#F6F6F6; border:3px solid #232A68; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <div style="background:#232A68; color:#FFFFFF; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #7077CF;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:13px; letter-spacing:0.06em; color:#34D399; text-transform:uppercase;">TOOLBOX #02 | PROTOTYPING, FLOWCHARTS &amp; AVIONICS PCB LAYOUT</span>
-            <span style="background:#059669; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 9px;">245+ JS AUTOSHAPES</span>
-          </div>
-          <div style="padding:26px;">
-            <div class="osito-tool-diagram-wrap" style="width:100%; height:230px; background:linear-gradient(145deg, rgba(22, 30, 84, 0.90) 0%, rgba(35, 42, 104, 0.94) 100%); border:2px solid #232A68; margin-bottom:18px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="background:#232A68; border:1px solid #7077CF; color:#EEF0FA; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 8px;">OSITO STUDIO 4.0 | VECTOR, FLOWCHART &amp; PCB ENGINE</span>
-                <span style="color:#38BDF8; font-family:monospace; font-size:11px;">1px Pixel Snap | Bezier + PCB</span>
-              </div>
-              <div class="osito-tool-diagram-row" style="display:flex; align-items:center; justify-content:space-around; gap:10px;">
-                <div style="background:#1E293B; border:2px solid #38BDF8; padding:10px 14px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center;">
-                  1. UI &amp; PCB SHAPES<br><span style="font-size:10px; color:#94A3B8; font-family:Roboto;">245+ AutoShapes (U)</span>
-                </div>
-                <div class="osito-tool-diagram-arrow" style="color:#F59E0B; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                <div style="background:#232A68; border:2px solid #F59E0B; padding:10px 14px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center;">
-                  2. FLOWCHART &amp; TRACES<br><span style="font-size:10px; color:#EEF0FA; font-family:Roboto;">Smart Connector (X)</span>
-                </div>
-                <div class="osito-tool-diagram-arrow" style="color:#10B981; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                <div style="background:#064E3B; border:2px solid #10B981; padding:10px 14px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center;">
-                  3. LIVE PROTOTYPE<br><span style="font-size:10px; color:#A7F3D0; font-family:Roboto;">Preview Mode (F12)</span>
-                </div>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; color:#94A3B8; font-family:monospace;">
-                <span>Keys: [X] Magnetic Flowchart Connector | [U] AutoShapes | [Ctrl+K] AI Omnibar</span>
-                <span style="color:#34D399;">7 Built-In Presets</span>
-              </div>
-            </div>
-            <h2 style="font-family:'Fjalla One',sans-serif; font-size:28px; color:#161616; margin:0 0 10px; text-transform:uppercase;">OSITO DESIGN &amp; FLOWCHART TOOL (OSITO STUDIO 4.0)</h2>
-            <p style="font-size:15px; color:#333333; line-height:1.6; margin:0 0 16px;">
-              Our in-house hybrid bitmap, cubic Bezier vector, UI prototyping, magnetic flowchart, and avionics PCB layout studio. Connect system architecture diagrams with magnetic N/E/S/W ports (<code>X</code>), morph <code>245+</code> programmable JavaScript AutoShapes (including 30 SMD/through-hole PCB layout footprints), test <code>:hover</code>/<code>:active</code> states live (<code>F12</code>), or load Preset #7 (<code>CUB-FC405 Avionics PCB Layout</code>).
-            </p>
-            <ul style="font-size:13.5px; color:#232A68; font-weight:700; line-height:1.75; margin:0 0 20px; padding-left:18px;">
-              <li>Magnetic Flowchart &amp; Avionics PCB Layout Presets (Load Preset #6 Flowchart or Preset #7 <code>CUB-FC405 PCB</code>)</li>
-              <li>245+ Programmable JS AutoShapes + 30 PCB Footprints (<code>QFN-48</code>, <code>USB-C</code>, <code>JST-SH</code>, 45&deg; Mitered Traces)</li>
-              <li>Interactive Prototype Preview (<code>F12</code>) with <code>:default</code>, <code>:hover</code>, and <code>:active</code> Component States</li>
-              <li>Multi-Scale Retina Slice Exporter (<code>@1x/@2x/@3x</code> WebP/SVG/PNG) + Bambu P2S 3D Extrusion</li>
-            </ul>
-          </div>
-        </div>
-        <div style="padding:18px 26px; background:#EEF0FA; border-top:2px solid #D5D8EC; display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="./osito-design-tool.html" class="osito-action-btn emerald" style="flex:1.4;">OPEN DESIGN TOOL</a>
-          <a href="./toolbox/The_Osito_Tool_Bambu_P2S_Combo_3D.html" target="_blank" class="osito-action-btn dark" style="flex:1;">FULLSCREEN</a>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- Tool Card 3: 3D San Francisco Flight Simulator (v0.5) -->
-    <div id="osito-flight-simulator-card" style="max-width:1180px; margin:32px auto 0;">
-      <article style="background:#F6F6F6; border:3px solid #232A68; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <div style="background:#232A68; color:#FFFFFF; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid #7077CF;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:13px; letter-spacing:0.06em; color:#38BDF8; text-transform:uppercase;">TOOLBOX #03 | 3D SAN FRANCISCO FLIGHT SIMULATOR (v0.5) &amp; DRONE DESIGN STUDIO</span>
-            <span style="background:#7077CF; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 9px;">3D WEBGL + USB ELRS GAMEPAD</span>
-          </div>
-          <div style="padding:26px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:28px; align-items:center;">
-            <div>
-              <div style="width:100%; min-height:230px; background:linear-gradient(145deg, rgba(22, 30, 84, 0.90) 0%, rgba(35, 42, 104, 0.94) 100%); border:2px solid #232A68; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <span style="background:#232A68; border:1px solid #7077CF; color:#EEF0FA; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 8px;">OSITO-65 / CUB-75 / SHARD-75 | 3D SAN FRANCISCO ARENAS</span>
-                  <span style="color:#34D399; font-family:monospace; font-size:11px;">60 FPS WebGL | Angle / Horizon / Acro</span>
-                </div>
-                <div style="display:flex; align-items:center; justify-content:space-around; gap:8px; flex-wrap:wrap;">
-                  <div style="background:#232A68; border:2px solid #7077CF; padding:10px 12px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center; flex:1; min-width:120px;">
-                    1. SELECT DRONE<br><span style="font-size:10px; color:#8E93DA; font-family:Roboto;">CUB-75, Hover65 &amp; Custom</span>
-                  </div>
-                  <div class="osito-tool-diagram-arrow" style="color:#7077CF; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                  <div style="background:#232A68; border:2px solid #38BDF8; padding:10px 12px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center; flex:1; min-width:120px;">
-                    2. FLY SF ARENAS<br><span style="font-size:10px; color:#EEF0FA; font-family:Roboto;">Golden Gate, Pier &amp; Gym</span>
-                  </div>
-                  <div class="osito-tool-diagram-arrow" style="color:#34D399; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                  <div style="background:#064E3B; border:2px solid #10B981; padding:10px 12px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center; flex:1; min-width:120px;">
-                    3. EARN BEAR WINGS<br><span style="font-size:10px; color:#A7F3D0; font-family:Roboto;">Cub -&gt; Bear -&gt; Grizzly -&gt; Ace</span>
-                  </div>
-                </div>
-                <div style="display:flex; justify-content:space-between; font-size:11px; color:#94A3B8; font-family:monospace; flex-wrap:wrap; gap:6px;">
-                  <span>Supports RadioMaster Pocket ELRS (USB-C), Xbox/PS5 Controllers, Keyboard &amp; Touch Gimbals</span>
-                  <span style="color:#34D399;">v0.5 Live Engine</span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h2 style="font-family:'Fjalla One',sans-serif; font-size:28px; color:#161616; margin:0 0 10px; text-transform:uppercase;">3D SAN FRANCISCO FLIGHT SIMULATOR (v0.5)</h2>
-              <p style="font-size:15px; color:#333333; line-height:1.6; margin:0 0 14px;">
-                Train in our browser-based 3D WebGL FPV &amp; Line-of-Sight flight simulator before stepping up to the netted flight cages. Fly our ducted <strong>CUB-75</strong>, <strong>Hover65</strong>, and <strong>SHARD-75</strong> micro-drones across San Francisco landmarks, indoor school gymnasium obstacle courses, and timed FPV race gates using a USB-C RadioMaster ELRS transmitter, gamepad, keyboard, or dual-touch screen gimbals.
-              </p>
-              <ul style="font-size:13.5px; color:#232A68; font-weight:700; line-height:1.75; margin:0; padding-left:18px;">
-                <li>6-DOF Betaflight-Style Flight Physics (Angle Self-Level, Horizon, and Full Acro Rate Modes)</li>
-                <li>Plug-and-Play WebHID/Gamepad API Support for RadioMaster Pocket ELRS, Xbox, PlayStation &amp; Touch Controls</li>
-                <li>Built-In 3D Drone Design Studio, PID Tuning Telemetry &amp; 4-Tier Bear Pilot Progression Challenges</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div style="padding:18px 26px; background:#EEF0FA; border-top:2px solid #D5D8EC; display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="./flight-sim.html" class="osito-action-btn emerald" style="flex:1.5;">OPEN 3D FLIGHT SIMULATOR</a>
-          <a href="./flight-sim.html" target="_blank" class="osito-action-btn dark" style="flex:1;">LAUNCH IN NEW WINDOW</a>
-        </div>
-      </article>
-    </div>
-
-    <!-- Tool Card 4: FAA Part 107 Remote Pilot Training Program & 75-Question Practice Exam Simulator -->
-    <div id="osito-part107-training-card" style="max-width:1180px; margin:32px auto 0;">
-      <article style="background:#F6F6F6; border:3px solid #232A68; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <div style="background:#232A68; color:#FFFFFF; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:2px solid #7077CF;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:13px; letter-spacing:0.06em; color:#34D399; text-transform:uppercase;">TOOLBOX #04 | FAA PART 107 REMOTE PILOT TRAINING PROGRAM &amp; 75-Q UAG PRACTICE EXAMS</span>
-            <span style="background:#059669; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 9px;">6 MODULES + 3 LIVE LABS + 60-Q TIMED MOCK EXAM</span>
-          </div>
-          <div style="padding:26px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:28px; align-items:center;">
-            <div>
-              <div style="width:100%; min-height:230px; background:linear-gradient(145deg, rgba(22, 30, 84, 0.90) 0%, rgba(35, 42, 104, 0.94) 100%); border:2px solid #232A68; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <span style="background:#232A68; border:1px solid #7077CF; color:#EEF0FA; font-family:'Fjalla One',sans-serif; font-size:11px; padding:3px 8px;">14 CFR PART 107 &amp; PART 89 | FAA-S-ACS-10B EXAM PREP</span>
-                  <span style="color:#34D399; font-family:monospace; font-size:11px;">PSI Code: UAG | Pass: 42/60 (70%)</span>
-                </div>
-                <div class="osito-tool-diagram-row" style="display:flex; align-items:center; justify-content:space-around; gap:8px; flex-wrap:wrap;">
-                  <div style="background:#232A68; border:2px solid #7077CF; padding:10px 12px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center; flex:1; min-width:120px;">
-                    1. STUDY 6 MODULES<br><span style="font-size:10px; color:#8E93DA; font-family:Roboto;">Regs, Airspace &amp; Remote ID</span>
-                  </div>
-                  <div class="osito-tool-diagram-arrow" style="color:#7077CF; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                  <div style="background:#232A68; border:2px solid #38BDF8; padding:10px 12px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center; flex:1; min-width:120px;">
-                    2. DECODE CHARTS<br><span style="font-size:10px; color:#EEF0FA; font-family:Roboto;">Sectional, METAR &amp; G-Load</span>
-                  </div>
-                  <div class="osito-tool-diagram-arrow" style="color:#34D399; font-family:monospace; font-weight:700; font-size:15px;">---&gt;</div>
-                  <div style="background:#064E3B; border:2px solid #10B981; padding:10px 12px; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:13px; text-align:center; flex:1; min-width:120px;">
-                    3. PASS 60-Q EXAM<br><span style="font-size:10px; color:#A7F3D0; font-family:Roboto;">120-Min Timed + Citations</span>
-                  </div>
-                </div>
-                <div style="display:flex; justify-content:space-between; font-size:11px; color:#94A3B8; font-family:monospace; flex-wrap:wrap; gap:6px;">
-                  <span>Includes Clickable Bay Area Sectional | Live METAR Go/No-Go | Smart Weak-Area Drill</span>
-                  <span style="color:#34D399;">75 Authentic 3-Choice Qs</span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h2 style="font-family:'Fjalla One',sans-serif; font-size:28px; color:#161616; margin:0 0 10px; text-transform:uppercase;">FAA PART 107 REMOTE PILOT TRAINING &amp; PRACTICE EXAM SIMULATOR</h2>
-              <p style="font-size:15px; color:#333333; line-height:1.6; margin:0 0 14px;">
-                Everything you need to pass the official FAA Part 107 Aeronautical Knowledge Test (<code>UAG</code>) on your first try (ages 16+ for commercial certification, or advanced teen/adult pilots). Master all 6 FAA Airman Certification Standards (<code>FAA-S-ACS-10B</code>) study modules, practice reading sectional charts and raw aviation weather reports, and test yourself on timed 60-question 3-choice mock exams with full <code>14 CFR</code> explanations.
-              </p>
-              <ul style="font-size:13.5px; color:#232A68; font-weight:700; line-height:1.75; margin:0; padding-left:18px;">
-                <li>6 High-Yield FAA Study Modules: <code>14 CFR Part 107</code> Operating Rules, Night Ops, Operations Over People (Categories 1–4), <code>14 CFR Part 89</code> Standard Remote ID &amp; FRIAs, Airspace (<code>B/C/D/E/G</code>), METAR/TAF Weather, Loading/Stalls, and ADM</li>
-                <li>3 Interactive Aviation Labs: Clickable Bay Area Sectional Chart &amp; LAANC Inspector, Live METAR Decoder + Bank-Angle Load Factor (<code>G</code>) &amp; Density Altitude Calculator, and 5 Hazardous Attitudes Antidote Drill</li>
-                <li>75-Question Practice Exam Engine: Full 60-Q Timed (120-Min) PSI Mock Exam, 3 Topic Drills, Smart Missed/Flagged Question Retake Mode, Study vs. Simulated PSI Mode &amp; Printable Readiness Certificate</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div style="padding:18px 26px; background:#EEF0FA; border-top:2px solid #D5D8EC; display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="./part-107-training.html" class="osito-action-btn emerald" style="flex:1.5;">OPEN PART 107 TRAINING COURSE</a>
-          <a href="./part-107-training.html#practice-exams" class="osito-action-btn" style="flex:1.4;">TAKE 60-Q PRACTICE EXAM</a>
-          <a href="./part-107-training.html#sectional-lab" class="osito-action-btn dark" style="flex:1.1; border-color:#7077CF;">SECTIONAL &amp; METAR LABS</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- OSITO IN-HOUSE 3D-PRINTED FLEET & FIELD HARDWARE PHOTO SHOWCASE -->
-  <section id="osito-toolbox-hardware-photo-showcase" class="osito-parallax-sierra" style="color:#FFFFFF; padding:52px 24px; border-bottom:4px solid #7077CF;">
-    <div style="max-width:1180px; margin:0 auto;">
-      <div style="text-align:center; margin-bottom:26px;">
-        <span style="background:#10B981; color:#0F172A; font-family:'Fjalla One',sans-serif; font-size:12px; font-weight:700; padding:4px 12px; letter-spacing:0.06em; text-transform:uppercase;">FROM DIGITAL CAD TO LIVE FLIGHT | SAN FRANCISCO 3D PRINT FARM</span>
-        <h2 style="font-family:'Fjalla One',sans-serif; font-size:32px; color:#FFFFFF; margin:10px 0 6px; letter-spacing:0.04em; text-transform:uppercase;">REAL OSITO HARDWARE &amp; AERIAL MISSIONS BUILT WITH OUR TOOLBOX</h2>
-        <p style="font-size:15px; color:#E0E7FF; max-width:820px; margin:0 auto;">
-          Every 3D model designed in our STL Editor and every mission planned in our Design Studio translates directly into physical hardware on our San Francisco Bambu Lab P2S print farm and live Bay Area deployments:
+  <main class="v2-page">
+    <section class="v2-hero">
+      <div class="v2-wrap">
+        <span class="v2-kicker">Free In-House Apps &amp; Printables</span>
+        <h1 class="v2-h1">Osito Toolbox</h1>
+        <p class="v2-lede">
+          Browser-based flight, CAD, exam prep, and design tools built in-house for our studio pilots, educators, and makers&mdash;plus 10 printable STEM coloring books.
         </p>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:18px;">
-        <div class="osito-glass-card" style="overflow:hidden;">
-          <img src="./assets/maker-faire-custom-drone-table.jpg" alt="3D-Printed Geodesic Cage Drone and Custom Heavy-Lift Drone" loading="lazy" style="width:100%; height:195px; object-fit:cover; display:block; border-bottom:2px solid #7077CF;" />
-          <div style="padding:14px;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:11px; color:#34D399; letter-spacing:0.05em;">STL EDITOR -> BAMBU P2S</span>
-            <h3 style="font-family:'Fjalla One',sans-serif; font-size:17px; color:#FFFFFF; margin:4px 0 4px; text-transform:uppercase;">3D-Printed Geodesic Cage &amp; Custom Frames</h3>
-            <p style="font-size:12.5px; color:#E0E7FF; margin:0;">Printed in-house in PETG-CF, PAHT-CF, and TPU 95A HF for impact-proof youth and commercial flight.</p>
-          </div>
-        </div>
-        <div class="osito-glass-card" style="overflow:hidden;">
-          <img src="./assets/maker-faire-flight-bench-fleet.jpg" alt="5-Station RadioMaster ELRS Bench and Micro-Drones" loading="lazy" style="width:100%; height:195px; object-fit:cover; display:block; border-bottom:2px solid #7077CF;" />
-          <div style="padding:14px;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:11px; color:#34D399; letter-spacing:0.05em;">AVIONICS &amp; ELRS TELEMETRY</span>
-            <h3 style="font-family:'Fjalla One',sans-serif; font-size:17px; color:#FFFFFF; margin:4px 0 4px; text-transform:uppercase;">5-Station ELRS Bench &amp; Ducted Fleet</h3>
-            <p style="font-size:12.5px; color:#E0E7FF; margin:0;">Tested in our 4-Station Flight Labs and flown live at Bay Area Maker Faire.</p>
-          </div>
-        </div>
-        <div class="osito-glass-card" style="overflow:hidden;">
-          <img src="./assets/d-sf-skatepark-nadir-ortho.jpg" alt="90-Degree Nadir Skatepark Orthomosaic Survey" loading="lazy" style="width:100%; height:195px; object-fit:cover; display:block; border-bottom:2px solid #7077CF;" />
-          <div style="padding:14px;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:11px; color:#34D399; letter-spacing:0.05em;">PHOTOGRAMMETRY &amp; NADIR SURVEY</span>
-            <h3 style="font-family:'Fjalla One',sans-serif; font-size:17px; color:#FFFFFF; margin:4px 0 4px; text-transform:uppercase;">90&deg; Top-Down Orthomosaic Geometry</h3>
-            <p style="font-size:12.5px; color:#E0E7FF; margin:0;">Precision vertical mapping over San Francisco concrete bowls and civil infrastructure.</p>
-          </div>
-        </div>
-        <div class="osito-glass-card" style="overflow:hidden;">
-          <img src="./assets/dji-sf-mission-twilight-grid.jpg" alt="San Francisco Mission District Twilight Aerial" loading="lazy" style="width:100%; height:195px; object-fit:cover; display:block; border-bottom:2px solid #7077CF;" />
-          <div style="padding:14px;">
-            <span style="font-family:'Fjalla One',sans-serif; font-size:11px; color:#34D399; letter-spacing:0.05em;">PART 107 NIGHT &amp; TWILIGHT OPS</span>
-            <h3 style="font-family:'Fjalla One',sans-serif; font-size:17px; color:#FFFFFF; margin:4px 0 4px; text-transform:uppercase;">Mission District &amp; Sutro Tower Dusk</h3>
-            <p style="font-size:12.5px; color:#E0E7FF; margin:0;">Real-world San Francisco airspace operations covered in our FAA Part 107 Training Program.</p>
-          </div>
+        <div class="v2-btn-row">
+          <a href="./flight-sim.html" class="v2-btn">3D Flight Simulator</a>
+          <a href="./part-107-training.html" class="v2-btn-emerald">Part 107 Prep &amp; Exams</a>
+          <a href="./stl-editor.html" class="v2-btn-outline">3D STL Editor</a>
+          <a href="./osito-design-tool.html" class="v2-btn-outline">Design Studio</a>
+          <a href="#osito-coloring-books-downloads" class="v2-btn-outline">Coloring Books</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TOOLBOX #05 | STEM COLORING BOOKS & PRINTABLES (10 VOLUMES / 280 PAGES) -->
-  <section id="osito-coloring-books-downloads" class="osito-parallax-daylight-bay" style="color:#1E293B; padding:60px 24px; border-bottom:4px solid #7077CF;">
-    <div style="max-width:1180px; margin:0 auto;">
-      <div style="background:#232A68; color:#FFFFFF; border:2px solid #7077CF; padding:28px 32px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
-        <div style="max-width:700px;">
-          <span style="background:#059669; color:#FFFFFF; font-family:'Fjalla One',sans-serif; font-size:12px; padding:4px 10px; letter-spacing:0.05em; text-transform:uppercase; display:inline-block; margin-bottom:10px;">TOOLBOX #05 | STEM COLORING BOOKS &amp; PRINTABLES (10 VOLUMES / 280 PAGES)</span>
-          <h2 style="font-family:'Fjalla One',sans-serif; font-size:34px; margin:0 0 8px; letter-spacing:0.04em; text-transform:uppercase;">FREE OSITO DRONE STEM COLORING BOOKS (DOWNLOAD &amp; PRINT)</h2>
-          <p style="font-size:15px; color:#EEF0FA; margin:0; line-height:1.55;">
-            Download our flagship 28-page storybooks (<strong>A Boy and His Drone</strong> &amp; <strong>A Girl and Her Drone</strong>) plus 8 curated K-6 STEM activity workbooks covering rotor math, 3D-print blueprints, bilingual Spanish/English aviation terms, adaptive controllers, coding mazes, and the 4 forces of flight.
-          </p>
+    <section class="v2-band-alt">
+      <div class="v2-wrap">
+        <div class="v2-grid-2">
+          <!-- 1. Flight Simulator -->
+          <article class="tool-card">
+            <span class="tool-meta">Tool 01 &middot; 3D WebGL + USB Controller</span>
+            <h2 class="v2-h2" style="font-size:26px; margin:0;">3D San Francisco Flight Simulator</h2>
+            <p>Practice micro-drone stick control in your browser over San Francisco scenes using a USB ELRS controller, gamepad, or keyboard.</p>
+            <ul class="v2-list">
+              <li>Works with RadioMaster USB-C controllers &amp; keyboard</li>
+              <li>Real-time flight physics built for indoor micro-drone training</li>
+              <li>Used at Station 02 (3D Sim Pod) inside the studio</li>
+            </ul>
+            <div class="v2-btn-row" style="margin-top:auto;">
+              <a href="./flight-sim.html" class="v2-btn">Launch Flight Sim &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 2. Part 107 -->
+          <article class="tool-card" style="border-top-color:#10B981;">
+            <span class="tool-meta" style="color:#059669;">Tool 02 &middot; FAA UAG Exam Prep</span>
+            <h2 class="v2-h2" style="font-size:26px; margin:0;">FAA Part 107 Training &amp; Exams</h2>
+            <p>6 study modules, interactive sectional chart and live METAR/TAF decoders, plus a 75-question practice exam simulator for the commercial FAA exam.</p>
+            <ul class="v2-list">
+              <li>60-question timed mock exam mode (70% passing target)</li>
+              <li>Updated for Standard Remote ID, night flights &amp; OOP</li>
+              <li>Local progress tracker with missed-question drill queue</li>
+            </ul>
+            <div class="v2-btn-row" style="margin-top:auto;">
+              <a href="./part-107-training.html" class="v2-btn-emerald">Start Part 107 Prep &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 3. 3D STL Editor -->
+          <article class="tool-card">
+            <span class="tool-meta">Tool 03 &middot; Parametric 3D CAD</span>
+            <h2 class="v2-h2" style="font-size:26px; margin:0;">In-House 3D STL Editor</h2>
+            <p>Inspect binary or ASCII <code>.STL</code> files on a <code>256&times;256&times;256 mm</code> build plate, generate parametric drone parts, auto-pack plates, and export ready-to-slice meshes.</p>
+            <ul class="v2-list">
+              <li>8 parametric generators (ducts, wings, gears, enclosures)</li>
+              <li>Drag-and-drop STL inspector with auto-bed orientation</li>
+              <li>Estimated print time &amp; filament usage telemetry</li>
+            </ul>
+            <div class="v2-btn-row" style="margin-top:auto;">
+              <a href="./stl-editor.html" class="v2-btn">Open STL Editor &rarr;</a>
+              <a href="./toolbox/Osito_Design_STL_Editor.html" target="_blank" rel="noopener" class="v2-btn-outline">Fullscreen</a>
+            </div>
+          </article>
+
+          <!-- 4. Design Studio -->
+          <article class="tool-card">
+            <span class="tool-meta">Tool 04 &middot; Vector, Flowcharts &amp; PCB</span>
+            <h2 class="v2-h2" style="font-size:26px; margin:0;">Design &amp; Flowchart Studio</h2>
+            <p>Browser-based diagramming, UI prototyping, and PCB layout workspace featuring magnetic flowchart connectors and 245+ programmable shapes.</p>
+            <ul class="v2-list">
+              <li>Magnetic connector ports &amp; 30 SMD/through-hole PCB footprints</li>
+              <li>Interactive preview mode (<code>F12</code>) &amp; multi-scale export</li>
+              <li>7 built-in starter presets including flight controller layouts</li>
+            </ul>
+            <div class="v2-btn-row" style="margin-top:auto;">
+              <a href="./osito-design-tool.html" class="v2-btn">Open Design Studio &rarr;</a>
+              <a href="./toolbox/The_Osito_Tool_Bambu_P2S_Combo_3D.html" target="_blank" rel="noopener" class="v2-btn-outline">Fullscreen</a>
+            </div>
+          </article>
         </div>
-        <div style="display:flex; flex-direction:column; gap:10px; min-width:260px;">
-          <a href="./downloads/coloring-books/Osito_All_10_STEM_Coloring_Books_280_Pages.zip" download="Osito_All_10_STEM_Coloring_Books_280_Pages.zip" class="osito-action-btn emerald" style="font-size:15px; padding:14px 20px;">
-            DOWNLOAD ALL (.ZIP)
-          </a>
-          <span style="font-size:12px; color:#EEF0FA; text-align:center;">Includes all 10 US-Letter 8.5&quot;x11&quot; Print-Ready PDFs (7.6 MB)</span>
-        </div>
       </div>
+    </section>
 
-      <!-- Category Filter Buttons -->
-      <div class="cb-filter-bar" role="tablist" aria-label="Filter Coloring Books">
-        <button type="button" class="cb-filter-btn active" onclick="filterColoringBooks('all', this)">ALL BOOKS (10)</button>
-        <button type="button" class="cb-filter-btn" onclick="filterColoringBooks('flagship', this)">STORYBOOKS (2)</button>
-        <button type="button" class="cb-filter-btn" onclick="filterColoringBooks('math-code', this)">MATH &amp; CODING (4)</button>
-        <button type="button" class="cb-filter-btn" onclick="filterColoringBooks('bilingual-aero', this)">BILINGUAL &amp; AERO (4)</button>
-      </div>
-
-      <!-- On-Demand PDF Preview Drawer (Hidden until user clicks Preview) -->
-      <div id="osito-pdf-preview-drawer" class="osito-parallax-twilight" style="display:none; background-color:#1E2660; color:#FFFFFF; border:3px solid #7077CF; margin-bottom:32px;">
-        <div style="background:#232A68; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:2px solid #7077CF;">
-          <div>
-            <span id="osito-pdf-preview-badge" style="font-family:'Fjalla One',sans-serif; font-size:12px; color:#8E93DA; text-transform:uppercase; letter-spacing:0.05em;">INTERACTIVE 28-PAGE BOOK PREVIEW</span>
-            <h3 id="osito-pdf-preview-title" style="font-family:'Fjalla One',sans-serif; font-size:20px; margin:2px 0 0; color:#FFFFFF; text-transform:uppercase;">01 | A Boy and His Drone (28 Pages)</h3>
+    <!-- Free STEM Coloring Books Library -->
+    <section id="osito-coloring-books-downloads" class="v2-band" style="scroll-margin-top:64px;">
+      <div class="v2-wrap">
+        <div class="v2-callout" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; border-left-color:#10B981;">
+          <div style="max-width:680px;">
+            <span class="v2-badge v2-badge-emerald" style="margin-bottom:8px;">10 Volumes &middot; 280 Print-Ready Pages</span>
+            <h2 class="v2-h2">Free STEM Coloring Books (PDF)</h2>
+            <p style="margin:0; font-size:14.5px; color:#333333; line-height:1.55;">
+              Download our two 28-page storybooks plus 8 K&ndash;6 STEM workbooks covering rotor math, 3D-print blueprints, bilingual Spanish/English terms, adaptive controllers, coding mazes, and aerodynamics.
+            </p>
           </div>
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <a id="osito-pdf-preview-open-tab" href="./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf" target="_blank" rel="noopener" class="osito-action-btn dark" style="padding:8px 14px; font-size:13.5px; border-color:#7077CF;">OPEN IN NEW TAB</a>
-            <a id="osito-pdf-preview-dl" href="./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf" download class="osito-action-btn emerald" style="padding:8px 16px; font-size:13.5px;">DOWNLOAD PDF</a>
-            <button type="button" onclick="closeOsitoPdfPreview()" class="osito-action-btn dark" style="padding:8px 14px; font-size:13.5px; border-color:#FFFFFF;">CLOSE</button>
+          <div style="display:flex; flex-direction:column; gap:6px; min-width:220px;">
+            <a href="./downloads/coloring-books/Osito_All_10_STEM_Coloring_Books_280_Pages.zip" download="Osito_All_10_STEM_Coloring_Books_280_Pages.zip" class="v2-btn-emerald">Download All (.ZIP)</a>
+            <span style="font-size:11.5px; color:#5E5E5E; text-align:center;">All 10 US-Letter PDFs (7.6 MB)</span>
           </div>
         </div>
-        <iframe id="osito-pdf-preview-frame" title="Osito Drone PDF Book Preview" style="width:100%; height:620px; border:0; background:#1E2660; display:block;"></iframe>
+
+        <div class="cb-filter-bar" role="tablist" aria-label="Filter Coloring Books">
+          <button type="button" class="cb-filter-btn active" onclick="filterColoringBooks('all', this)">All Books (10)</button>
+          <button type="button" class="cb-filter-btn" onclick="filterColoringBooks('flagship', this)">Storybooks (2)</button>
+          <button type="button" class="cb-filter-btn" onclick="filterColoringBooks('math-code', this)">Math &amp; Coding (4)</button>
+          <button type="button" class="cb-filter-btn" onclick="filterColoringBooks('bilingual-aero', this)">Bilingual &amp; Aero (4)</button>
+        </div>
+
+        <div id="osito-pdf-preview-drawer">
+          <div class="pdf-bar">
+            <div>
+              <span id="osito-pdf-preview-badge" style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#8E93DA; display:block;">28-Page Book Preview</span>
+              <strong id="osito-pdf-preview-title" style="font-family:'Fjalla One',Arial,sans-serif; font-weight:400; font-size:19px; text-transform:uppercase;">01 | A Boy and His Drone (28 Pages)</strong>
+            </div>
+            <div class="v2-btn-row">
+              <a id="osito-pdf-preview-open-tab" href="./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf" target="_blank" rel="noopener" class="v2-btn-outline" style="padding:7px 12px; font-size:12px; border-color:#FFFFFF; color:#FFFFFF; background:transparent;">Open New Tab</a>
+              <a id="osito-pdf-preview-dl" href="./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf" download class="v2-btn-emerald" style="padding:7px 12px; font-size:12px;">Download PDF</a>
+              <button type="button" onclick="closeOsitoPdfPreview()" class="v2-btn-outline" style="padding:7px 12px; font-size:12px; border-color:#FFFFFF; color:#FFFFFF; background:transparent;">Close</button>
+            </div>
+          </div>
+          <iframe id="osito-pdf-preview-frame" title="Osito Drone PDF Book Preview" style="width:100%; height:620px; border:0; background:#F6F6F6; display:block;"></iframe>
+        </div>
+
+        <div class="cb-grid" id="osito-cb-grid">
+          <article class="cb-card" data-cb-cat="flagship">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#01</span><img src="./downloads/coloring-books/01_cover.jpg" alt="A Boy and His Drone Coloring Book Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Flagship Storybook</span><h3 class="cb-title">A Boy and His Drone</h3><p class="cb-desc">Leo&rsquo;s backyard discovery of the ducted CUB-75 micro-drone, learning propeller safety, stick control, and his first flight.</p><div class="cb-tags"><span class="cb-tag">Ages 4&ndash;10</span><span class="cb-tag">28 Pages (PDF + DOCX)</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf" download="01_Osito_A_Boy_and_His_Drone_28p.pdf" class="v2-btn">Download PDF</a>
+              <a href="./downloads/coloring-books/A_Boy_and_His_Drone_Coloring_Book.docx" download="A_Boy_and_His_Drone_Coloring_Book.docx" class="v2-btn-outline">Word (.DOCX)</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf', '01 | A Boy and His Drone (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="flagship">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#02</span><img src="./downloads/coloring-books/02_cover.jpg" alt="A Girl and Her Drone Coloring Book Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Flagship Storybook</span><h3 class="cb-title">A Girl and Her Drone</h3><p class="cb-desc">Sofia&rsquo;s engineering lab journey, building a 3D-printed frame, mastering FPV goggles, and winning her school STEM fair.</p><div class="cb-tags"><span class="cb-tag">Ages 4&ndash;10</span><span class="cb-tag">28 Pages (PDF + DOCX)</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/02_Osito_A_Girl_and_Her_Drone_28p.pdf" download="02_Osito_A_Girl_and_Her_Drone_28p.pdf" class="v2-btn">Download PDF</a>
+              <a href="./downloads/coloring-books/A_Girl_and_Her_Drone_Coloring_Book.docx" download="A_Girl_and_Her_Drone_Coloring_Book.docx" class="v2-btn-outline">Word (.DOCX)</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/02_Osito_A_Girl_and_Her_Drone_28p.pdf', '02 | A Girl and Her Drone (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="math-code">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#03</span><img src="./downloads/coloring-books/03_cover.jpg" alt="Maya Count the 4 Propellers Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Color-by-Number</span><h3 class="cb-title">Maya: Count the 4 Propellers</h3><p class="cb-desc">Early-learner counting workbook teaching quadcopter symmetry, clockwise vs. counter-clockwise props, and ducted safety rings.</p><div class="cb-tags"><span class="cb-tag">Ages 4&ndash;7</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/03_Book_001_Maya_Count_the_4_Propellers_28p.pdf" download="03_Book_001_Maya_Count_the_4_Propellers_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/03_Book_001_Maya_Count_the_4_Propellers_28p.pdf', '03 | Maya: Count the 4 Propellers (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="math-code">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#04</span><img src="./downloads/coloring-books/04_cover.jpg" alt="Mateo Dual Drone Rotor Addition Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Addition Math</span><h3 class="cb-title">Mateo: Dual Drone Rotor Addition</h3><p class="cb-desc">Hands-on aviation math workbook where students add rotors, battery cells, and gate laps (4 + 4 = 8) to unlock colors.</p><div class="cb-tags"><span class="cb-tag">Ages 5&ndash;8</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/04_Book_052_Mateo_Dual_Drone_Rotor_Addition_28p.pdf" download="04_Book_052_Mateo_Dual_Drone_Rotor_Addition_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/04_Book_052_Mateo_Dual_Drone_Rotor_Addition_28p.pdf', '04 | Mateo: Dual Drone Rotor Addition (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="math-code">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#05</span><img src="./downloads/coloring-books/05_cover.jpg" alt="Aarav Decelerating Airspeed Math Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Subtraction &amp; Multipliers</span><h3 class="cb-title">Aarav: Decelerating Airspeed Math</h3><p class="cb-desc">Upper-elementary math challenges covering airspeed braking subtraction, 4-motor RPM multipliers, and battery timers.</p><div class="cb-tags"><span class="cb-tag">Ages 6&ndash;10</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/05_Book_105_Aarav_Decelerating_Airspeed_Math_28p.pdf" download="05_Book_105_Aarav_Decelerating_Airspeed_Math_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/05_Book_105_Aarav_Decelerating_Airspeed_Math_28p.pdf', '05 | Aarav: Decelerating Airspeed Math (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="math-code">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#06</span><img src="./downloads/coloring-books/06_cover.jpg" alt="Mei Connect the Dots Octocopter Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">3D-Print Blueprints</span><h3 class="cb-title">Mei: Connect-the-Dots Heavy-Lift Octocopter</h3><p class="cb-desc">Blueprint dot-to-dot puzzles (1&ndash;50) revealing CAD airframes, 8-rotor cargo drones, and 3D-printed protective canopies.</p><div class="cb-tags"><span class="cb-tag">Ages 4&ndash;9</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/06_Book_204_Mei_Connect_the_Dots_Octocopter_28p.pdf" download="06_Book_204_Mei_Connect_the_Dots_Octocopter_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/06_Book_204_Mei_Connect_the_Dots_Octocopter_28p.pdf', '06 | Mei: Connect-the-Dots Heavy-Lift Octocopter (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="bilingual-aero">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#07</span><img src="./downloads/coloring-books/07_cover.jpg" alt="Mateo Bilingual Colores del Cielo Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Bilingual Spanish / English</span><h3 class="cb-title">Mateo: Colores del Cielo / Sky Colors</h3><p class="cb-desc">Dual-language aviation vocabulary coloring book teaching drone parts (h&eacute;lice, bater&iacute;a, control) and San Francisco flights.</p><div class="cb-tags"><span class="cb-tag">EN / ES</span><span class="cb-tag">Ages 4&ndash;10</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/07_Book_302_Mateo_Bilingual_Colores_del_Cielo_28p.pdf" download="07_Book_302_Mateo_Bilingual_Colores_del_Cielo_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/07_Book_302_Mateo_Bilingual_Colores_del_Cielo_28p.pdf', '07 | Mateo: Colores del Cielo / Sky Colors (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="bilingual-aero">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#08</span><img src="./downloads/coloring-books/08_cover.jpg" alt="Liam Adaptive Controller and Wheelchair Flight Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Inclusive &amp; Adaptive STEM</span><h3 class="cb-title">Liam: Adaptive Controller &amp; Wheelchair Flight</h3><p class="cb-desc">Celebrates accessible aviation, showing how FPV goggles and adaptive controllers let every pilot fly indoor race gates equally.</p><div class="cb-tags"><span class="cb-tag">Ages 5&ndash;11</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/08_Book_353_Liam_Adaptive_STEM_Pilot_28p.pdf" download="08_Book_353_Liam_Adaptive_STEM_Pilot_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/08_Book_353_Liam_Adaptive_STEM_Pilot_28p.pdf', '08 | Liam: Adaptive Controller &amp; Wheelchair Flight (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="bilingual-aero">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#09</span><img src="./downloads/coloring-books/09_cover.jpg" alt="Zara Coding Grids and Mazes Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">Coding Grids &amp; Mazes</span><h3 class="cb-title">Zara: Looping Command Sequence &amp; Grids</h3><p class="cb-desc">Unplugged computer science puzzles where kids trace flight paths (TAKEOFF &rarr; FORWARD 3 &rarr; YAW 90 &rarr; LAND) through mazes.</p><div class="cb-tags"><span class="cb-tag">Ages 6&ndash;11</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/09_Book_406_Zara_Coding_Grids_and_Mazes_28p.pdf" download="09_Book_406_Zara_Coding_Grids_and_Mazes_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/09_Book_406_Zara_Coding_Grids_and_Mazes_28p.pdf', '09 | Zara: Looping Command Sequence &amp; Grids (28 Pages)')">Preview</button>
+            </div>
+          </article>
+
+          <article class="cb-card" data-cb-cat="bilingual-aero">
+            <div class="cb-card-top">
+              <div class="cb-cover"><span class="cb-rank">#10</span><img src="./downloads/coloring-books/10_cover.jpg" alt="Elena Lift Force Aerodynamics Cover" loading="lazy" /></div>
+              <div><span class="cb-cat">4 Forces of Flight</span><h3 class="cb-title">Elena: Lift Force Balance &amp; Aerodynamics</h3><p class="cb-desc">Visualizes Lift, Weight, Thrust, and Drag plus roll/pitch/yaw axes and FAA TRUST safety checkpoints in coloring diagrams.</p><div class="cb-tags"><span class="cb-tag">Ages 7&ndash;12</span><span class="cb-tag">28 Pages</span></div></div>
+            </div>
+            <div class="cb-actions">
+              <a href="./downloads/coloring-books/10_Book_501_Elena_Lift_Force_Aerodynamics_28p.pdf" download="10_Book_501_Elena_Lift_Force_Aerodynamics_28p.pdf" class="v2-btn">Download PDF</a>
+              <button type="button" class="v2-btn-outline" onclick="openOsitoPdfPreview('./downloads/coloring-books/10_Book_501_Elena_Lift_Force_Aerodynamics_28p.pdf', '10 | Elena: Lift Force Balance &amp; Aerodynamics (28 Pages)')">Preview</button>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <!-- 10 Coloring Book Cards Grid -->
-      <div class="cb-grid" id="osito-cb-grid">
-        <!-- 01: A Boy and His Drone -->
-        <article class="cb-card" data-cb-cat="flagship">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #01</span>
-              <img src="./downloads/coloring-books/01_cover.jpg" alt="A Boy and His Drone Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">FLAGSHIP STORYBOOK EDITION</span>
-              <h3 class="cb-title">A Boy and His Drone</h3>
-              <p class="cb-desc">Leo's backyard discovery of the ducted CUB-75 micro-drone, learning propeller safety, stick control, and his first neighborhood flight adventure.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Leo</span>
-                <span class="cb-spec-pill">Ages 4-10</span>
-                <span class="cb-spec-pill">28 Pages (PDF + DOCX)</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf" download="01_Osito_A_Boy_and_His_Drone_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <a href="./downloads/coloring-books/A_Boy_and_His_Drone_Coloring_Book.docx" download="A_Boy_and_His_Drone_Coloring_Book.docx" class="cb-btn-docx">WORD (.DOCX)</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/01_Osito_A_Boy_and_His_Drone_28p.pdf', '01 | A Boy and His Drone (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 02: A Girl and Her Drone -->
-        <article class="cb-card" data-cb-cat="flagship">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #02</span>
-              <img src="./downloads/coloring-books/02_cover.jpg" alt="A Girl and Her Drone Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">FLAGSHIP STORYBOOK EDITION</span>
-              <h3 class="cb-title">A Girl and Her Drone</h3>
-              <p class="cb-desc">Sofia's aerial engineering lab journey, building a 3D-printed frame, mastering FPV goggles, and winning her school STEM science fair.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Sofia</span>
-                <span class="cb-spec-pill">Ages 4-10</span>
-                <span class="cb-spec-pill">28 Pages (PDF + DOCX)</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/02_Osito_A_Girl_and_Her_Drone_28p.pdf" download="02_Osito_A_Girl_and_Her_Drone_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <a href="./downloads/coloring-books/A_Girl_and_Her_Drone_Coloring_Book.docx" download="A_Girl_and_Her_Drone_Coloring_Book.docx" class="cb-btn-docx">WORD (.DOCX)</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/02_Osito_A_Girl_and_Her_Drone_28p.pdf', '02 | A Girl and Her Drone (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 03: Maya Count the 4 Propellers -->
-        <article class="cb-card" data-cb-cat="math-code">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #03</span>
-              <img src="./downloads/coloring-books/03_cover.jpg" alt="Maya Count the 4 Propellers Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 1 | COLOR-BY-NUMBER</span>
-              <h3 class="cb-title">Maya: Count the 4 Propellers</h3>
-              <p class="cb-desc">Early-learner counting and Color-by-Number workbook teaching quadcopter symmetry, clockwise vs. counter-clockwise props, and ducted safety rings.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Maya</span>
-                <span class="cb-spec-pill">Ages 4-7 (TK-2)</span>
-                <span class="cb-spec-pill">28 Pages | 1.0 MB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/03_Book_001_Maya_Count_the_4_Propellers_28p.pdf" download="03_Book_001_Maya_Count_the_4_Propellers_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/03_Book_001_Maya_Count_the_4_Propellers_28p.pdf', '03 | Maya: Count the 4 Propellers (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 04: Mateo Dual Drone Rotor Addition -->
-        <article class="cb-card" data-cb-cat="math-code">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #04</span>
-              <img src="./downloads/coloring-books/04_cover.jpg" alt="Mateo Dual Drone Rotor Addition Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 1 | DRONE ADDITION MATH</span>
-              <h3 class="cb-title">Mateo: Dual Drone Rotor Addition</h3>
-              <p class="cb-desc">Hands-on aviation math workbook where students add rotors, battery cells, and gate laps (4 + 4 = 8) to unlock color palettes for each flight scene.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Mateo</span>
-                <span class="cb-spec-pill">Ages 5-8</span>
-                <span class="cb-spec-pill">28 Pages | 1.1 MB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/04_Book_052_Mateo_Dual_Drone_Rotor_Addition_28p.pdf" download="04_Book_052_Mateo_Dual_Drone_Rotor_Addition_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/04_Book_052_Mateo_Dual_Drone_Rotor_Addition_28p.pdf', '04 | Mateo: Dual Drone Rotor Addition (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 05: Aarav Decelerating Airspeed Math -->
-        <article class="cb-card" data-cb-cat="math-code">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #05</span>
-              <img src="./downloads/coloring-books/05_cover.jpg" alt="Aarav Decelerating Airspeed Math Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 2 | SUBTRACTION &amp; 4X MULTIPLIERS</span>
-              <h3 class="cb-title">Aarav: Decelerating Airspeed Math</h3>
-              <p class="cb-desc">Upper-elementary STEM math challenges covering airspeed braking subtraction, 4-motor RPM multipliers, and battery timer countdowns.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Aarav</span>
-                <span class="cb-spec-pill">Ages 6-10</span>
-                <span class="cb-spec-pill">28 Pages | 955 KB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/05_Book_105_Aarav_Decelerating_Airspeed_Math_28p.pdf" download="05_Book_105_Aarav_Decelerating_Airspeed_Math_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/05_Book_105_Aarav_Decelerating_Airspeed_Math_28p.pdf', '05 | Aarav: Decelerating Airspeed Math (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 06: Mei Connect the Dots Octocopter -->
-        <article class="cb-card" data-cb-cat="math-code">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #06</span>
-              <img src="./downloads/coloring-books/06_cover.jpg" alt="Mei Connect the Dots Heavy-Lift Octocopter Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 3 | 3D-PRINT BLUEPRINTS</span>
-              <h3 class="cb-title">Mei: Connect-the-Dots Heavy-Lift Octocopter</h3>
-              <p class="cb-desc">Engineering blueprint dot-to-dot puzzles (1-50) revealing CAD airframes, 8-rotor heavy-lift cargo drones, and 3D-printed protective canopies.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Mei</span>
-                <span class="cb-spec-pill">Ages 4-9</span>
-                <span class="cb-spec-pill">28 Pages | 1.1 MB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/06_Book_204_Mei_Connect_the_Dots_Octocopter_28p.pdf" download="06_Book_204_Mei_Connect_the_Dots_Octocopter_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/06_Book_204_Mei_Connect_the_Dots_Octocopter_28p.pdf', '06 | Mei: Connect-the-Dots Heavy-Lift Octocopter (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 07: Mateo Bilingual Colores del Cielo -->
-        <article class="cb-card" data-cb-cat="bilingual-aero">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #07</span>
-              <img src="./downloads/coloring-books/07_cover.jpg" alt="Mateo Bilingual Colores del Cielo Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 4 | BILINGUAL SPANISH / ENGLISH</span>
-              <h3 class="cb-title">Mateo: Colores del Cielo / Sky Colors</h3>
-              <p class="cb-desc">Dual-language Spanish &amp; English aviation vocabulary coloring book teaching drone parts (helice, bateria, control) and San Francisco flight missions.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Bilingual EN/ES</span>
-                <span class="cb-spec-pill">Ages 4-10</span>
-                <span class="cb-spec-pill">28 Pages | 1.0 MB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/07_Book_302_Mateo_Bilingual_Colores_del_Cielo_28p.pdf" download="07_Book_302_Mateo_Bilingual_Colores_del_Cielo_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/07_Book_302_Mateo_Bilingual_Colores_del_Cielo_28p.pdf', '07 | Mateo: Bilingual Colores del Cielo / Sky Colors (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 08: Liam Adaptive Controller & Wheelchair Flight -->
-        <article class="cb-card" data-cb-cat="bilingual-aero">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #08</span>
-              <img src="./downloads/coloring-books/08_cover.jpg" alt="Liam Adaptive STEM Pilot Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 4 | INCLUSIVE &amp; ADAPTIVE STEM</span>
-              <h3 class="cb-title">Liam: Adaptive Controller &amp; Wheelchair Flight</h3>
-              <p class="cb-desc">Celebrates accessible aviation, showing how FPV goggles and adaptive gimbal controllers let every student pilot soar through indoor race gates on equal footing.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Liam</span>
-                <span class="cb-spec-pill">Ages 5-11</span>
-                <span class="cb-spec-pill">28 Pages | 957 KB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/08_Book_353_Liam_Adaptive_STEM_Pilot_28p.pdf" download="08_Book_353_Liam_Adaptive_STEM_Pilot_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/08_Book_353_Liam_Adaptive_STEM_Pilot_28p.pdf', '08 | Liam: Adaptive Controller &amp; Wheelchair Flight (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 09: Zara Looping Command Sequence & Grids -->
-        <article class="cb-card" data-cb-cat="bilingual-aero">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #09</span>
-              <img src="./downloads/coloring-books/09_cover.jpg" alt="Zara Coding Grids and Mazes Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 5 | CODING GRIDS &amp; MAZES</span>
-              <h3 class="cb-title">Zara: Looping Command Sequence &amp; Grids</h3>
-              <p class="cb-desc">Unplugged computer science puzzles where kids trace autonomous flight paths (TAKEOFF -&gt; FORWARD 3 -&gt; YAW 90 -&gt; LAND) through obstacle mazes.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Zara</span>
-                <span class="cb-spec-pill">Ages 6-11</span>
-                <span class="cb-spec-pill">28 Pages | 900 KB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/09_Book_406_Zara_Coding_Grids_and_Mazes_28p.pdf" download="09_Book_406_Zara_Coding_Grids_and_Mazes_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/09_Book_406_Zara_Coding_Grids_and_Mazes_28p.pdf', '09 | Zara: Looping Command Sequence &amp; Grids (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-
-        <!-- 10: Elena Lift Force Balance & Aerodynamics -->
-        <article class="cb-card" data-cb-cat="bilingual-aero">
-          <div class="cb-card-top">
-            <div class="cb-cover-wrap">
-              <span class="cb-rank-tag">BOOK #10</span>
-              <img src="./downloads/coloring-books/10_cover.jpg" alt="Elena Lift Force Aerodynamics Coloring Book Cover" loading="lazy" />
-            </div>
-            <div>
-              <span class="cb-meta-cat">SERIES 5 | 4 FORCES OF FLIGHT</span>
-              <h3 class="cb-title">Elena: Lift Force Balance &amp; Aerodynamics</h3>
-              <p class="cb-desc">Visualizes Lift, Weight (Gravity), Thrust, and Drag plus roll/pitch/yaw axes and FAA TRUST youth safety checkpoints in fun coloring diagrams.</p>
-              <div class="cb-spec-pills">
-                <span class="cb-spec-pill">Pilot: Elena</span>
-                <span class="cb-spec-pill">Ages 7-12</span>
-                <span class="cb-spec-pill">28 Pages | 988 KB</span>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card-actions">
-            <a href="./downloads/coloring-books/10_Book_501_Elena_Lift_Force_Aerodynamics_28p.pdf" download="10_Book_501_Elena_Lift_Force_Aerodynamics_28p.pdf" class="cb-btn-dl">DOWNLOAD PDF</a>
-            <button type="button" class="cb-btn-preview" onclick="openOsitoPdfPreview('./downloads/coloring-books/10_Book_501_Elena_Lift_Force_Aerodynamics_28p.pdf', '10 | Elena: Lift Force Balance &amp; Aerodynamics (28 Pages)')">PREVIEW</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <footer class="osito-parallax-footer" style="color:#E0E7FF; padding:32px 24px; text-align:center; border-top:3px solid #7077CF; font-size:13.5px;">
-    <div style="max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <div>Copyright (c) 2026 Osito Drone Services - All Rights Reserved. | San Francisco, CA | <a href="mailto:info@ositodrone.com" style="color:#8E93DA;">info@ositodrone.com</a></div>
-      <div style="display:flex; gap:16px; flex-wrap:wrap;">
-        <a href="./index.html" style="color:#EEF0FA; text-decoration:none;">Home</a>
-        <a href="./osito-drone-academy.html" style="color:#EEF0FA; text-decoration:none;">Drone Academy</a>
-        <a href="./custom-aerial-solutions.html" style="color:#EEF0FA; text-decoration:none;">Aerial Solutions</a>
-        <a href="./about.html" style="color:#EEF0FA; text-decoration:none;">About</a>
-        <a href="./careers.html" style="color:#EEF0FA; text-decoration:none;">Careers</a>
-        <a href="./flight-sim.html" style="color:#EEF0FA; text-decoration:none;">Flight Sim</a>
-        <a href="./toolbox.html" style="color:#EEF0FA; text-decoration:none;">Toolbox</a>
-        <a href="./part-107-training.html" style="color:#EEF0FA; text-decoration:none;">Part 107 Training &amp; Exams</a>
-        <a href="./privacy-policy.html" style="color:#EEF0FA; text-decoration:none;">Privacy Policy</a>
-      </div>
+  <footer class="osito-v2-footer">
+    <div class="v2-foot-inner">
+      <span>&copy; 2026 Osito Drone Services &middot; 2141 Mission St, Suite 201, San Francisco</span>
+      <span class="v2-foot-links">
+        <a href="tel:+16503989304">(650) 398-9304</a>
+        <a href="mailto:info@ositodrone.com">info@ositodrone.com</a>
+        <a href="./about.html">About</a>
+        <a href="./careers.html">Careers</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </span>
     </div>
   </footer>
 
   <script>
     function filterColoringBooks(cat, btn) {
       var buttons = document.querySelectorAll('.cb-filter-btn');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove('active');
-      }
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
       if (btn) btn.classList.add('active');
       var cards = document.querySelectorAll('#osito-cb-grid .cb-card');
       for (var j = 0; j < cards.length; j++) {
         var c = cards[j];
-        if (cat === 'all' || c.getAttribute('data-cb-cat') === cat) {
-          c.style.display = 'flex';
-        } else {
-          c.style.display = 'none';
-        }
+        c.style.display = (cat === 'all' || c.getAttribute('data-cb-cat') === cat) ? 'flex' : 'none';
       }
     }
-
     function openOsitoPdfPreview(pdfUrl, titleText, badgeText) {
       if (typeof window !== 'undefined' && window.innerWidth && window.innerWidth <= 768) {
         window.open(pdfUrl, '_blank', 'noopener');
@@ -1874,414 +479,20 @@
       }
       var drawer = document.getElementById('osito-pdf-preview-drawer');
       var frame = document.getElementById('osito-pdf-preview-frame');
-      var titleEl = document.getElementById('osito-pdf-preview-title');
-      var badgeEl = document.getElementById('osito-pdf-preview-badge');
-      var dlEl = document.getElementById('osito-pdf-preview-dl');
-      var openTabEl = document.getElementById('osito-pdf-preview-open-tab');
-      titleEl.textContent = titleText;
-      if (badgeEl) {
-        if (badgeText) {
-          badgeEl.textContent = badgeText;
-        } else {
-          badgeEl.textContent = 'INTERACTIVE 28-PAGE BOOK PREVIEW';
-        }
-      }
-      dlEl.href = pdfUrl;
-      if (openTabEl) openTabEl.href = pdfUrl;
+      document.getElementById('osito-pdf-preview-title').textContent = titleText;
+      document.getElementById('osito-pdf-preview-badge').textContent = badgeText || '28-Page Book Preview';
+      document.getElementById('osito-pdf-preview-dl').href = pdfUrl;
+      document.getElementById('osito-pdf-preview-open-tab').href = pdfUrl;
       frame.src = pdfUrl;
       drawer.style.display = 'block';
       drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-
     function closeOsitoPdfPreview() {
       var drawer = document.getElementById('osito-pdf-preview-drawer');
-      var frame = document.getElementById('osito-pdf-preview-frame');
-      frame.src = 'about:blank';
+      document.getElementById('osito-pdf-preview-frame').src = 'about:blank';
       drawer.style.display = 'none';
     }
-
-    // Backwards-compatible aliases
-    var previewColoringBook = openOsitoPdfPreview;
-    var previewColoringBookPdf = openOsitoPdfPreview;
-    var closeColoringBookPreview = closeOsitoPdfPreview;
   </script>
-
-  <nav id="osito-mobile-bottom-bar" class="screen-only" aria-label="Mobile Quick Actions">
-    <a href="./index.html#osito-live-sim-estimator-hub" class="mob-cta-emerald"><span class="mob-icon">&#9889;</span><span>25% Off Quote</span></a>
-    <a href="./osito-drone-academy.html"><span class="mob-icon">&#127891;</span><span>3 Academies</span></a>
-    <a href="./toolbox.html"><span class="mob-icon">&#128736;</span><span>3D Tools &amp; Sim</span></a>
-    <a href="./index.html#osito-contact-section"><span class="mob-icon">&#9993;</span><span>Book / Ask</span></a>
-  </nav>
-  <script id="osito-mobile-ux-script">
-(function() {
-  try {
-    if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
-
-    function closeOsitoDropdowns() {
-      try {
-        if (typeof document.querySelectorAll !== "function") return;
-        var dds = document.querySelectorAll(".osito-dropdown.osito-dd-open, .osito-nav-dropdown.osito-dd-open");
-        for (var i = 0; i < dds.length; i++) {
-          dds[i].className = dds[i].className.replace(/\bosito-dd-open\b/g, "").trim();
-        }
-      } catch (e) {}
-    }
-
-    function closeOsitoMobileNav() {
-      try {
-        closeOsitoDropdowns();
-        var btn = document.getElementById("ositoMobileMenuBtn");
-        var navHeader = document.getElementById("osito-site-nav") ||
-                        (document.querySelector ? document.querySelector("header.topbar, header.admin-topbar") : null);
-        if (!btn || !navHeader) return;
-        if (navHeader.className.indexOf("osito-nav-open") !== -1) {
-          navHeader.className = navHeader.className.replace(/\bosito-nav-open\b/g, "").trim();
-          btn.setAttribute("aria-expanded", "false");
-          btn.innerHTML = "&#9776; MENU";
-        }
-      } catch (e) {}
-    }
-
-    function getCurrentPageName() {
-      try {
-        var p = (window.location && window.location.pathname) ? String(window.location.pathname) : "";
-        var segs = p.split("/");
-        var last = segs.length ? segs[segs.length - 1] : "";
-        if (!last || last === "/") return "index.html";
-        return last.toLowerCase();
-      } catch (e) {
-        return "index.html";
-      }
-    }
-
-    function resolveSamePageTargetId(href) {
-      try {
-        if (!href) return null;
-        var s = String(href).trim();
-        var hashIdx = s.indexOf("#");
-        if (hashIdx === -1) return null;
-        var pathPart = s.substring(0, hashIdx).replace(/^\.\//, "").replace(/^\//, "").trim().toLowerCase();
-        var hashId = s.substring(hashIdx + 1).trim();
-        if (!hashId) return null;
-        var targetEl = document.getElementById(hashId);
-        if (!targetEl) return null;
-        if (!pathPart) return hashId;
-        var curPage = getCurrentPageName();
-        var pathSegs = pathPart.split("/");
-        var targetPage = pathSegs[pathSegs.length - 1] || "index.html";
-        if (targetPage === curPage) return hashId;
-        if (targetPage === "index.html" && document.getElementById("osito-bookable-job-packages")) return hashId;
-        return null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function scrollToTargetHashElement(hashId) {
-      try {
-        if (!hashId) return false;
-        var cleanId = String(hashId).replace(/^#/, "").trim();
-        var targetEl = document.getElementById(cleanId);
-        if (!targetEl) return false;
-
-        closeOsitoMobileNav();
-
-        try {
-          if (window.history && typeof window.history.pushState === "function") {
-            window.history.pushState(null, "", "#" + cleanId);
-          } else if (window.location) {
-            window.location.hash = "#" + cleanId;
-          }
-        } catch (hErr) {}
-
-        var performScroll = function() {
-          try {
-            var docEl = document.documentElement;
-            var prevBehavior = (docEl && docEl.style) ? docEl.style.scrollBehavior : "";
-            if (docEl && docEl.style) docEl.style.scrollBehavior = "auto";
-            var navHeader = document.getElementById("osito-site-nav") ||
-                            (document.querySelector ? document.querySelector("header.topbar, header.admin-topbar") : null);
-            var navOffset = (navHeader && navHeader.offsetHeight) ? (navHeader.offsetHeight + 10) : 64;
-            if (navOffset > 120 || navOffset < 40) navOffset = 64;
-            if (typeof targetEl.getBoundingClientRect === "function" && typeof window.scrollTo === "function") {
-              var rect = targetEl.getBoundingClientRect();
-              var currentScroll = window.pageYOffset ||
-                                  (docEl && docEl.scrollTop) ||
-                                  (document.body && document.body.scrollTop) || 0;
-              var destY = Math.max(0, Math.round(currentScroll + rect.top - navOffset));
-              try {
-                window.scrollTo({ top: destY, left: 0, behavior: "instant" });
-              } catch (scrollObjErr) {
-                window.scrollTo(0, destY);
-              }
-            } else if (typeof targetEl.scrollIntoView === "function") {
-              targetEl.scrollIntoView(true);
-            }
-            if (docEl && docEl.style) docEl.style.scrollBehavior = prevBehavior;
-          } catch (sErr) {}
-        };
-
-        performScroll();
-        setTimeout(performScroll, 60);
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    window.scrollToOsitoSection = scrollToTargetHashElement;
-    window.closeOsitoMobileNav = closeOsitoMobileNav;
-
-    /* Universal Multi-Photo Smooth Parallax Scroll Engine */
-    var parallaxTicking = false;
-    function updateOsitoParallax() {
-      parallaxTicking = false;
-      try {
-        if (typeof document.querySelectorAll !== "function") return;
-        var secs = document.querySelectorAll(
-          ".osito-parallax-dark, .osito-parallax-dark-alt, .osito-parallax-dark-sunset, " +
-          ".osito-parallax-twilight, .osito-parallax-baybridge, .osito-parallax-sutromoon, " +
-          ".osito-parallax-maker, .osito-parallax-sierra, .osito-parallax-mural, " +
-          ".osito-parallax-footer, .osito-parallax-daylight, .osito-parallax-daylight-bay, " +
-          ".osito-parallax-daylight-sierra"
-        );
-        var reduceMotion = (typeof window !== "undefined" &&
-                            typeof window.matchMedia === "function" &&
-                            window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        if (reduceMotion) {
-          for (var r = 0; r < secs.length; r++) {
-            if (secs[r] && secs[r].style) {
-              secs[r].style.backgroundPosition = "center center";
-            }
-          }
-          return;
-        }
-        var vh = (typeof window !== "undefined" && window.innerHeight) ? window.innerHeight : 800;
-        for (var i = 0; i < secs.length; i++) {
-          var el = secs[i];
-          if (!el || typeof el.getBoundingClientRect !== "function" || !el.style) continue;
-          var rect = el.getBoundingClientRect();
-          if (rect.bottom < -120 || rect.top > vh + 120) continue;
-          var centerDelta = (rect.top + rect.height * 0.5) - (vh * 0.5);
-          var offset = Math.round(centerDelta * -0.14);
-          if (offset > 55) offset = 55;
-          if (offset < -55) offset = -55;
-          el.style.backgroundPosition = "center calc(50% + " + offset + "px)";
-        }
-      } catch (pErr) {}
-    }
-
-    window.updateOsitoParallax = updateOsitoParallax;
-
-    window.toggleOsitoMobileNav = function(e) {
-      try {
-        if (e && e.stopPropagation) e.stopPropagation();
-        var btn = document.getElementById("ositoMobileMenuBtn");
-        var navHeader = document.getElementById("osito-site-nav") ||
-                        (document.querySelector ? document.querySelector("header.topbar, header.admin-topbar") : null);
-        if (!btn || !navHeader) return;
-        var isOpen = navHeader.className.indexOf("osito-nav-open") !== -1;
-        if (isOpen) {
-          closeOsitoMobileNav();
-        } else {
-          navHeader.className = (navHeader.className + " osito-nav-open").trim();
-          btn.setAttribute("aria-expanded", "true");
-          btn.innerHTML = "&#10005; CLOSE";
-        }
-      } catch (err) {}
-    };
-
-    var lastPointerWasTouch = false;
-
-    function initOsitoMobileNav() {
-      try {
-        if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-          window.addEventListener("scroll", function() {
-            if (!parallaxTicking) {
-              parallaxTicking = true;
-              if (typeof window.requestAnimationFrame === "function") {
-                window.requestAnimationFrame(updateOsitoParallax);
-              } else {
-                setTimeout(updateOsitoParallax, 16);
-              }
-            }
-          }, { passive: true });
-          window.addEventListener("resize", updateOsitoParallax, { passive: true });
-        }
-        updateOsitoParallax();
-
-        if (typeof document.addEventListener === "function") {
-          document.addEventListener("touchstart", function() {
-            lastPointerWasTouch = true;
-          }, { passive: true });
-          document.addEventListener("pointerdown", function(ev) {
-            if (ev && ev.pointerType) {
-              lastPointerWasTouch = (ev.pointerType === "touch" || ev.pointerType === "pen");
-            }
-          }, { passive: true });
-        }
-
-        var btn = document.getElementById("ositoMobileMenuBtn");
-        var navHeader = document.getElementById("osito-site-nav") ||
-                        (document.querySelector ? document.querySelector("header.topbar, header.admin-topbar") : null);
-        if (btn && navHeader) {
-          btn.onclick = window.toggleOsitoMobileNav;
-
-          if (typeof document.querySelectorAll === "function") {
-            var bindNavLink = function(linkEl) {
-              if (!linkEl || typeof linkEl.addEventListener !== "function") return;
-              if (typeof linkEl.getAttribute === "function" && linkEl.getAttribute("data-osito-nav-bound") === "1") return;
-              if (typeof linkEl.setAttribute === "function") linkEl.setAttribute("data-osito-nav-bound", "1");
-              linkEl.addEventListener("click", function(ev) {
-                try {
-                  var rawHref = (typeof linkEl.getAttribute === "function")
-                    ? (linkEl.getAttribute("href") || "")
-                    : (linkEl.href || "");
-                  var parentEl = linkEl.parentNode;
-                  var isDropdownTrigger = parentEl && parentEl.className &&
-                    (parentEl.className.indexOf("osito-dropdown") !== -1 ||
-                     parentEl.className.indexOf("osito-nav-dropdown") !== -1) &&
-                    linkEl.className && linkEl.className.indexOf("osito-nav-item") !== -1;
-
-                  var isTouchTap = lastPointerWasTouch ||
-                    (ev && ev.sourceCapabilities && ev.sourceCapabilities.firesTouchEvents);
-
-                  /* On tablet/desktop (> 900px) touch screens, first tap on a parent dropdown opens the submenu */
-                  if (isDropdownTrigger && window.innerWidth > 900 && isTouchTap) {
-                    if (parentEl.className.indexOf("osito-dd-open") === -1) {
-                      if (ev && ev.preventDefault) ev.preventDefault();
-                      closeOsitoDropdowns();
-                      parentEl.className = (parentEl.className + " osito-dd-open").trim();
-                      return;
-                    }
-                  }
-
-                  var samePageId = resolveSamePageTargetId(rawHref);
-                  if (samePageId) {
-                    if (ev && ev.preventDefault) ev.preventDefault();
-                    scrollToTargetHashElement(samePageId);
-                    return;
-                  }
-
-                  if (window.innerWidth <= 900) {
-                    closeOsitoMobileNav();
-                  } else {
-                    closeOsitoDropdowns();
-                  }
-                } catch (clickErr) {}
-              });
-            };
-
-            var menuLinks = document.querySelectorAll(".osito-nav-menu a");
-            for (var i = 0; i < menuLinks.length; i++) {
-              bindNavLink(menuLinks[i]);
-            }
-            var quickLinks = document.querySelectorAll(
-              "#osito-mobile-bottom-bar a, .osito-mobile-header-actions a, .hero-quick-actions a, .nav-bar a, a[href*='#']"
-            );
-            for (var j = 0; j < quickLinks.length; j++) {
-              bindNavLink(quickLinks[j]);
-            }
-          }
-
-          if (typeof document.addEventListener === "function") {
-            document.addEventListener("click", function(ev) {
-              try {
-                if (navHeader.className.indexOf("osito-nav-open") !== -1) {
-                  if (ev && ev.target && navHeader.contains && !navHeader.contains(ev.target)) {
-                    closeOsitoMobileNav();
-                  }
-                }
-                if (ev && ev.target && navHeader.contains && !navHeader.contains(ev.target)) {
-                  closeOsitoDropdowns();
-                }
-              } catch (e) {}
-            });
-            document.addEventListener("keydown", function(ev) {
-              if (ev && (ev.key === "Escape" || ev.keyCode === 27)) {
-                closeOsitoMobileNav();
-              }
-            });
-          }
-        }
-
-        var bottomBar = document.getElementById("osito-mobile-bottom-bar");
-        if (bottomBar && document.body && document.body.className.indexOf("has-osito-mobile-bar") === -1) {
-          document.body.className = (document.body.className + " has-osito-mobile-bar").trim();
-        }
-
-        if (window.location && window.location.hash && window.location.hash.length > 1) {
-          var initHashId = window.location.hash.substring(1);
-          if (document.getElementById(initHashId)) {
-            setTimeout(function() {
-              scrollToTargetHashElement(initHashId);
-            }, 80);
-            setTimeout(function() {
-              scrollToTargetHashElement(initHashId);
-            }, 260);
-            if (typeof window.addEventListener === "function") {
-              window.addEventListener("load", function() {
-                scrollToTargetHashElement(initHashId);
-              });
-            }
-          }
-        }
-      } catch (innerErr) {}
-    }
-
-    window.switchStlMobilePanel = function(mode) {
-      try {
-        var ws = document.querySelector ? document.querySelector(".workspace") : null;
-        if (ws) {
-          ws.setAttribute("data-mob-panel", mode);
-        }
-        if (typeof document.querySelectorAll === "function") {
-          var tabs = document.querySelectorAll(".stl-mob-tab");
-          for (var i = 0; i < tabs.length; i++) {
-            var t = tabs[i];
-            if (t.getAttribute("data-stl-panel") === mode) {
-              if (t.className.indexOf("active") === -1) t.className += " active";
-            } else {
-              t.className = t.className.replace(/\bactive\b/g, "").trim();
-            }
-          }
-        }
-        setTimeout(function() {
-          try { window.dispatchEvent(new Event("resize")); } catch (e) {}
-        }, 60);
-      } catch (err) {}
-    };
-
-    window.switchDesignMobilePanel = function(mode) {
-      try {
-        var rootEl = document.getElementById("root");
-        if (rootEl) {
-          rootEl.setAttribute("data-mob-panel", mode);
-        }
-        if (typeof document.querySelectorAll === "function") {
-          var tabs = document.querySelectorAll(".design-mob-tab");
-          for (var i = 0; i < tabs.length; i++) {
-            var t = tabs[i];
-            if (t.getAttribute("data-design-panel") === mode) {
-              if (t.className.indexOf("active") === -1) t.className += " active";
-            } else {
-              t.className = t.className.replace(/\bactive\b/g, "").trim();
-            }
-          }
-        }
-        setTimeout(function() {
-          try { window.dispatchEvent(new Event("resize")); } catch (e) {}
-        }, 60);
-      } catch (err) {}
-    };
-
-    if (document.readyState === "loading" && typeof document.addEventListener === "function") {
-      document.addEventListener("DOMContentLoaded", initOsitoMobileNav);
-    } else {
-      initOsitoMobileNav();
-    }
-  } catch (err) {}
-})();
-</script>
+  <script src="./assets/osito-v2-nav.js?v=20261225_v2theme1"></script>
 </body>
 </html>

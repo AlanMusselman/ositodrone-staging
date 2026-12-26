@@ -1,0 +1,656 @@
+/* ============================================================================
+ * Osito Drone Studio — Unified Website 2.0 Subpage Design System
+ * Mirrors live ositodrone.com homepage: #161616 header/footer, crisp #FFFFFF
+ * & #F6F6F6 editorial surfaces, Fjalla One + Roboto, sharp 0px corners,
+ * 1px solid #E2E2E2 borders, #232A68 Royal Indigo accents.
+ * ============================================================================ */
+
+:root {
+  --v2-peri: #7077CF;
+  --v2-peri-dk: #6068C4;
+  --v2-royal: #232A68;
+  --v2-royal-2: #303885;
+  --v2-lav: #EEF0FA;
+  --v2-lav-bdr: #8E93DA;
+  --v2-emerald: #10B981;
+  --v2-charcoal: #161616;
+  --v2-charcoal-2: #1B1B1B;
+  --v2-surface: #F6F6F6;
+  --v2-border: #E2E2E2;
+  --v2-muted: #5E5E5E;
+  --v2-white: #FFFFFF;
+}
+
+/* Sharp 0px industrial geometry across unified shell and v2 pages */
+#osito-v2-header,
+#osito-v2-header *,
+.v2-page,
+.v2-page *,
+footer.osito-v2-footer,
+footer.osito-v2-footer * {
+  border-radius: 0px !important;
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. Unified #161616 Top Header (exact parity with live homepage index.html)
+ * ---------------------------------------------------------------------------- */
+#osito-v2-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: rgba(22, 22, 22, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Roboto', Arial, sans-serif;
+  color: #FFFFFF;
+  margin: 0;
+  padding: 0;
+}
+
+#osito-v2-header .v2-nav-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 22px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#osito-v2-header .v2-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+#osito-v2-header .v2-nav-brand img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+#osito-v2-header .v2-nav-address {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-left: 12px;
+  white-space: nowrap;
+}
+
+#osito-v2-header .v2-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+#osito-v2-header .v2-nav-link {
+  color: rgba(255, 255, 255, 0.80);
+  text-decoration: none;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  padding: 6px 0;
+  white-space: nowrap;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+#osito-v2-header .v2-nav-link:hover,
+#osito-v2-header .v2-nav-link.active {
+  color: #FFFFFF;
+  border-bottom-color: #7077CF;
+}
+
+#osito-v2-header .v2-nav-phone {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+#osito-v2-header .v2-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #232A68;
+  border: 1px solid #232A68;
+  color: #FFFFFF;
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 7px 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+#osito-v2-header .v2-nav-cta:hover,
+#osito-v2-header .v2-nav-cta.active {
+  background: #7077CF;
+  border-color: #7077CF;
+  color: #FFFFFF;
+}
+
+#osito-v2-header .v2-nav-dropdown {
+  position: relative;
+}
+
+#osito-v2-header .v2-nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  background: #1B1B1B;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 2px solid #7077CF;
+  z-index: 10000;
+  padding: 6px 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+#osito-v2-header .v2-nav-dropdown:hover .v2-nav-dropdown-menu,
+#osito-v2-header .v2-nav-dropdown:focus-within .v2-nav-dropdown-menu,
+#osito-v2-header .v2-nav-dropdown.open .v2-nav-dropdown-menu {
+  display: block;
+}
+
+#osito-v2-header .v2-nav-dropdown-menu a {
+  display: block;
+  padding: 9px 14px;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+
+#osito-v2-header .v2-nav-dropdown-menu a:last-child {
+  border-bottom: 0;
+}
+
+#osito-v2-header .v2-nav-dropdown-menu a:hover {
+  background: #232A68;
+  color: #FFFFFF;
+}
+
+#osito-v2-header .v2-mob-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 1080px) {
+  #osito-v2-header .v2-nav-address {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  #osito-v2-header .v2-mob-btn {
+    display: inline-block;
+  }
+  #osito-v2-header .v2-nav-menu {
+    display: none;
+    position: absolute;
+    top: 54px;
+    left: 0;
+    right: 0;
+    background: #1B1B1B;
+    border-bottom: 2px solid #7077CF;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 22px 18px;
+    gap: 6px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+  #osito-v2-header .v2-nav-menu.open {
+    display: flex;
+  }
+  #osito-v2-header .v2-nav-link {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: block;
+    width: 100%;
+  }
+  #osito-v2-header .v2-nav-dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    border-left: 2px solid #7077CF;
+    margin: 4px 0 8px 8px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  #osito-v2-header .v2-nav-dropdown:hover .v2-nav-dropdown-menu {
+    display: none;
+  }
+  #osito-v2-header .v2-nav-dropdown.open .v2-nav-dropdown-menu {
+    display: block;
+  }
+  #osito-v2-header .v2-nav-cta {
+    margin-top: 8px;
+    padding: 11px 16px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Unified #161616 Footer (exact parity with enroll.html)
+ * ---------------------------------------------------------------------------- */
+footer.osito-v2-footer {
+  background: #161616;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0;
+  padding: 0;
+}
+
+footer.osito-v2-footer .v2-foot-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer.osito-v2-footer a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+footer.osito-v2-footer a:hover {
+  color: #8E93DA;
+}
+
+footer.osito-v2-footer .v2-foot-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Crisp Website 2.0 Editorial Page Layout (used by rebuilt subpages)
+ * ---------------------------------------------------------------------------- */
+body.v2-body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #161616;
+  font-family: 'Roboto', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+.v2-page {
+  min-height: calc(100vh - 130px);
+}
+
+.v2-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.v2-wrap-narrow {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.v2-hero {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E2E2;
+  padding: 52px 0 40px;
+}
+
+.v2-kicker {
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7077CF;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.v2-h1 {
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(34px, 5.5vw, 56px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #161616;
+  margin: 0 0 14px;
+}
+
+.v2-h2 {
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #232A68;
+  margin: 0 0 10px;
+}
+
+.v2-h3 {
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #161616;
+  margin: 0 0 8px;
+}
+
+.v2-lede {
+  font-size: 16.5px;
+  line-height: 1.58;
+  color: #5E5E5E;
+  max-width: 720px;
+  margin: 0 0 22px;
+}
+
+.v2-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.v2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #232A68;
+  border: 1.5px solid #232A68;
+  color: #FFFFFF;
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 11px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.v2-btn:hover {
+  background: #6068C4;
+  border-color: #6068C4;
+  color: #FFFFFF;
+}
+
+.v2-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid #161616;
+  color: #161616;
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 11px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.v2-btn-outline:hover {
+  background: #161616;
+  color: #FFFFFF;
+}
+
+.v2-btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #10B981;
+  border: 1.5px solid #10B981;
+  color: #FFFFFF;
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 11px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.v2-btn-emerald:hover {
+  background: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+
+.v2-band {
+  background: #FFFFFF;
+  padding: 46px 0;
+  border-bottom: 1px solid #E2E2E2;
+}
+
+.v2-band-alt {
+  background: #F6F6F6;
+  padding: 46px 0;
+  border-bottom: 1px solid #E2E2E2;
+}
+
+.v2-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-left: 4px solid #232A68;
+  padding: 24px 26px;
+}
+
+.v2-card-flat {
+  background: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  padding: 22px 24px;
+}
+
+.v2-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.v2-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.v2-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.v2-badge {
+  display: inline-block;
+  background: #232A68;
+  color: #FFFFFF;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+.v2-badge-peri {
+  background: #7077CF;
+  color: #FFFFFF;
+}
+
+.v2-badge-emerald {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.v2-callout {
+  background: #F6F6F6;
+  border: 1px solid #E2E2E2;
+  border-left: 4px solid #232A68;
+  padding: 22px 26px;
+}
+
+.v2-list {
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  color: #333333;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.v2-list li {
+  margin-bottom: 6px;
+}
+
+.v2-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #E2E2E2;
+  background: #FFFFFF;
+}
+
+.v2-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  min-width: 560px;
+}
+
+.v2-table th {
+  background: #232A68;
+  color: #FFFFFF;
+  font-family: 'Fjalla One', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  border-bottom: 2px solid #7077CF;
+}
+
+.v2-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #E2E2E2;
+  color: #161616;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.v2-table tr:nth-child(even) td {
+  background: #F6F6F6;
+}
+
+.v2-table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .v2-grid-2,
+  .v2-grid-3,
+  .v2-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .v2-hero {
+    padding: 36px 0 28px;
+  }
+  .v2-band,
+  .v2-band-alt {
+    padding: 34px 0;
+  }
+  .v2-card,
+  .v2-card-flat,
+  .v2-callout {
+    padding: 20px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Legacy v1 Subpage De-clutter Overrides (drops photo wallpaper & purple)
+ * ---------------------------------------------------------------------------- */
+#osito-mobile-bottom-bar {
+  display: none !important;
+}
+
+.osito-parallax-dark,
+.osito-parallax-dark-alt,
+.osito-parallax-dark-sunset,
+.osito-parallax-twilight,
+.osito-parallax-baybridge,
+.osito-parallax-sutromoon,
+.osito-parallax-maker,
+.osito-parallax-sierra,
+.osito-parallax-mural {
+  background: #161616 !important;
+  background-image: none !important;
+  border-bottom: 2px solid #232A68 !important;
+}
+
+.osito-parallax-daylight,
+.osito-parallax-daylight-bay,
+.osito-parallax-daylight-sierra {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-bottom: 1px solid #E2E2E2 !important;
+}
+
+.osito-parallax-footer {
+  background: #161616 !important;
+  background-image: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.has-osito-mobile-bar {
+  padding-bottom: 0 !important;
+}
+
+body.osito-flight-sim-body,
+body.osito-stl-editor-body {
+  background: #161616 !important;
+  background-image: none !important;
+}
+
+.osito-hero-band,
+.osito-page-hero {
+  background: #161616 !important;
+  background-image: none !important;
+}
